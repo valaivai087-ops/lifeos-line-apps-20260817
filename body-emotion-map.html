@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>身體情緒儲存地圖</title>
+<style>
+:root{--ink:#22296b;--paper:#f4f3ef;--card:#fff;--line:#22296b;--muted:#555}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:#222;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;line-height:1.7}
+header{max-width:1100px;margin:0 auto;padding:24px 16px 8px}
+h1{margin:0;font-family:"Noto Serif TC","PMingLiU",serif;font-size:clamp(28px,6vw,48px);color:var(--ink);letter-spacing:2px}
+.sub{color:var(--muted);font-size:13px}
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 16px;max-width:1100px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#q{flex:1;min-width:200px;padding:10px 14px;font-size:16px;border:2px solid var(--ink);border-radius:8px;outline:none}
+.chip{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:8px 16px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.head{display:flex;align-items:center;gap:12px;padding:12px 14px;color:#fff;font-weight:700;font-size:18px}
+.ico{font-size:34px;background:rgba(255,255,255,.25);border-radius:10px;width:54px;height:54px;display:grid;place-items:center;flex:none}
+.sec{padding:10px 14px;border-top:1px solid #ddd}
+.lbl{font-size:12px;color:var(--muted);letter-spacing:1px}
+.ex{font-weight:700;color:var(--ink)}
+.aff{font-weight:700;font-family:"Noto Serif TC","PMingLiU",serif;color:var(--ink);background:#f6f5fb}
+.note{color:#444;font-size:14.5px}
+.page{font-size:12px;opacity:.85;margin-left:auto;font-weight:400}
+mark{background:#ffe36b;padding:0 1px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 24px}
+@media print{.bar{display:none}main{display:block}.card{break-inside:avoid;margin-bottom:12px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>身體情緒儲存地圖</h1>
+  <div class="sub">SELF-AWARENESS AND SELF GROWTH ・ 原圖：@探心理情</div>
+</header>
+<div class="bar">
+  <input id="q" type="search" placeholder="搜尋部位、情緒、練習…（例：焦慮、呼吸、安全）" autofocus>
+  <span id="chips"></span>
+</div>
+<main id="list"></main>
+<footer>這練習的精髓不在於動作幅度的大小，而在於你做動作時是否帶著覺知。<br>※ 內容為身心覺察練習參考，身體持續不適請就醫。</footer>
+
+<script>
+const ESS = "這練習的精髓不在於動作幅度的大小，而在於你做動作時是否帶著覺知。";
+const DATA = [
+ {p:1,c:"#2a2f7a",i:"🫃",t:"腹部：焦慮和情緒創傷",
+  ex:"安撫「焦慮的直覺」小練習：溫感呼吸法",
+  how:"雙手搓熱，疊放在肚臍位置。閉眼呼吸，想像每一口吸入的氣都化作溫暖的光，流向手心覆蓋的部位。",
+  aff:"「我接納我的所有感受，我正處於平靜之中。」",
+  note:ESS+"焦慮和情感創傷往往寄居在腹部，引發腸胃不適或消化問題。接納這些感受並練習正念，可以促進癒合。"},
+ {p:1,c:"#7b0fa8",i:"💪",t:"肩膀：責任與壓力的重擔",
+  ex:"卸下「過度的責任」小練習：肩膀洗禮",
+  how:"向上聳肩直到觸碰耳朵，憋氣，然後大聲呼氣並瞬間放鬆肩膀。重複 3 次後，用雙手交叉按摩對側肩峰。",
+  aff:"「我不需要獨自背負所有，我可以放下不屬於我的重量。」",
+  note:ESS+"肩膀則常常扛著責任與壓力的重擔。感到不堪重負的人，這個部位通常會異常緊繃，日積月累便會導致不適或疼痛。意識到這點，是減輕情感負擔的第一步。"},
+ {p:2,c:"#a51c4a",i:"🧣",t:"頸部：壓抑的真相與內心衝突",
+  ex:"說出「壓抑的真相」小練習：無限號繞頸",
+  how:"閉上眼，想像用鼻尖在空中緩慢地畫一個平放的「8」字。動作要極慢，感受頸部每一根纖維的拉伸。",
+  aff:"「我可以說出我的真理，我與內在的自我保持一致。」",
+  note:ESS+"脖子是頭腦（理性）與身體（本能）的橋樑。當你「言不由衷」時，這座橋樑會扭曲。緩慢的旋轉能鬆動這種內在衝突帶來的僵持。"},
+ {p:2,c:"#e0321e",i:"🫁",t:"胸腔：悲傷與未排解的抑鬱",
+  ex:"疏通「阻塞的憂鬱」小練習：擴胸式呼吸",
+  how:"雙手在背後相扣並向後下方拉伸，胸口向上前方頂出，深吸氣進入胸腔，感受肋骨像扇子一樣打開。",
+  aff:"「我的心是敞開的，我可以自由呼吸。」",
+  note:"悲哀和未排遣的憂鬱會「阻塞」在胸腔這裡，讓人感到呼吸困難。憂鬱會讓身體呈現「蜷縮」姿態保護心臟。物理性的胸腔擴張能增加肺活量，打破這種物理束縛，讓停滯的情感能量隨著氧氣重新循環。"},
+ {p:3,c:"#e8560a",i:"🧖",t:"皮膚：邊界感與社交焦慮",
+  ex:"建立「健康的邊界」小練習：輕拍全身",
+  how:"用手掌輕快地拍打全身皮膚，或者用乾毛巾輕輕擦拭手臂和腿部。",
+  aff:"「我有權保護自己的空間，我感到非常安全。」",
+  note:"皮膚是我們與世界的界限。濕疹、蕁麻疹或莫名的搔癢，往往與「被侵犯感」有關，比如你覺得有人在干涉你的生活，或者你感到無法保護自己的隱私。這也是一種無聲的抗議：「別靠近我。」"},
+ {p:3,c:"#0a86bd",i:"🦵",t:"膝蓋：對變化和進步的抗拒",
+  ex:"擁抱「改變與謙卑」小練習：屈膝環繞／單腳平衡",
+  how:"緩慢地屈膝下蹲，再緩緩站起；或嘗試單腳站立，保持平衡。",
+  aff:"「我願意靈活地前行，我接納生命中的每一個台階。」",
+  note:ESS+"膝蓋可能象徵著對改變和進步的抗拒。如果你在生活中感到「卡住了」，可能會反映為膝蓋的僵硬或不適。擁抱適應性，能為情緒健康帶來顯著的轉變。"},
+ {p:4,c:"#d9a100",i:"🙌",t:"雙手：控制問題",
+  ex:"找回「掌控感」小練習：溫感呼吸法",
+  how:"用力握拳直到手發抖，持續 5 秒，然後猛然張開五指，感受血液衝向指尖。",
+  aff:"「我有能力創造和改變，我掌控著我的行動。」",
+  note:ESS+"雙手與「控制欲」有關。手部反映了我們對外界的「抓取力」。握緊再張開的過程是「掌控」與「放手」的模擬循環，能緩解那種無能為力的癱瘓感。"},
+ {p:4,c:"#4a0aa8",i:"🍑",t:"臀部：未解決的悲傷和被埋藏的情感",
+  ex:"釋放「深埋的悲傷」小練習：鴿子式／搖籃式",
+  how:"坐姿，將一側小腿橫放在身前，另一側腿向後伸直；或者坐著抱起一側小腿，像抱嬰兒一樣左右輕輕搖晃。",
+  aff:"「我允許舊的情感流動並離開，我正變得輕鬆。」",
+  note:"臀部肌肉（尤其是髂腰肌）與我們的「戰鬥或逃跑」反應緊密相連。當你長期壓抑悲傷，這些肌肉會縮短緊繃。透過伸展，你在物理上「打開」了身體最深的儲藏室。許多人發現，當他們透過舞蹈或伸展讓髖部動起來時，會釋放出壓抑許久的情緒。"},
+ {p:5,c:"#4f9424",i:"🧘",t:"腰部：對不穩定或不確定性的恐懼",
+  ex:"找回「安全感」小練習：嬰兒式抱團",
+  how:"雙膝跪地，臀部坐向腳後跟，額頭觸地，雙手自然向後放在腳邊。",
+  aff:"「我被生活支持著，我是安全的。」",
+  note:"腰部支撐著身體的中軸。當你感到生存壓力或財務焦慮時，腰部會因恐懼而僵硬。這個動作模擬了胎兒在子宮的姿態，能極大地安撫腎上腺，帶回原始的安全感。"},
+ {p:5,c:"#d8331f",i:"🦶",t:"小腿：對未來的恐懼",
+  ex:"緩解「未來的焦慮」小練習：推牆蹬地",
+  how:"雙手扶牆，一腳前一腳後，後腳跟用力踩地，拉伸小腿後側的腓腸肌。保持 30 秒，深呼吸。",
+  aff:"「每一步都是穩健的，未來是安全的。」",
+  note:"小腿則往往與「前進的動力」有關。頻繁的小腿抽筋或緊繃，可能暗示著你對即將到來的未來感到不安，或者是你正在逼迫自己走一條並不真正想走的路。透過這種強而有力的伸展和踩實，能給大腦傳遞一個信號：「我已經站穩了，我掌控著前進的節奏。」"}
+];
+const $q=document.getElementById('q'),$list=document.getElementById('list'),$chips=document.getElementById('chips');
+let page=0;
+const pages=[0,1,2,3,4,5];
+$chips.innerHTML=pages.map(n=>`<button class="chip${n===0?' on':''}" data-p="${n}">${n?'('+n+')':'全部'}</button>`).join(' ');
+$chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;page=+b.dataset.p;[...$chips.children].forEach(x=>x.classList.toggle('on',x===b));render()};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hl(s,q){s=esc(s);if(!q)return s;const r=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');return s.replace(r,m=>`<mark>${m}</mark>`)}
+function render(){
+  const q=$q.value.trim();
+  const items=DATA.filter(d=>(!page||d.p===page)&&(!q||[d.t,d.ex,d.how,d.aff,d.note].join(' ').toLowerCase().includes(q.toLowerCase())));
+  $list.innerHTML=items.length?items.map(d=>`
+  <article class="card">
+    <div class="head" style="background:${d.c}"><span class="ico">${d.i}</span><span>${hl(d.t,q)}</span><span class="page">地圖(${d.p})</span></div>
+    <div class="sec ex">${hl(d.ex,q)}</div>
+    <div class="sec"><div class="lbl">做法</div>${hl(d.how,q)}</div>
+    <div class="sec aff"><span class="lbl">心理暗示：</span>${hl(d.aff,q)}</div>
+    <div class="sec note">${hl(d.note,q)}</div>
+  </article>`).join(''):'<div class="empty">找不到符合的內容</div>';
+}
+$q.addEventListener('input',render);
+render();
+</script>
+</body>
+</html>

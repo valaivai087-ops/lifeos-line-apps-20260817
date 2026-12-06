@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LifeOS健康APP推薦</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #fff; color: #222;
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    font-size: 20px; line-height: 1.6;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  .sub { color: #555; margin: 0 0 20px; font-size: 18px; }
+  input[type=search] {
+    width: 100%; font-size: 20px; padding: 14px 16px;
+    border: 2px solid #ccc; border-radius: 10px; background: #fff; color: #222;
+  }
+  input[type=search]:focus { outline: none; border-color: #2a7ae2; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+  .chip {
+    font-size: 18px; padding: 8px 16px; border: 2px solid #ddd; border-radius: 999px;
+    background: #fff; color: #333; cursor: pointer;
+  }
+  .chip.on { border-color: #2a7ae2; color: #2a7ae2; font-weight: bold; }
+  h2 {
+    font-size: 22px; margin: 28px 0 10px; padding-bottom: 6px;
+    border-bottom: 2px solid #eee; color: #2a7ae2;
+  }
+  .card {
+    background: #fff; border: 1px solid #e3e3e3; border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 12px;
+  }
+  .card h3 { font-size: 22px; margin: 0 0 4px; }
+  .card p { margin: 0 0 12px; color: #444; }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btns a, .btns button {
+    font-size: 18px; padding: 8px 18px; border-radius: 8px; cursor: pointer;
+    text-decoration: none; border: 2px solid #2a7ae2; font-family: inherit;
+  }
+  .btns a { background: #2a7ae2; color: #fff; }
+  .btns button { background: #fff; color: #2a7ae2; }
+  .empty { color: #777; text-align: center; padding: 30px 0; display: none; }
+  .tools { margin-top: 30px; text-align: center; }
+  .tools button {
+    font-size: 18px; padding: 10px 22px; border-radius: 8px; border: 2px solid #999;
+    background: #fff; color: #333; cursor: pointer; font-family: inherit;
+  }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    background: #222; color: #fff; padding: 10px 20px; border-radius: 8px;
+    font-size: 18px; display: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📱 LifeOS 健康 APP 推薦</h1>
+  <p class="sub">共 13 個，點「開啟」直接使用</p>
+
+  <input type="search" id="q" placeholder="搜尋：代謝、腸胃、壓力、情緒…">
+  <div class="chips" id="chips"></div>
+
+  <div id="list"></div>
+  <div class="empty" id="empty">找不到符合的 APP</div>
+
+  <div class="tools"><button id="copyAll">複製目前清單（可貼到 LINE）</button></div>
+</div>
+<div class="toast" id="toast">已複製</div>
+
+<script>
+const APPS = [
+  { cat: "不知道從哪開始", name: "LifeOS 快速診斷推薦器", desc: "回答幾題，告訴你該先用哪個 APP。", url: "https://valaivai087-ops.github.io/lifeos-line-apps-20260817/lifeos-quick-diagnosis.html" },
+  { cat: "不知道從哪開始", name: "Health Life OS 健康生活作業系統", desc: "健康知識總入口，可直接搜尋查詢。", url: "https://membership-app-e2147.web.app/lifeos/health-life-os-complete.html" },
+
+  { cat: "整體健康", name: "健康工程 Health OS", desc: "列出每天該做的健康事項。", url: "https://valaivai087-ops.github.io/lifeos-line-apps-20260817/health-engineering.html" },
+  { cat: "整體健康", name: "功能健康系統｜七大生理平衡", desc: "用七大生理系統自我檢查，找出最需要先處理的部分。", url: "https://valaivai087-ops.github.io/functional_health_system" },
+  { cat: "整體健康", name: "Health Life OS 100 健康模型", desc: "輸入你的狀況，整理出保養方向。", url: "https://membership-app-e2147.web.app/healthlifeOS" },
+  { cat: "整體健康", name: "健康逆熵｜知識模組 × 產品方案", desc: "健康知識分成模組，並對照相應的產品方案。", url: "https://valaivai087-ops.github.io/lifeos-wisdom-language-apps/health-negentropy-app.html" },
+
+  { cat: "代謝", name: "代謝控制儀表板", desc: "代謝相關指標集中在一頁查看。", url: "https://membership-app-e2147.web.app/platform/health-medicine/metabolic-control-dashboard.html" },
+  { cat: "代謝", name: "代謝工程 Metabolic OS", desc: "說明代謝如何運作，教你建立管理習慣。", url: "https://valaivai087-ops.github.io/lifeos-line-apps-20260817/metabolism-engineering.html" },
+
+  { cat: "腸胃", name: "脾胃 LifeOS｜腸腦健康", desc: "脾胃與腸腦健康的日常保養知識。", url: "https://valaivai087-ops.github.io/lifeos-line-apps-20260817/gut-brain-wisdom.html" },
+  { cat: "腸胃", name: "腸胃資料整合｜85 篇 × 99 項團購", desc: "85 篇腸胃文章，對照 99 項團購產品。", url: "https://valaivai087-ops.github.io/lifeos-line-apps-20260817/gut85-products99.html" },
+
+  { cat: "壓力與情緒", name: "壓力診斷系統（中英雙語）", desc: "找出壓力來源，列出對應做法。", url: "https://valaivai087-ops.github.io/lifeos-community-diagnosis-apps-20260821/stress-diagnosis-system-bilingual.html" },
+  { cat: "壓力與情緒", name: "你不是懶，是皮質醇太高", desc: "說明長期壓力讓皮質醇升高，為什麼會讓人提不起勁。", url: "https://valaivai087-ops.github.io/lifeos-line-apps-20260817/cortisol-system.html" },
+  { cat: "壓力與情緒", name: "Emotion Life OS 情緒生活作業系統", desc: "情緒來時，照步驟記錄、整理、調整。", url: "https://membership-app-e2147.web.app/lifeos/emotion-life-os.html" }
+];
+
+const CATS = ["全部", ...new Set(APPS.map(a => a.cat))];
+let cat = "全部";
+const $ = id => document.getElementById(id);
+
+function visible() {
+  const q = $("q").value.trim().toLowerCase();
+  return APPS.filter(a =>
+    (cat === "全部" || a.cat === cat) &&
+    (!q || (a.name + a.desc + a.cat).toLowerCase().includes(q)));
+}
+
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function render() {
+  $("chips").innerHTML = CATS.map(c =>
+    `<button class="chip${c === cat ? " on" : ""}" data-c="${c}">${c}</button>`).join("");
+  const items = visible();
+  let html = "", last = "";
+  items.forEach(a => {
+    if (a.cat !== last) { html += `<h2>${esc(a.cat)}</h2>`; last = a.cat; }
+    html += `<div class="card"><h3>${esc(a.name)}</h3><p>${esc(a.desc)}</p>
+      <div class="btns"><a href="${a.url}" target="_blank" rel="noopener">開啟</a>
+      <button data-u="${a.url}">複製連結</button></div></div>`;
+  });
+  $("list").innerHTML = html;
+  $("empty").style.display = items.length ? "none" : "block";
+}
+
+function copy(text) {
+  const done = () => { $("toast").style.display = "block"; setTimeout(() => $("toast").style.display = "none", 1200); };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done);
+  } else {
+    const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t);
+    t.select(); document.execCommand("copy"); t.remove(); done();
+  }
+}
+
+$("q").addEventListener("input", render);
+$("chips").addEventListener("click", e => { if (e.target.dataset.c) { cat = e.target.dataset.c; render(); } });
+$("list").addEventListener("click", e => { if (e.target.dataset.u) copy(e.target.dataset.u); });
+$("copyAll").addEventListener("click", () => {
+  let out = "📱 推薦 LifeOS App\n", last = "";
+  visible().forEach(a => {
+    if (a.cat !== last) { out += `\n【${a.cat}】\n`; last = a.cat; }
+    out += `${a.name}\n${a.desc}\n${a.url}\n`;
+  });
+  copy(out.trim());
+});
+render();
+</script>
+</body>
+</html>

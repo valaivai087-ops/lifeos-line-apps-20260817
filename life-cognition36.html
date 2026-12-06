@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人生認知操作系統36模型｜雙語APP</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#23211d;--muted:#77716a;--line:#e5e0d6;--acc:#2f6f6a;--acc2:#e6f0ee;--warn:#b8742a;
+--l0:#3b6ea5;--l1:#8a5aa8;--l2:#c0632f;--l3:#2f8a5b;--l4:#a88a1f;--l5:#b0456a}
+@media (prefers-color-scheme:dark){:root{--bg:#171715;--card:#22211e;--ink:#ece8e0;--muted:#a39d93;--line:#38352f;--acc:#6cc0b7;--acc2:#21332f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px 0}
+.top{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.top h1{font-size:18px;margin:0;flex:1 1 220px;line-height:1.3}
+.top h1 small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+#q{flex:1 1 240px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:15px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--ink);padding:8px 11px;cursor:pointer;font-size:14px}
+.seg button.on{background:var(--acc);color:#fff}
+nav{max-width:1100px;margin:8px auto 0;display:flex;gap:4px;overflow-x:auto}
+nav button{border:0;background:none;color:var(--muted);padding:9px 12px;font-size:15px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{color:var(--ink);border-color:var(--acc);font-weight:600}
+nav .en{display:inline!important;font-size:12px;margin-left:4px}
+main{max-width:1100px;margin:auto;padding:16px}
+#count{font-size:13px;color:var(--muted);margin:0 0 8px}
+.panel{display:none}.panel.on{display:block}
+.ptag{display:none;font-weight:700;color:var(--acc);margin:18px 0 4px;font-size:14px}
+.searching .panel{display:block}.searching .ptag{display:block}.searching .chips,.searching .tool{display:none}
+.sec{margin:0 0 26px}
+.sec>h2{font-size:19px;margin:6px 0 4px;line-height:1.4}
+.sec>.sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h3{font-size:16px;margin:0 0 6px;line-height:1.4}
+.card p{margin:4px 0}
+.num{display:inline-block;min-width:30px;padding:0 6px;margin-right:6px;border-radius:7px;background:var(--acc2);color:var(--acc);font-weight:700;font-size:13px;text-align:center}
+.lab{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);margin-top:6px}
+.lab .en{display:inline!important;margin-left:4px}
+.alt{color:var(--muted);font-size:14px}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-right:4px;color:var(--muted)}
+details{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.hl{background:var(--acc2);border-color:var(--acc)}
+.big{font-size:17px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:5px 12px;cursor:pointer;font-size:14px}
+.chips button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.chips .en{display:inline!important;font-size:12px;margin-left:3px;opacity:.8}
+.L0{border-left:4px solid var(--l0)}.L1{border-left:4px solid var(--l1)}.L2{border-left:4px solid var(--l2)}.L3{border-left:4px solid var(--l3)}.L4{border-left:4px solid var(--l4)}.L5{border-left:4px solid var(--l5)}
+.lf-hide{display:none}.searching .lf-hide{display:block}
+.hide{display:none!important}
+/* language */
+.lang-zh .en{display:none}.lang-en .zh{display:none}
+.lang-both .en{display:block;color:var(--muted);font-size:.9em}
+.lang-both h2 .en,.lang-both h3 .en{font-weight:500}
+/* checkin */
+.tool{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tool input[type=date]{padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
+.bar{flex:1 1 200px;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0}
+.hist{display:flex;gap:4px}
+.hist span{width:34px;text-align:center;font-size:11px;border-radius:6px;padding:2px 0;background:var(--line);color:var(--muted)}
+label.ck{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+label.ck input{width:20px;height:20px;margin-top:3px;accent-color:var(--acc);flex:none}
+.card.done{background:var(--acc2)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.pills span{padding:3px 10px;border-radius:16px;border:1px solid var(--line);font-size:13px}
+.pills span.ok{background:var(--acc);color:#fff;border-color:var(--acc)}
+textarea,.fld{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:7px 9px;font:inherit;font-size:14px;margin-top:4px}
+textarea{min-height:52px;resize:vertical}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:7px 12px;cursor:pointer;font-size:14px}
+@media (max-width:600px){.grid{grid-template-columns:1fr}.top h1{font-size:16px}}
+</style>
+</head>
+<body class="lang-both">
+<header>
+ <div class="top">
+  <h1>人生認知操作系統 Life OS<small>36 個模型 · 框架 · 工具 · 每日打卡｜Bilingual 中英雙語</small></h1>
+  <input id="q" type="search" placeholder="搜尋 Search…（中文或 English）">
+  <div class="seg" id="lang"><button data-l="zh">中文</button><button data-l="en">EN</button><button data-l="both">雙語</button></div>
+ </div>
+ <nav id="tabs">
+  <button data-t="frame">認知框架<span class="en">Framework</span></button>
+  <button data-t="models">36模型<span class="en">36 Models</span></button>
+  <button data-t="tools">整合工具<span class="en">Tools</span></button>
+  <button data-t="check">每日打卡<span class="en">Check-in</span></button>
+ </nav>
+</header>
+<main>
+ <p id="count"></p>
+ <section class="panel" id="p-frame"></section>
+ <section class="panel" id="p-models"></section>
+ <section class="panel" id="p-tools"></section>
+ <section class="panel" id="p-check"></section>
+</main>
+
+<script>
+/* ============ DATA ============ */
+// 1. 原始框架（10張卡）
+const FRAME_TITLE=["過好這一生，需要什麼樣的認知體系框架？","What cognitive framework do you need to live this life well?"];
+const FRAME=[
+{t:["總論：建立人生底層操作系統","Overview: Build Your Life’s Underlying Operating System"],items:[{h:null,l:[
+"智力的本質是適應，而適應依賴於不斷重建認知結構。","The essence of intelligence is adaptation, and adaptation depends on continually rebuilding your cognitive structures.",
+"想把這一生過得清醒、自治、可控、不內耗，核心不是學更多知識，而是搭建一套能解釋世界、指導行動、安放情緒的「底層操作系統」。","To live clear-headed, self-consistent, in control and free of inner friction, the key isn’t learning more facts but building an “underlying operating system” that explains the world, guides action and settles emotions.",
+"下面給你一套可直接落地的認知體系＋理論模型，結構完整、邏輯自治、適合長期踐行。","Below is a practical cognitive system plus theoretical models: complete in structure, internally consistent, and suited to long-term practice."]}]},
+{t:["一、先立一個總綱：人生的底層公理","I. First Principles: The Underlying Axioms of Life"],items:[{h:null,l:[
+"先把最根本的共識定下來，後面所有模型都基於此。","Settle the most fundamental premises first; every later model builds on them.",
+"01｜世界是複雜且不確定的，沒有唯一真理，只有局部有效。","01 | The world is complex and uncertain; there is no single truth, only what works locally.",
+"02｜人是有限理性的，情緒、本能、環境都會扭曲判斷。","02 | Humans have bounded rationality; emotion, instinct and environment all distort judgment.",
+"03｜人生是長期複利系統，微小持續的行為決定最終結果。","03 | Life is a long-term compounding system; small, consistent actions determine the final outcome.",
+"04｜痛苦來自預期與現實的落差，快樂來自可控感與意義感。","04 | Suffering comes from the gap between expectation and reality; happiness comes from a sense of control and meaning.",
+"05｜所有關係本質是價值交換，情緒價值、物質價值、信息價值。","05 | All relationships are at heart an exchange of value: emotional, material and informational.",
+"這套公理能幫你快速過濾雞湯、玄學、極端觀點。","These axioms help you quickly filter out feel-good platitudes, mysticism and extreme views."]}]},
+{t:["二、第一層認知：世界觀模型——如何理解這個世界","II. Layer 1: Worldview Models — How to Understand the World"],items:[
+{h:["1. 系統思維模型","1. Systems Thinking Model"],l:[
+"世界不是線性因果，而是多層嵌套系統。","The world isn’t linear cause and effect but layers of nested systems.",
+"看問題不只看單點，看結構、反饋、延遲、邊界。","Look beyond single points: look at structure, feedback, delays and boundaries.",
+"遇事三問：","Three questions for any situation:",
+"（1）這是要素問題，還是結構問題？","(1) Is this a problem of components or of structure?",
+"（2）有正反饋還是負反饋？","(2) Is there positive or negative feedback?",
+"（3）長期會自我強化還是自我修復？","(3) Over time, will it reinforce itself or correct itself?"]},
+{h:["2. 概率與不確定性模型","2. Probability & Uncertainty Model"],l:[
+"放棄「必須怎樣」，接受「大概率怎樣」。","Drop “it must be so”; accept “it’s probably so.”",
+"人生是多次下注，不是一次賭命。","Life is many bets, not one all-in gamble.",
+"核心策略：大概率正確的事重複做，小概率致命的事絕不碰。","Core strategy: repeat what is probably right; never touch what is unlikely but fatal."]},
+{h:["3. 演化與競爭模型","3. Evolution & Competition Model"],l:[
+"社會運行底層是篩選機制：資源、機會、地位永遠稀缺。","Society runs on selection: resources, opportunities and status are always scarce.",
+"真正的穩定，來自適應性，不是鐵飯碗。","Real stability comes from adaptability, not a guaranteed job.",
+"不與時代對抗，不與趨勢硬剛。","Don’t fight your era; don’t go head-to-head with trends."]},
+{h:["4. 人性模型","4. Human Nature Model"],l:[
+"人同時有：動物性、社會性、精神性。","People are at once animal, social and spiritual.",
+"行為驅動四件套：趨利、避害、從眾、慕強。","Four drivers of behavior: seeking gain, avoiding harm, following the crowd, admiring the strong.",
+"永遠不要考驗人性，要設計規則約束人性。","Never test human nature; design rules that constrain it."]}]},
+{t:["三、第二層認知：自我觀模型——如何理解自己","III. Layer 2: Self Models — How to Understand Yourself"],items:[
+{h:["1. 分層自我模型","1. Layered Self Model"],l:[
+"把自己拆成三層：","Break yourself into three layers:",
+"本能層：情緒、欲望、恐懼、衝動。","Instinct layer: emotions, desires, fears, impulses.",
+"理性層：邏輯、計劃、反思、決策。","Reason layer: logic, planning, reflection, decisions.",
+"精神層：意義、價值、使命、信仰。","Spirit layer: meaning, values, mission, faith.",
+"過得好的人，不是沒有本能，而是理性能駕馭本能，精神能統領理性。","People who live well still have instincts; their reason steers instinct, and their spirit guides reason."]},
+{h:["2. 成長型心智模型","2. Growth Mindset Model"],l:[
+"能力不是固定值，是可塑結構。","Ability isn’t a fixed value; it’s a malleable structure.",
+"失敗不是評價，是信息反饋。","Failure isn’t a verdict; it’s feedback.",
+"核心信念：我可以通過學習和行動改變現狀。","Core belief: I can change my situation through learning and action."]},
+{h:["3. 需求層次模型（實用版）","3. Hierarchy of Needs (Practical Version)"],l:[
+"按優先級排序：","In order of priority:",
+"01｜生存安全（健康、錢、穩定）。","01 | Survival & safety (health, money, stability).",
+"02｜關係歸屬（親情、友情、愛情）。","02 | Belonging (family, friendship, love).",
+"03｜自尊認可（能力、地位、價值）。","03 | Esteem (competence, status, worth).",
+"04｜自我實現（熱愛、使命、創造）。","04 | Self-actualization (passion, mission, creation).",
+"跳過下層硬衝上層，多半會崩潰。","Skip the lower levels and force your way up, and you’ll likely collapse."]},
+{h:["4. 能量管理模型","4. Energy Management Model"],l:[
+"人不是機器，是能量體：","You’re not a machine; you’re a system of energy:",
+"生理能量：睡眠、飲食、運動。","Physical energy: sleep, diet, exercise.",
+"情緒能量：關係、壓力、環境。","Emotional energy: relationships, stress, environment.",
+"專注能量：深度工作、無干擾時間。","Focus energy: deep work, uninterrupted time.",
+"人生不是時間管理，是能量管理。","Life isn’t time management; it’s energy management."]}]},
+{t:["四、第三層認知：方法論模型——如何行動與成事","IV. Layer 3: Method Models — How to Act and Get Things Done"],items:[
+{h:["1. 目標－手段模型","1. Ends–Means Model"],l:[
+"區分目標（想要什麼）和手段（怎麼得到）。","Separate ends (what you want) from means (how you get it).",
+"很多人痛苦是把手段當目標：賺錢為了生活，不是為了賺錢本身。","Much suffering comes from treating means as ends: you earn money to live, not for money itself."]},
+{h:["2. 閉環行動模型（PDCA簡化版）","2. Closed-Loop Action Model (Simplified PDCA)"],l:[
+"計劃 → 執行 → 檢查 → 調整。","Plan → Do → Check → Adjust.",
+"凡事不求完美，但求有閉環、可迭代。","Don’t aim for perfect; aim for a closed loop you can iterate."]},
+{h:["3. 複利模型","3. Compounding Model"],l:[
+"所有長期收益都來自複利：","All long-term gains come from compounding:",
+"財富複利。","Compounding wealth.","認知複利。","Compounding knowledge.","人脈複利。","Compounding connections.","健康複利。","Compounding health.",
+"關鍵：方向正確＋持續投入＋時間複利。","Key: right direction + sustained investment + time."]},
+{h:["4. 成本－收益模型","4. Cost–Benefit Model"],l:[
+"做任何事前問三句：","Ask three questions before doing anything:",
+"我要付出什麼？","What will I pay?","我能得到什麼？","What will I gain?","不做會失去什麼？","What will I lose if I don’t?",
+"不情緒化決策，不被道德綁架，不被面子綁架。","Don’t decide on emotion; don’t be held hostage by moral pressure or by saving face."]},
+{h:["5. 止損與邊界模型","5. Stop-Loss & Boundary Model"],l:[
+"知道什麼絕對不能做，比知道做什麼更重要。","Knowing what you must never do matters more than knowing what to do.",
+"爛關係、爛工作、爛情緒，要果斷止損。","Bad relationships, bad jobs, bad moods: cut your losses decisively.",
+"人生最大的智慧之一：及時退出。","One of life’s greatest wisdoms: knowing when to quit."]}]},
+{t:["五、第四層認知：關係與社會模型——如何與人相處","V. Layer 4: Relationship & Social Models — How to Get Along with People"],items:[
+{h:["1. 互惠利他模型","1. Reciprocal Altruism Model"],l:[
+"長期關係靠雙向奔赴，不是單方面犧牲。","Lasting relationships need both sides moving toward each other, not one-sided sacrifice.",
+"先給予價值，再期待回報。","Give value first, then expect a return.",
+"不討好、不依附、不控制。","Don’t people-please, don’t cling, don’t control."]},
+{h:["2. 邊界感模型","2. Boundaries Model"],l:[
+"關係痛苦大多來自邊界不清。","Most pain in relationships comes from unclear boundaries.",
+"明確：我能接受什麼，不能接受什麼。","Be clear about what you can and cannot accept.",
+"溫和而堅定，是最高級的社交姿態。","Gentle yet firm is the highest social stance."]},
+{h:["3. 識人模型","3. Reading People Model"],l:[
+"看三點就夠：","Three things are enough to watch:",
+"利益前的選擇。","Their choices when interests are at stake.",
+"壓力下的情緒。","Their emotions under pressure.",
+"對弱者的態度。","How they treat the weak.",
+"這比語言靠譜一萬倍。","This is ten thousand times more reliable than words."]}]},
+{t:["六、第五層認知：意義與精神模型——如何安放內心","VI. Layer 5: Meaning & Spirit Models — How to Settle the Mind"],items:[
+{h:["1. 存在與意義模型","1. Existence & Meaning Model"],l:[
+"人生本無預設意義，意義是你自己賦予的。","Life has no preset meaning; meaning is what you give it.",
+"不追問「人生有什麼意義」，而去創造「讓我覺得值得的事」。","Instead of asking “what is the meaning of life,” create “things I find worthwhile.”"]},
+{h:["2. 苦難與接納模型","2. Suffering & Acceptance Model"],l:[
+"痛苦不可避免，但受苦是選擇。","Pain is inevitable, but suffering is a choice.",
+"接納無常，接納不完美，接納自己有限。","Accept impermanence, imperfection and your own limits.",
+"內心強大＝能承受現實，也能溫柔待己。","Inner strength = being able to bear reality and be gentle with yourself."]},
+{h:["3. 當下覺知模型","3. Present-Moment Awareness Model"],l:[
+"焦慮來自未來，抑鬱來自過去。","Anxiety comes from the future; depression from the past.",
+"唯一真實的是此刻。","The only thing real is this moment.",
+"能安住當下，就已經贏過絕大多數人。","If you can rest in the present, you’re already ahead of most people."]}]},
+{t:["七、把整套體系濃縮成一句總口訣","VII. The Whole System in One Mantra"],hl:true,items:[{h:null,l:[
+"理解世界靠系統與概率。","Understand the world through systems and probability.",
+"理解自己靠分層與能量。","Understand yourself through layers and energy.",
+"成事靠複利與閉環。","Get things done through compounding and closed loops.",
+"處世靠邊界與互惠。","Deal with people through boundaries and reciprocity.",
+"安心靠接納與當下。","Find peace through acceptance and the present."]}]}
+];
+
+// 2. 六大層次
+const LAYERS=[
+{s:["世界","World"],v2:["世界認知：建立理解現實的能力","World Cognition: Building the Ability to Understand Reality"],v1:["世界認知：理解世界如何運作","World Cognition: Understanding How the World Works"],ck:["世界認知OS：看懂世界","World OS: See the World Clearly"],out:["提高判斷力，減少錯誤假設與無效努力。","Sharper judgment, fewer false assumptions and wasted efforts."]},
+{s:["自我","Self"],v2:["自我認知：學會理解與調節自己","Self Cognition: Learning to Understand and Regulate Yourself"],v1:["自我認知：理解自己的身心與行為","Self Cognition: Understanding Your Body, Mind and Behavior"],ck:["自我認知OS：管理自己","Self OS: Manage Yourself"],out:["提高自我覺察、情緒調節與精力使用效率。","Greater self-awareness, emotional regulation and energy efficiency."]},
+{s:["行動","Action"],v2:["行動認知：讓想法真正產生改變","Action Cognition: Turning Ideas into Real Change"],v1:["行動認知：把知識轉換成成果","Action Cognition: Turning Knowledge into Results"],ck:["行動能力OS：解決問題","Action OS: Solve Problems"],out:["把知識轉成能力，把問題轉成改善機會。","Knowledge becomes ability; problems become chances to improve."]},
+{s:["關係","Relations"],v2:["關係認知：讓人際互動走向長期互惠","Relationship Cognition: Toward Long-term Reciprocity"],v1:["關係認知：理解人性與建立互惠","Relationship Cognition: Understanding Human Nature and Building Reciprocity"],ck:["關係經營OS：互惠利他","Relationship OS: Reciprocity"],out:["降低關係內耗，建立尊重、責任與長期互惠。","Less relational friction; more respect, responsibility and long-term reciprocity."]},
+{s:["資源","Resources"],v2:["資源認知：保留財務安全與人生選擇權","Resource Cognition: Financial Security and Freedom of Choice"],v1:["資源認知：管理金錢、時間與人生選擇","Resource Cognition: Managing Money, Time and Life Choices"],ck:["財富資源OS：累積選擇權","Resource OS: Accumulate Options"],out:["降低資源浪費，逐步累積財務安全與自主能力。","Less waste; steadily building financial security and autonomy."]},
+{s:["精神","Spirit"],v2:["精神認知：形成有方向、有彈性的內在生活","Spiritual Cognition: An Inner Life with Direction and Flexibility"],v1:["精神認知：建立人生意義與內在自由","Spiritual Cognition: Building Meaning and Inner Freedom"],ck:["精神意義OS：建立內在自由","Meaning OS: Build Inner Freedom"],out:["減少被舊經驗綁架，增加內在穩定與自主選擇。","Less bound by old experience; more inner stability and self-directed choice."]}
+];
+
+// 3. 36模型：[名稱, 定義(完整版), 優化策略(完整版), 最小行動(完整版), 定義(精簡版), 策略(精簡版), 行動(精簡版), 每日打卡] 各為 中,英
+const M=[
+["系統思維","Systems Thinking",
+"任何結果都可能受到多種條件共同影響，不能只尋找單一原因。","Any outcome may be shaped by many conditions together; don’t look for a single cause.",
+"分析問題時，把相關人物、環境、資源、規則與回饋連接起來，找出彼此如何影響。","When analyzing a problem, connect the people, environment, resources, rules and feedback involved, and see how they affect each other.",
+"每天挑選一件事情，記下三個可能造成結果的因素。","Each day, pick one situation and note three factors that may have caused the outcome.",
+"世界不是單一因果，而是多個因素互相影響。","The world isn’t single cause and effect; many factors influence each other.",
+"遇到問題，先畫出人物、資源、規則、環境與回饋的關係。","When facing a problem, first map the relationships among people, resources, rules, environment and feedback.",
+"每天找一件事，寫下三個影響因素。","Each day, find one matter and write down three influencing factors.",
+"找出今天一個問題背後的3個影響因素。","Identify 3 factors behind one of today’s problems."],
+["第一性原理","First Principles",
+"別人的經驗可以參考，但真正重要的是弄清楚事情成立的基本條件。","Others’ experience is a useful reference, but what really matters is understanding the basic conditions that make something work.",
+"將眼前的困難分成客觀事實、個人假設、現有限制及可以調整的部分。","Split the difficulty in front of you into objective facts, personal assumptions, current constraints and adjustable parts.",
+"面對一個問題，連續追問三次「為什麼」。","Facing a problem, ask “why” three times in a row.",
+"不要只模仿別人的答案，要理解問題的基本條件。","Don’t just copy others’ answers; understand the basic conditions of the problem.",
+"把問題拆成事實、假設、限制與可改變的變數。","Break the problem into facts, assumptions, constraints and changeable variables.",
+"遇到困難，連續問三次「為什麼」。","When stuck, ask “why” three times in a row.",
+"遇到困難連問3次「為什麼」，找出真正需要解決的問題。","When stuck, ask “why” 3 times to find the problem that really needs solving."],
+["概率思維","Probabilistic Thinking",
+"未來存在不確定性，好的決策也不代表每次都會成功。","The future is uncertain; a good decision doesn’t guarantee success every time.",
+"同時評估成功可能性、失敗代價，以及自己承擔損失的能力。","Weigh the chance of success, the cost of failure, and your ability to absorb losses, all together.",
+"重大選擇前，分別寫出理想結果、最可能結果及最糟結果。","Before a major choice, write down the ideal, most likely and worst outcomes.",
+"人生沒有百分之百確定的選擇。","No choice in life is 100% certain.",
+"區分高機率、低機率與高損失事件。","Distinguish high-probability, low-probability and high-loss events.",
+"重要決策前，列出最好、最可能、最壞三種結果。","Before an important decision, list the best, most likely and worst outcomes.",
+"做決定前，寫出最好、最可能、最壞的3種結果。","Before deciding, write the best, most likely and worst outcomes."],
+["複雜系統","Complex Systems",
+"投入與回報不一定成正比，細微變動也可能引起明顯結果。","Input and return aren’t always proportional; small changes can produce big results.",
+"先用低成本方式驗證想法，得到有效回饋後再增加投入。","Test ideas cheaply first; invest more only after you get useful feedback.",
+"每天進行一項小規模改變，觀察實際效果。","Make one small change each day and observe its actual effect.",
+"小變化可能造成大影響，大投入也不保證大成果。","Small changes can have big effects; big investments don’t guarantee big results.",
+"先做小規模實驗，再根據回饋擴大投入。","Run small experiments first, then scale up based on feedback.",
+"每天測試一個小改變。","Test one small change every day.",
+"今天用一個小實驗驗證想法，不急著投入大量資源。","Test an idea with a small experiment today instead of rushing in with big resources."],
+["演化思維","Evolutionary Thinking",
+"外在條件不斷更新，曾經有效的方法可能逐漸失去優勢。","External conditions keep changing; methods that once worked may gradually lose their edge.",
+"持續重新評估自己的生活方式、專業能力與收入結構，避免過度依賴過去的成功經驗。","Keep reassessing your lifestyle, skills and income structure; don’t over-rely on past success.",
+"每週找出一項需要淘汰的舊觀念。","Each week, identify one old idea to retire.",
+"環境持續改變，昨天成功的方法未必適合明天。","The environment keeps changing; what worked yesterday may not suit tomorrow.",
+"定期檢查自己的技能、收入來源與生活模式是否仍然有效。","Regularly check whether your skills, income sources and lifestyle still work.",
+"每週淘汰一個過時觀念。","Retire one outdated idea each week.",
+"學習一個新觀念，檢查一個可能過時的舊方法。","Learn one new idea and check one possibly outdated method."],
+["熵增管理","Entropy Management",
+"生活若長期缺乏整理與維護，往往會累積更多混亂與負擔。","A life left long without tidying and upkeep tends to accumulate more chaos and burden.",
+"讓重要事務都有固定的整理、保養、檢查及更新程序。","Give every important area a regular routine for tidying, maintenance, checking and updating.",
+"每天改善一處雜亂空間，或簡化一項繁瑣流程。","Each day, improve one messy space or simplify one tedious process.",
+"缺乏維護的生活系統，容易逐漸累積混亂。","Life systems without maintenance gradually accumulate disorder.",
+"建立整理、保養、檢查與更新機制，減少不必要的耗損。","Build routines for tidying, upkeep, checks and updates to cut unnecessary wear.",
+"每天整理一個混亂的地方或流程。","Each day, tidy one messy place or process.",
+"整理一個空間、檔案或工作流程，減少生活混亂。","Tidy one space, file or workflow to reduce clutter."],
+["自我分層","Layered Self",
+"身體感受、情緒衝動、理性思考與人生價值，並不總是指向相同選擇。","Bodily sensations, emotional impulses, rational thought and life values don’t always point to the same choice.",
+"重要決定不要只依靠當下感受，而要同時考慮長遠影響。","Don’t base important decisions on momentary feelings alone; consider the long-term impact too.",
+"情緒出現時，先辨認感受，再決定是否採取行動。","When an emotion arises, name the feeling first, then decide whether to act.",
+"區分身體需求、情緒反應、理性判斷與長期價值。","Distinguish bodily needs, emotional reactions, rational judgment and long-term values.",
+"不要讓一時情緒決定長期人生。","Don’t let a passing emotion decide your long-term life.",
+"情緒來時，先說出自己的感受，再決定行動。","When emotions come, say what you feel first, then decide how to act.",
+"情緒出現時，分辨感受、想法與真正想採取的行動。","When emotions arise, separate the feeling, the thought and the action you really want to take."],
+["成長型心智","Growth Mindset",
+"能力並非完全由天生條件決定，練習方法與外界回饋也能影響進步。","Ability isn’t set entirely by innate traits; practice methods and feedback also shape progress.",
+"停止只用「會不會」評價自己，改為找出需要補強的技巧與訓練。","Stop judging yourself only by “can or can’t”; find the skills and training you need to strengthen.",
+"每天記下一項新學會的方法。","Each day, note one new method you learned.",
+"能力不是完全固定，可以透過練習與回饋改善。","Ability isn’t entirely fixed; it improves through practice and feedback.",
+"把「我不會」改成「我還缺少什麼方法與練習」。","Turn “I can’t” into “what methods and practice am I still missing?”",
+"每天記錄一個學會的新方法。","Record one new method learned each day.",
+"記錄今天學會的一件事，不用一次失敗否定自己。","Note one thing you learned today; don’t let one failure define you."],
+["預測編碼","Predictive Coding",
+"大腦會參照過往經驗，推測目前發生的事情及未來可能出現的結果。","The brain draws on past experience to infer what’s happening now and what may come next.",
+"當預期與現實產生落差，重新檢查自己是否套用了不適用的舊經驗。","When expectation and reality diverge, check whether you applied old experience that doesn’t fit.",
+"每天辨認一次自己的錯誤預測。","Identify one of your wrong predictions each day.",
+"大腦會利用過去經驗預測現在與未來。","The brain uses past experience to predict the present and future.",
+"當現實與預期不符時，檢查舊經驗是否造成錯誤判斷。","When reality doesn’t match expectation, check whether old experience misled you.",
+"每天找出一個自己原本想錯的地方。","Each day, find one thing you originally got wrong.",
+"找出今天一個預期與現實不同的地方，更新原本判斷。","Find one place where today differed from your expectation, and update your judgment."],
+["情緒調節","Emotion Regulation",
+"感受能提醒我們注意需求與威脅，但情緒本身不等於完整事實。","Feelings alert us to needs and threats, but an emotion isn’t the whole truth.",
+"從情緒反應回頭尋找未滿足的需求、內在期待或可能的威脅感。","Trace emotional reactions back to unmet needs, inner expectations or a sense of threat.",
+"每天問自己一次「現在的我究竟需要什麼？」","Ask yourself once a day: “What do I actually need right now?”",
+"情緒是重要訊號，但不是所有訊號都代表事實。","Emotions are important signals, but not every signal reflects fact.",
+"辨識情緒背後的需求、威脅感與未被滿足的期待。","Identify the needs, sense of threat and unmet expectations behind emotions.",
+"每天問自己「我現在真正需要什麼？」","Ask yourself daily: “What do I really need now?”",
+"壓力升高時暫停1分鐘，辨認情緒與未被滿足的需求。","When stress rises, pause 1 minute to name the emotion and the unmet need."],
+["身體能量","Physical Energy",
+"認知效率會受到休息、營養、身體活動與健康狀態影響。","Mental performance is affected by rest, nutrition, physical activity and health.",
+"建立相對穩定的生活節奏，再合理安排需要高度專注的工作。","Establish a fairly steady daily rhythm, then schedule work that needs deep focus.",
+"固定每日起床時間，並安排適合自己的運動。","Keep a fixed wake-up time and schedule exercise that suits you.",
+"睡眠、營養、運動與疾病狀態都會影響認知表現。","Sleep, nutrition, exercise and illness all affect cognitive performance.",
+"先建立穩定作息，再安排高強度學習與工作。","Build a stable routine first, then schedule intense study and work.",
+"每天固定起床時間，安排適量身體活動。","Wake at a fixed time daily and get moderate physical activity.",
+"安排規律睡眠、均衡飲食及至少10分鐘身體活動。","Keep regular sleep, a balanced diet and at least 10 minutes of activity."],
+["注意力管理","Attention Management",
+"人的認知資源有限，持續在不同工作之間切換容易增加負擔。","Mental resources are limited; constantly switching between tasks adds strain.",
+"把重要工作集中在不受打擾的時段，一次專心處理一項任務。","Put important work in uninterrupted blocks and focus on one task at a time.",
+"每天完成一段25分鐘不使用手機的專注練習。","Do one 25-minute phone-free focus session each day.",
+"注意力有限，頻繁切換任務會增加認知負荷。","Attention is limited; frequent task-switching raises cognitive load.",
+"重要工作採用單一任務與固定專注時段。","Handle important work by single-tasking in fixed focus blocks.",
+"每天安排25分鐘不看手機的專注時間。","Schedule 25 minutes of phone-free focus daily.",
+"完成25分鐘不滑手機、不切換任務的專注練習。","Complete 25 minutes of focus with no phone and no task-switching."],
+["目標與手段","Ends & Means",
+"想要得到的結果，與實現結果所使用的方法，是兩件不同的事。","The result you want and the method you use to get it are two different things.",
+"先弄清楚自己的真正需求，再決定適合採用哪些工具、工作方式與策略。","Clarify your real needs first, then choose the tools, ways of working and strategies that fit.",
+"每天確認一個最重要的目標，立刻安排第一個步驟。","Each day, confirm your most important goal and schedule the first step right away.",
+"目標是想得到的結果，手段是達成結果的方法。","A goal is the result you want; means are how you achieve it.",
+"先定義人生真正想要什麼，再選擇適合的工作與工具。","Define what you truly want in life first, then pick suitable work and tools.",
+"每天寫下一個重要目標與第一步。","Each day, write one important goal and its first step.",
+"寫下今天最重要的一個目標及第一個行動。","Write today’s single most important goal and its first action."],
+["PDCA閉環","PDCA Loop",
+"持續改善需要經歷計畫、執行、檢查及調整。","Continuous improvement runs through plan, do, check and adjust.",
+"不要只記錄投入多少時間，也要確認結果是否達到原本期待。","Don’t just log hours spent; check whether results met your expectations.",
+"每天睡前回顧一項行動的實際成效。","Before bed, review the actual result of one action.",
+"計畫、執行、檢查、調整。","Plan, do, check, adjust.",
+"不只追求努力，更要建立結果回饋與策略修正。","Beyond effort, build in result feedback and strategy correction.",
+"每天睡前檢查一件事的成果。","Check the result of one thing before bed each day.",
+"睡前檢查一項任務的結果，決定明天如何改善。","Before bed, check one task’s result and decide how to improve tomorrow."],
+["High Agency（高能動性）","High Agency",
+"面對限制時，主動尋找仍可由自己影響的部分。","When facing limits, actively look for the parts you can still influence.",
+"將不滿與抱怨轉化成明確問題，再尋找可利用的資源及解決方式。","Turn frustration and complaints into a clear problem, then find resources and solutions.",
+"每當遇到障礙，先提出一項自己做得到的改善行動。","Whenever you hit an obstacle, first propose one improvement you can make yourself.",
+"主動尋找自己可以改變的變數。","Actively look for variables you can change.",
+"把抱怨轉換成問題定義、資源搜尋與具體行動。","Turn complaints into problem definition, resource search and concrete action.",
+"遇到困難，先找出一件自己可以做的事。","When stuck, first find one thing you can do.",
+"遇到問題先找出一件自己可以主動改變的事。","When a problem arises, first find one thing you can proactively change."],
+["槓桿思維","Leverage Thinking",
+"個人能力有限，善用技術、制度及合作，可以讓相同投入創造更多成果。","Individual capacity is limited; using technology, systems and collaboration makes the same input produce more.",
+"將適合標準化的重複事務，逐步轉成AI輔助、固定模板、自動化流程或合理分工。","Gradually move repetitive, standardizable tasks to AI assistance, templates, automation or sensible delegation.",
+"每天選出一件可以減少步驟的工作。","Each day, pick one task whose steps you can reduce.",
+"運用工具、技術、制度與合作提高產出效率。","Use tools, technology, systems and collaboration to raise output.",
+"把重複工作交給AI、模板、自動化或適合的合作夥伴。","Hand repetitive work to AI, templates, automation or suitable partners.",
+"每天找一件可以簡化的工作。","Find one task to simplify each day.",
+"找出一項可交給AI、模板、工具或合理分工處理的任務。","Find one task that AI, a template, a tool or delegation could handle."],
+["複利思維","Compounding Thinking",
+"持續培養的能力、健康習慣與信任關係，可能隨著時間形成累積效益。","Skills, healthy habits and trust built steadily can compound over time.",
+"把資源優先投入能夠長期保留、重複運用並持續精進的技能。","Prioritize investing in skills you can keep, reuse and keep refining.",
+"每天固定練習一項重要能力10分鐘。","Practice one important skill for 10 minutes every day.",
+"持續累積技能、健康習慣與信任，有機會創造長期收益。","Steadily building skills, health habits and trust can create long-term returns.",
+"優先投入能夠反覆使用、持續改善的能力。","Prioritize abilities you can use repeatedly and keep improving.",
+"每天練習一項長期有價值的技能10分鐘。","Practice a skill of long-term value for 10 minutes daily.",
+"投入10分鐘練習一項值得長期累積的能力。","Spend 10 minutes practicing a skill worth building long-term."],
+["反脆弱策略","Antifragility",
+"適度挑戰可能幫助提升適應能力，但過度壓力也可能造成傷害。","Moderate challenges can build adaptability, but excessive stress can cause harm.",
+"在可承受的範圍內增加挑戰，同時保留足夠的安全餘裕。","Increase challenges within what you can bear, while keeping enough safety margin.",
+"每週完成一件比平常稍微困難的事情。","Each week, do one thing a little harder than usual.",
+"不是所有壓力都有益，而是透過可承受的挑戰與調整提升適應力。","Not all stress is good; adaptability grows through bearable challenges and adjustment.",
+"保留安全餘裕，避免一次承擔無法承受的風險。","Keep a safety margin; never take on a risk you can’t survive all at once.",
+"每週挑戰一件稍微超出舒適圈的小事。","Each week, take on one small thing slightly outside your comfort zone.",
+"完成一項難度稍高、但風險可以承受的小挑戰。","Complete a slightly harder challenge whose risk you can bear."],
+["人性模型","Human Nature",
+"一個人的選擇，可能同時受到需求、利益、害怕失去的事物、習慣及環境影響。","A person’s choices may be shaped at once by needs, interests, fear of loss, habits and environment.",
+"減少直接以好人或壞人分類，改為分析對方實際做了什麼，以及可能受到哪些因素驅動。","Instead of labeling people good or bad, analyze what they actually did and what may be driving them.",
+"每天選擇一件事情，試著從不同立場重新理解。","Each day, pick one matter and try to understand it from a different standpoint.",
+"人的行為受到利益、需求、恐懼、習慣與環境影響。","Behavior is driven by interests, needs, fears, habits and environment.",
+"少用好壞標籤，多觀察實際行為與背後動機。","Use fewer good/bad labels; observe actual behavior and underlying motives.",
+"每天練習從另一個角度理解一件事。","Practice understanding one thing from another angle each day.",
+"遇到不同意見時，思考對方的需求、壓力與立場。","When you meet disagreement, consider the other person’s needs, pressures and position."],
+["互惠利他","Reciprocal Altruism",
+"能長期維持的合作，不應只有一方持續犧牲，而需要合理的價值交換。","Lasting cooperation shouldn’t rely on one side always sacrificing; it needs a fair exchange of value.",
+"合作開始前，先講清楚各自負責什麼、投入多少、享有哪些權利及得到什麼回報。","Before cooperating, agree on who handles what, how much each invests, what rights each has and what each gets back.",
+"每天做一件同時對自己與他人有幫助的事。","Each day, do one thing that helps both you and others.",
+"長期合作需要價值創造、合理分工與相互尊重。","Long-term cooperation needs value creation, fair division of labor and mutual respect.",
+"明確定義每個人的投入、責任、權利與回報。","Clearly define each person’s input, responsibilities, rights and returns.",
+"每天完成一件對自己與別人都有益的事。","Each day, do one thing good for both yourself and others.",
+"做一件對他人有幫助、自己也能合理承擔的事情。","Do one thing that helps someone else and that you can reasonably afford."],
+["邊界思維","Boundaries",
+"願意幫助別人，不代表必須接受所有要求或承擔所有後果。","Being willing to help doesn’t mean accepting every request or bearing every consequence.",
+"對時間、財務、情緒投入與責任範圍建立清楚規則。","Set clear rules for your time, money, emotional investment and scope of responsibility.",
+"面對不合理要求，練習平靜說明自己可以做到的範圍。","When faced with an unreasonable request, practice calmly stating what you can do.",
+"善良不等於無限付出，幫助別人也不等於替別人承擔全部責任。","Kindness isn’t unlimited giving; helping others isn’t taking on all their responsibility.",
+"建立時間、金錢、情緒與責任界線。","Set boundaries for time, money, emotions and responsibility.",
+"對一件不合理要求練習清楚表達限制。","Practice clearly stating your limits on one unreasonable request.",
+"對一項不合理要求，清楚說明自己的能力與責任範圍。","For one unreasonable request, clearly state your capacity and responsibility."],
+["信任模型","Trust",
+"可靠的關係需要透過長期行動驗證，而不能只依靠口頭承諾。","Reliable relationships are verified by actions over time, not just verbal promises.",
+"根據實際履約情況，決定要給予多少信任與合作空間。","Decide how much trust and room to cooperate to give based on how promises are actually kept.",
+"每天履行一件自己已經答應的事。","Each day, follow through on one thing you’ve promised.",
+"信任來自長期一致、可靠與可驗證的行為。","Trust comes from consistent, reliable and verifiable behavior over time.",
+"觀察承諾是否兌現，並依實際表現調整合作程度。","Watch whether promises are kept and adjust cooperation to actual performance.",
+"每天完成一項自己答應的事情。","Complete one thing you promised each day.",
+"履行一件承諾，並根據他人實際行為調整信任程度。","Keep one promise, and adjust trust based on others’ actual behavior."],
+["溝通模型","Communication",
+"說出想法只是第一步，確認彼此理解一致才有機會減少誤會。","Speaking your mind is only step one; confirming mutual understanding is what reduces misunderstandings.",
+"依序說明客觀情況、個人感受、實際需求與具體請求。","State, in order, the objective situation, your feelings, your actual needs and a concrete request.",
+"重要溝通結束後，再確認一次雙方接下來要做什麼。","After an important conversation, confirm once more what each side will do next.",
+"溝通不只是表達，更需要確認彼此理解是否一致。","Communication isn’t just expressing; it’s confirming you understand each other.",
+"使用事實、感受、需求、請求四個步驟表達。","Express yourself in four steps: facts, feelings, needs, requests.",
+"重要談話後，確認雙方對下一步的理解。","After important talks, confirm both sides’ understanding of next steps.",
+"重要對話說清楚事實、感受、需求與具體請求。","In important conversations, state facts, feelings, needs and a concrete request."],
+["社會資本","Social Capital",
+"值得信賴的人際網絡，可以提供資訊、協助與合作的可能性。","A trustworthy network provides information, help and opportunities to collaborate.",
+"主動經營跨領域關係，重視相互尊重與長期合作，而不是只在需要幫忙時才聯絡。","Proactively build cross-field relationships based on mutual respect and long-term cooperation, not just reaching out when you need help.",
+"每週主動關心一位值得維繫關係的人。","Each week, reach out to one person worth keeping in touch with.",
+"良好的關係網絡能增加資訊、支持與合作機會。","A good network increases information, support and collaboration opportunities.",
+"建立跨領域、互相尊重且能長期合作的人際網絡。","Build a cross-disciplinary, mutually respectful, long-term network.",
+"每週主動關心一位值得維繫關係的人。","Each week, check in on one person worth keeping close.",
+"主動關心一位重要的人，或建立一次有價值的交流。","Check in on someone important, or have one valuable exchange."],
+["財富本質","The Nature of Wealth",
+"金錢能協助交換與安排資源，但不能單獨代表人生是否幸福。","Money helps exchange and allocate resources, but on its own it doesn’t measure a happy life.",
+"同時觀察收入、資產、負債、現金流及實際生活品質。","Track income, assets, liabilities, cash flow and actual quality of life together.",
+"每天檢視一筆消費，判斷它是否符合真正需求。","Each day, review one expense and judge whether it met a real need.",
+"金錢是交換、儲存與配置資源的工具，不是人生全部的目的。","Money is a tool to exchange, store and allocate resources, not life’s whole purpose.",
+"區分收入、資產、負債、現金流與生活品質。","Distinguish income, assets, liabilities, cash flow and quality of life.",
+"每天記錄一筆支出並判斷是否必要。","Record one expense daily and judge whether it was necessary.",
+"檢查今天一筆支出，確認它是否真正改善生活。","Check one expense today and whether it truly improved your life."],
+["現金流管理","Cash Flow Management",
+"即使收入不少，若支出長期超過收入，仍可能面臨財務壓力。","Even with a good income, spending more than you earn over time can bring financial stress.",
+"建立固定預算、緊急預備金及清楚的負債管理方式。","Set a fixed budget, an emergency fund and a clear way to manage debt.",
+"每週盤點收入、支出及目前可使用的現金。","Each week, tally income, expenses and the cash currently available.",
+"收入高不代表財務安全，持續入不敷出仍可能陷入困境。","High income isn’t financial security; ongoing overspending can still lead to trouble.",
+"建立生活預算、緊急預備金與負債管理制度。","Build a living budget, emergency fund and debt management system.",
+"每週檢查收入、支出與可動用現金。","Check income, spending and available cash weekly.",
+"記錄今天收入與支出，掌握可使用的資金。","Record today’s income and spending to know your available funds."],
+["機會成本","Opportunity Cost",
+"每次選擇都會占用資源，也可能讓其他機會無法實現。","Every choice uses up resources and may rule out other opportunities.",
+"除了評估一項選擇能帶來什麼，也要衡量因此放棄的時間、資源與可能收益。","Besides what a choice brings, weigh the time, resources and potential gains you give up.",
+"每天減少一件價值較低的活動。","Cut one lower-value activity each day.",
+"選擇一件事，就代表放棄其他可能。","Choosing one thing means giving up other possibilities.",
+"重要決策不只問能得到什麼，也問因此失去什麼。","For key decisions, ask not only what you gain but what you lose.",
+"每天刪除一項低價值活動。","Drop one low-value activity each day.",
+"刪除一件低價值活動，把時間還給重要目標。","Drop one low-value activity and give the time back to important goals."],
+["風險管理","Risk Management",
+"生活不可能完全排除不確定性，但可以提高面對風險的承受能力。","Life can’t eliminate uncertainty, but you can raise your capacity to withstand risk.",
+"避免所有收入、技能或資產都集中在同一個來源。","Avoid concentrating all income, skills or assets in a single source.",
+"每月找出一項最需要防範的生活或財務風險。","Each month, identify the one life or financial risk most in need of guarding against.",
+"真正的穩定不是沒有風險，而是能夠承受與處理風險。","Real stability isn’t the absence of risk but the ability to bear and handle it.",
+"避免單一收入、單一技能或單一資產成為全部依靠。","Don’t let a single income, skill or asset be your only support.",
+"每月檢查一個最大的財務或生活風險。","Check your single biggest financial or life risk monthly.",
+"辨認今天一項潛在風險，準備一個預防方法。","Identify one potential risk today and prepare one way to prevent it."],
+["能力資產","Capability Assets",
+"知識、專業技能、作品及可重複使用的系統，都可能成為持續創造價值的資源。","Knowledge, professional skills, work products and reusable systems can all keep creating value.",
+"將工作經驗整理成教材、工具、資料庫、產品或標準作業流程。","Turn work experience into teaching materials, tools, databases, products or standard operating procedures.",
+"每天保存一項未來還能再次使用的成果。","Each day, save one output you can reuse in the future.",
+"能反覆創造價值的技能、知識、作品與系統，是重要的長期資產。","Skills, knowledge, works and systems that create value repeatedly are key long-term assets.",
+"把經驗整理成教材、流程、資料庫、工具或可重複使用的產品。","Organize experience into materials, processes, databases, tools or reusable products.",
+"每天保存一個有價值的知識或工作成果。","Save one valuable piece of knowledge or work output each day.",
+"整理一份知識、教材、流程或作品，讓成果可以重複使用。","Organize one piece of knowledge, material, process or work so it can be reused."],
+["時間配置","Time Allocation",
+"如果總是忙於眼前的瑣事，真正重要的長期目標便容易被延後。","If you’re always busy with immediate trivia, truly important long-term goals easily get postponed.",
+"事先為健康、家庭、學習及核心工作保留時間，而不是等有空才安排。","Reserve time in advance for health, family, learning and core work instead of waiting until you’re free.",
+"每天優先處理一件重要但尚未緊急的事。","Each day, do one important but not-yet-urgent thing first.",
+"人生時間有限，不能讓緊急小事持續擠壓重要大事。","Life’s time is limited; don’t let urgent small things keep crowding out important big ones.",
+"優先保留健康、家庭、成長與核心工作的時間。","Prioritize time for health, family, growth and core work.",
+"每天先完成一件重要但不緊急的事。","Finish one important but non-urgent thing first each day.",
+"先完成一件重要但不緊急的事情，再處理次要雜務。","Finish one important-but-not-urgent task before secondary chores."],
+["意義模型","Meaning",
+"人生不一定存在一個等待被發現的固定答案，個人也能透過選擇與創造建立意義。","Life may not hold a fixed answer waiting to be found; you can build meaning through choice and creation.",
+"先辨識自己最重視的價值，再讓實際生活逐漸靠近這些價值。","Identify what you value most, then gradually bring your actual life closer to those values.",
+"每天完成一件自己真心認為值得做的事情。","Each day, do one thing you sincerely find worth doing.",
+"人生意義不一定是預先存在的答案，也可以透過選擇與行動建立。","Life’s meaning isn’t necessarily a preexisting answer; it can be built through choice and action.",
+"辨識自己重視的價值，讓日常行動與價值一致。","Identify your values and align daily actions with them.",
+"每天做一件自己認為值得的事情。","Do one thing you find worthwhile each day.",
+"完成一件自己真正認為值得投入的事情。","Complete one thing you truly believe is worth your effort."],
+["接納模型","Acceptance",
+"承認事情已經發生，不代表必須贊同傷害，也不代表不能尋求改變。","Acknowledging what has happened doesn’t mean endorsing harm or giving up on change.",
+"把無法控制的條件與可以調整的行動分開，將精力投入後者。","Separate what you can’t control from actions you can adjust, and put your energy into the latter.",
+"每天各寫下一件無法控制的事，以及一件仍可採取的行動。","Each day, write one thing you can’t control and one action you can still take.",
+"接受已經發生的事實，不代表認同傷害或放棄改善。","Accepting facts that have happened isn’t approving harm or abandoning improvement.",
+"區分不可控制的現實與仍然可以改變的條件。","Distinguish uncontrollable reality from conditions you can still change.",
+"寫下今天一件無法控制的事與一件能採取的行動。","Write one thing today you can’t control and one action you can take.",
+"區分一件無法控制的事，以及一件仍能改善的事。","Separate one thing you can’t control from one you can still improve."],
+["當下覺知","Present-Moment Awareness",
+"過去提供經驗，未來提供方向，而真正能開始執行的時間是現在。","The past offers experience and the future offers direction, but the only time you can act is now.",
+"當思緒反覆停留在擔憂與想像時，重新把注意力放回眼前的具體任務。","When your mind keeps looping on worry and imagination, bring attention back to the concrete task at hand.",
+"每天花2分鐘留意呼吸與身體感受。","Spend 2 minutes a day noticing your breath and body.",
+"過去可以用來學習，未來可以用來規劃，行動只能從現在開始。","The past is for learning, the future for planning; action can only start now.",
+"減少反覆空想，把注意力放回當前可執行的事情。","Cut down on idle rumination; return attention to what you can do now.",
+"每天練習2分鐘呼吸覺察。","Practice 2 minutes of breath awareness daily.",
+"用2分鐘留意呼吸與身體，再專心完成眼前任務。","Spend 2 minutes noticing breath and body, then focus on the task at hand."],
+["自我慈悲","Self-Compassion",
+"改善自己不必依靠持續的責備與羞辱，承認限制也能成為調整的起點。","Improving yourself doesn’t require constant blame and shame; admitting limits can be the starting point for change.",
+"將失誤視為方法需要修正的訊息，避免直接否定整個人。","Treat mistakes as signals that a method needs fixing, not as a verdict on your whole self.",
+"每次犯錯後，記下一個下次可以採用的做法。","After each mistake, write down one approach to try next time.",
+"承認自己的限制，不必用羞辱與苛責推動成長。","Acknowledge your limits; you don’t need shame and harshness to grow.",
+"以具體回饋代替人格否定，修正方法而不是否定自己。","Use specific feedback instead of attacking your character; fix the method, not yourself.",
+"犯錯時，寫下下一次可以怎麼做。","When you make a mistake, write what you can do next time.",
+"犯錯時停止全面否定自己，寫出下一次的改善方法。","When you err, stop condemning yourself wholesale and write how to improve next time."],
+["價值一致性","Value Alignment",
+"當生活選擇長期符合自己重視的原則，較容易形成穩定的內在方向。","When life choices align with your principles over time, a stable inner direction forms more easily.",
+"為個人價值建立優先順序，不讓外界的稱讚或批評完全左右選擇。","Rank your personal values so others’ praise or criticism doesn’t fully dictate your choices.",
+"每天檢查一項決定是否符合自己的核心價值。","Each day, check whether one decision fits your core values.",
+"內在穩定來自選擇與核心價值長期一致。","Inner stability comes from choices consistently matching core values.",
+"建立自己的價值排序，不讓外界評價完全決定人生方向。","Set your own value ranking; don’t let outside opinions fully set your direction.",
+"每天檢查一個決定是否符合自己的價值。","Check daily whether one decision fits your values.",
+"檢查今天一個選擇，是否符合自己最重要的原則。","Check whether one of today’s choices fits your most important principles."],
+["認知自由","Cognitive Freedom",
+"自由不代表沒有任何限制，而是能夠看清限制、調整想法，並逐步增加可選擇的道路。","Freedom isn’t the absence of limits; it’s seeing limits clearly, adjusting your thinking and gradually adding paths to choose from.",
+"定期重新檢查過去相信的事情，辨認哪些信念已經不符合現況。","Regularly re-examine what you’ve believed and identify beliefs that no longer fit.",
+"每週更新一個不再適用的舊觀念。","Update one outdated idea each week.",
+"真正的自由不是永遠不受限制，而是能辨識限制、更新模型與增加選擇。","True freedom isn’t never being constrained; it’s recognizing limits, updating models and adding options.",
+"定期檢查哪些信念已不適合現在的自己。","Regularly check which beliefs no longer suit who you are now.",
+"每週修正一個不再有效的舊觀念。","Revise one old idea that no longer works each week.",
+"挑戰一個舊信念，問自己是否存在更符合現實的新解釋。","Challenge one old belief: is there a new explanation that fits reality better?"]
+];
+
+// 4. 整合工具
+const TOOLS={
+title2:["過好這一生｜Life OS人生認知操作系統：6大層次 × 36個認知模型 × 36項優化策略","Living Well | Life OS: 6 Layers × 36 Cognitive Models × 36 Optimization Strategies"],
+title1:["過好這一生｜人生操作系統 Life OS：六大認知層級 × 36個核心模型 × 優化策略","Living Well | Life OS: Six Cognitive Levels × 36 Core Models × Strategies"],
+intro:["人生真正需要的，不是一套永遠不會出錯的答案，而是一個能隨著環境、經驗與需求改變，不斷升級的認知系統。","What life really needs isn’t a set of answers that’s never wrong, but a cognitive system that keeps upgrading as your environment, experience and needs change.",
+"過得好，不只取決於擁有多少知識，更取決於能否看清現實、照顧自己、做出選擇、與人合作、管理資源，並找到值得投入的方向。","Living well depends not only on how much you know but on whether you can see reality clearly, care for yourself, make choices, work with others, manage resources and find a direction worth committing to."],
+core1:["核心理念：人生不是追求永遠正確，而是建立一套能夠持續修正錯誤、適應變化、創造價值的操作系統。","Core idea: life isn’t about always being right, but about building an operating system that keeps correcting mistakes, adapting to change and creating value."],
+formula:["人生品質＝健康基礎 × 認知精度 × 行動能力 × 關係品質 × 資源配置 × 持續更新能力。","Quality of life = Health foundation × Cognitive accuracy × Ability to act × Relationship quality × Resource allocation × Capacity for continual renewal."],
+note2:["這是一個用來整理思考的概念公式，並非經過科學驗證的數學定律。","This is a conceptual formula for organizing thought, not a scientifically verified mathematical law."],
+note1:["這是幫助思考的概念模型，不是經過科學驗證的數學公式。","This is a conceptual model to aid thinking, not a scientifically validated formula."],
+four:{t2:["整合運用｜遇到任何人生問題，都用四層架構分析","Integration | Analyze Any Life Problem with a Four-Layer Framework"],t1:["四層整合｜人生問題的高維解套框架","Four-Layer Integration | A Higher-Dimensional Framework for Untangling Life Problems"],items:[
+[["本體層","Essence Layer"],["先確認真正重要的是健康、安全、尊嚴、自由、關係，還是人生意義。","First confirm what truly matters: health, safety, dignity, freedom, relationships, or meaning in life."],["我真正要維護的是什麼？健康、安全、尊嚴、自由、關係或意義？","What am I really trying to protect? Health, safety, dignity, freedom, relationships or meaning?"]],
+[["結構層","Structure Layer"],["再檢查相關人物、資源、制度、限制及互動關係如何組合。","Then examine how the people, resources, systems, constraints and interactions involved fit together."],["哪些資源、角色、規則、限制與關係正在影響結果？","Which resources, roles, rules, constraints and relationships are shaping the outcome?"]],
+[["機制層","Mechanism Layer"],["找出讓問題反覆發生的行為模式、回饋循環，以及可能打破循環的關鍵。","Find the behavior patterns and feedback loops that keep the problem recurring, and the key that could break the cycle."],["哪些行為與回饋正在強化問題？哪些因素能改變循環？","Which behaviors and feedback are reinforcing the problem? What could change the loop?"]],
+[["行動層","Action Layer"],["最後選擇一個風險可控、容易開始，而且能觀察結果的最小改變。","Finally, choose the smallest change that is low-risk, easy to start and has observable results."],["現在最小、最安全、最容易驗證的改變是什麼？","What is the smallest, safest, most easily tested change right now?"]]]},
+seven:{t2:["七步更新循環｜讓認知系統不斷提高準確度","Seven-Step Update Cycle | Keep Raising Your System’s Accuracy"],t1:["七大更新機制｜讓人生操作系統持續進化","Seven Update Mechanisms | Keep Your Life OS Evolving"],items:[
+[["每日觀察","Daily Observation"],["記錄今天真正發生的事情。","Record what actually happened today."],["今天發生了什麼？","What happened today?"]],
+[["每日辨識","Daily Discernment"],["將客觀事實與個人解釋分開。","Separate objective facts from your interpretations."],["事實與我的解釋有何不同？","How do the facts differ from my interpretation?"]],
+[["每日預測","Daily Prediction"],["推估目前的行動持續下去可能出現什麼結果。","Estimate what will happen if current actions continue."],["如果繼續這樣做，可能發生什麼？","If I keep doing this, what might happen?"]],
+[["每日行動","Daily Action"],["找出自己有能力調整的關鍵變數。","Find the key variable you’re able to adjust."],["我能改變哪個變數？","Which variable can I change?"]],
+[["每日回饋","Daily Feedback"],["比較實際結果與先前預期是否一致。","Compare actual results with what you expected."],["結果是否符合原先預測？","Did the result match my prediction?"]],
+[["每週修正","Weekly Revision"],["決定哪些方法繼續使用、哪些停止、哪些需要改善。","Decide which methods to keep, which to stop and which to improve."],["哪些策略要保留、停止或調整？","Which strategies should I keep, stop or adjust?"]],
+[["每月重構","Monthly Rebuild"],["檢查目前整套生活安排是否仍然支持長期方向。","Check whether your overall life setup still supports your long-term direction."],["目前的生活系統是否仍支持長期目標？","Does my current life system still support my long-term goals?"]]]},
+week:{t2:["每週六大檢查｜確認人生是否朝理想方向前進","Six Weekly Checks | Is Life Heading Where You Want?"],t1:["人生六大系統｜每週健康檢查表","Six Life Systems | Weekly Health Checklist"],items:[
+[["身體系統","Body System"],["睡眠、營養、運動及必要的健康照護是否得到重視？","Are sleep, nutrition, exercise and necessary healthcare getting attention?"],["睡眠、飲食、運動、疾病照護是否穩定？","Are sleep, diet, exercise and medical care stable?"]],
+[["認知系統","Cognitive System"],["是否願意學習新資訊、驗證假設及修正原本的判斷？","Am I willing to learn new information, test assumptions and revise my judgments?"],["是否持續學習、驗證與修正錯誤？","Am I continually learning, verifying and correcting errors?"]],
+[["行動系統","Action System"],["重要目標是否有實際進展，並且能根據結果調整做法？","Are important goals making real progress, with methods adjusted to results?"],["是否有明確目標、執行成果與回饋？","Are there clear goals, results and feedback?"]],
+[["關係系統","Relationship System"],["彼此是否尊重、互相支持、合理分工，而且擁有清楚界線？","Is there mutual respect, support, fair division of labor and clear boundaries?"],["是否存在尊重、互惠、責任與界線？","Is there respect, reciprocity, responsibility and boundaries?"]],
+[["資源系統","Resource System"],["金錢、時間、專業能力是否獲得妥善管理與累積？","Are money, time and professional skills well managed and growing?"],["時間、金錢、能力是否持續累積？","Are time, money and ability steadily accumulating?"]],
+[["精神系統","Spiritual System"],["目前的生活選擇是否仍然符合自己認為重要的價值？","Do my current life choices still fit the values I hold important?"],["生活是否符合自己的價值與意義？","Does my life align with my values and meaning?"]]]},
+sum:{t:["六大認知系統｜人生智慧總結","Six Cognitive Systems | A Summary of Life Wisdom"],l:[
+"世界認知，幫助我們理解事情為什麼發生。","World cognition helps us understand why things happen.",
+"自我認知，幫助我們辨識需求並管理身心。","Self cognition helps us recognize needs and manage body and mind.",
+"行動認知，讓願望逐漸轉化成可以檢驗的成果。","Action cognition gradually turns wishes into results you can verify.",
+"關係認知，讓合作建立在尊重、責任與互惠之上。","Relationship cognition grounds cooperation in respect, responsibility and reciprocity.",
+"資源認知，讓生活更有保障，也保留更多選擇。","Resource cognition makes life more secure and keeps more options open.",
+"精神認知，讓努力不只是為了生存，也有值得投入的方向。","Spiritual cognition gives effort a worthwhile direction beyond mere survival.",
+"持續更新的能力，則讓以上六個系統能隨現實變化而調整。","The capacity for continual renewal lets all six systems adjust as reality changes."],
+b:["真正成熟的人，不是從來不判斷錯誤，而是能在發現落差時重新學習。","A truly mature person isn’t one who never misjudges, but one who relearns on noticing a gap.",
+"真正值得追求的人生，也不只有財富或成就，而是兼顧健康、尊嚴、關係、價值與自主選擇。","A life truly worth pursuing isn’t just wealth or achievement; it balances health, dignity, relationships, values and self-determination.",
+"Life OS人生完整循環：理解現實→認識自己→確定方向→執行策略→創造價值→建立互惠→檢查結果→重新更新。","The complete Life OS cycle: understand reality → know yourself → set direction → execute strategy → create value → build reciprocity → check results → update again.",
+"人生不是一次設計完成的作品，而是一套可以不斷優化的系統。","Life isn’t a work designed once and finished; it’s a system you can keep optimizing."]},
+fin:{t:["最終人生公式","The Final Life Formula"],l:[
+"世界認知決定你如何理解問題。","World cognition determines how you understand problems.",
+"自我認知決定你如何管理自己。","Self cognition determines how you manage yourself.",
+"行動認知決定你如何創造成果。","Action cognition determines how you create results.",
+"關係認知決定你如何與人合作。","Relationship cognition determines how you work with others.",
+"資源認知決定你如何維持選擇權。","Resource cognition determines how you keep your options.",
+"精神認知決定你為什麼而活。","Spiritual cognition determines what you live for.",
+"更新能力決定你能否持續適應變化。","The ability to update determines whether you can keep adapting to change."],
+b:["人生真正的強大，不是永遠不犯錯，而是擁有發現錯誤、修正錯誤、重新選擇的能力。","True strength in life isn’t never making mistakes, but having the ability to find them, fix them and choose again.",
+"人生真正的成功，不只是獲得更多，而是能維持健康、保有尊嚴、創造價值、建立良好關係，並持續擁有選擇自己生活的能力。","True success isn’t just getting more, but staying healthy, keeping your dignity, creating value, building good relationships and keeping the power to choose your own life.",
+"Life OS終極閉環：認識世界→理解自己→設定目標→採取行動→創造價值→建立互惠→獲得回饋→更新人生。","The ultimate Life OS loop: know the world → understand yourself → set goals → take action → create value → build reciprocity → get feedback → update your life."]}
+};
+
+// 5. 每日打卡
+const CK={
+title:["Life OS｜36個人生認知模型 × 每日行動打卡表","Life OS | 36 Life Cognition Models × Daily Action Check-in"],
+intro:["核心目標：每天用最小行動，提升認知精度、身心穩定、執行能力、關係品質、財務安全與人生自由。","Core goal: use minimal daily actions to improve cognitive accuracy, physical and mental stability, execution, relationship quality, financial security and freedom in life.",
+"執行原則：36項是每日檢查清單，不必每天全部完成；先選最重要的6項，逐步養成習慣。","Principle: the 36 items are a daily checklist and needn’t all be done each day; start with the 6 most important and build habits gradually."],
+core:[["世界認知｜今天我修正了哪個錯誤判斷？","World | Which wrong judgment did I correct today?"],["自我認知｜今天我有沒有照顧身體與情緒？","Self | Did I take care of my body and emotions today?"],["行動能力｜今天我完成了哪個最重要的任務？","Action | What was the most important task I completed today?"],["關係經營｜今天我是否尊重自己，也尊重別人的界線？","Relationships | Did I respect my own boundaries and others’ today?"],["財富資源｜今天我有沒有減少浪費、累積一項資產？","Resources | Did I reduce waste or build up an asset today?"],["精神意義｜今天我做了哪件真正有價值的事情？","Meaning | What truly valuable thing did I do today?"]],
+flow:[["第1～2分鐘｜觀察現實，辨認今天最需要解決的問題。","Minutes 1–2 | Observe reality; identify today’s most pressing problem."],["第3～4分鐘｜檢查身體、情緒、注意力及目前可用資源。","Minutes 3–4 | Check your body, emotions, attention and available resources."],["第5～9分鐘｜執行今天最重要任務的第一個步驟。","Minutes 5–9 | Take the first step on today’s most important task."],["第10～11分鐘｜完成一項互惠行動，或建立必要的責任界線。","Minutes 10–11 | Do one reciprocal act, or set a necessary boundary of responsibility."],["第12～13分鐘｜檢查時間、金錢與精力是否花在真正重要的事情上。","Minutes 12–13 | Check whether time, money and energy are going to what really matters."],["第14～15分鐘｜回顧結果，修正一個判斷，安排明天的行動。","Minutes 14–15 | Review results, correct one judgment and plan tomorrow’s action."]],
+fields:[["今日最有效的行動","Most effective action today"],["今日最大的預測誤差","Biggest prediction error today"],["明天最重要的修正","Most important correction for tomorrow"]],
+scoreNote:["評分只是觀察工具，不是評價個人價值；長期趨勢比單日分數重要。","The score is an observation tool, not a judgment of your worth; long-term trends matter more than any single day’s score."],
+weekly:[["① 哪一個認知模型幫助我做出更好的判斷？","① Which cognitive model helped me make better judgments?"],["② 哪一種舊習慣仍在消耗我的時間與精力？","② Which old habit is still draining my time and energy?"],["③ 哪一項行動真正產生了可以觀察的成果？","③ Which action actually produced observable results?"],["④ 哪一段關係需要重新建立責任或界線？","④ Which relationship needs its responsibilities or boundaries reset?"],["⑤ 哪一種能力或資源正在持續累積？","⑤ Which ability or resource is steadily accumulating?"],["⑥ 哪一個人生信念需要根據新經驗重新修正？","⑥ Which life belief needs revising in light of new experience?"]],
+goals:[["健康：讓身體支持自己想過的生活。","Health: a body that supports the life you want to live."],["智慧：讓判斷越來越接近現實。","Wisdom: judgments that come ever closer to reality."],["能力：讓自己遇到困難時有更多解法。","Ability: more solutions when difficulties arise."],["關係：讓善意、責任與利益能夠合理流動。","Relationships: goodwill, responsibility and benefit flowing fairly."],["財富：讓資源增加安全感與選擇權。","Wealth: resources that add security and choice."],["自由：讓自己不再被過時的認知與無效習慣限制。","Freedom: no longer limited by outdated thinking and ineffective habits."]],
+end:["人生進化公式：每天一點觀察＋每天一個行動＋每天一次回饋＋持續修正＝長期能力累積。","Life evolution formula: a little observation each day + one action each day + one round of feedback each day + continual correction = long-term capability.",
+"過好這一生，不是每天完成36件事，而是建立36種能力，讓自己在不同的人生階段，都能找到更適合的解法。","Living well isn’t about doing 36 things every day; it’s about building 36 capabilities so that at every stage of life you can find a better-fitting solution."]
+};
+
+/* ============ HELPERS ============ */
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const T=(z,e)=>`<span class="zh">${z}</span><span class="en">${e}</span>`;
+const TP=p=>T(p[0],p[1]);
+const pairs=a=>{const r=[];for(let i=0;i<a.length;i+=2)r.push([a[i],a[i+1]]);return r};
+const S={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const L2=(z,e)=>`<span class="lab">${T(z,e)}</span>`;
+const nn=i=>String(i+1).padStart(2,'0');
+const ptag=p=>`<div class="ptag">${TP(p)}</div>`;
+
+/* ============ RENDER ============ */
+function renderFrame(){
+ let h=ptag(["▍認知框架","▍Framework"])+`<div class="sec"><h2>${TP(FRAME_TITLE)}</h2></div>`;
+ FRAME.forEach(s=>{
+  h+=`<div class="sec"><h2>${TP(s.t)}</h2><div class="grid">`;
+  s.items.forEach(it=>{
+   h+=`<div class="card${s.hl?' hl':''}">${it.h?`<h3>${TP(it.h)}</h3>`:''}${pairs(it.l).map(p=>`<p>${TP(p)}</p>`).join('')}</div>`;
+  });
+  h+=`</div></div>`;
+ });
+ $('#p-frame').innerHTML=h;
+}
+function renderModels(){
+ let h=ptag(["▍36模型","▍36 Models"])+`<div class="chips" id="lf"><button class="on" data-f="all">全部<span class="en">All</span></button>${LAYERS.map((l,i)=>`<button data-f="${i}">${l.s[0]}<span class="en">${l.s[1]}</span></button>`).join('')}</div>`;
+ LAYERS.forEach((L,li)=>{
+  h+=`<div class="sec ml" data-l="${li}"><h2>${T(`第${'一二三四五六'[li]}層｜${L.v2[0].split('：')[0]}`,`Layer ${li+1} | ${L.v2[1].split(':')[0]}`)}</h2>
+  <p class="sub">${T(L.v2[0].split('：')[1],L.v2[1].split(': ')[1])}<br><span class="tag">精簡版 Concise</span>${TP(L.v1)}</p><div class="grid">`;
+  for(let k=0;k<6;k++){const i=li*6+k,m=M[i];
+   h+=`<div class="card L${li}"><h3><span class="num">${nn(i)}</span>${T(m[0],m[1])}</h3>
+   <p>${T(m[2],m[3])}</p>
+   ${L2('優化策略','Strategy')}<p>${T(m[4],m[5])}</p>
+   ${L2('最小行動','Minimal action')}<p>${T(m[6],m[7])}</p>
+   <details><summary>精簡版 · 每日打卡｜Concise version · Daily check</summary>
+    <p class="alt">${T(m[8],m[9])}</p>
+    ${L2('優化策略','Strategy')}<p class="alt">${T(m[10],m[11])}</p>
+    ${L2('最小行動','Minimal action')}<p class="alt">${T(m[12],m[13])}</p>
+    ${L2('每日打卡','Daily check')}<p class="alt">□ ${T(m[14],m[15])}</p>
+   </details></div>`;
+  }
+  h+=`</div><p class="sub">${L2('本層成果','Layer outcome')} ${TP(L.out)}</p></div>`;
+ });
+ $('#p-models').innerHTML=h;
+ $('#lf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  $$('#lf button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.ml').forEach(s=>s.classList.toggle('lf-hide',b.dataset.f!=='all'&&s.dataset.l!==b.dataset.f));
+ });
+}
+function triCards(o){
+ return `<div class="sec"><h2>${TP(o.t2)}</h2><p class="sub"><span class="tag">精簡版 Concise</span>${TP(o.t1)}</p><div class="grid">`+
+ o.items.map((it,i)=>`<div class="card"><h3><span class="num">${i+1}</span>${TP(it[0])}</h3><p>${TP(it[1])}</p><p class="alt"><span class="tag">精簡版</span>${TP(it[2])}</p></div>`).join('')+`</div></div>`;
+}
+function renderTools(){
+ const t=TOOLS;
+ let h=ptag(["▍整合工具","▍Tools"])+`<div class="sec"><h2>${TP(t.title2)}</h2><p class="sub"><span class="tag">精簡版 Concise</span>${TP(t.title1)}</p><div class="grid">
+  <div class="card">${pairs(t.intro).map(p=>`<p>${TP(p)}</p>`).join('')}<p class="alt"><span class="tag">精簡版</span>${TP(t.core1)}</p></div>
+  <div class="card hl">${L2('核心公式','Core formula')}<p class="big">${TP(t.formula)}</p><p class="alt">${TP(t.note2)}</p><p class="alt"><span class="tag">精簡版</span>${TP(t.note1)}</p></div>
+ </div></div>`;
+ h+=triCards(t.four)+triCards(t.seven)+triCards(t.week);
+ h+=`<div class="sec"><div class="grid">
+  <div class="card"><h3>${TP(t.sum.t)}</h3>${pairs(t.sum.l).map(p=>`<p>${TP(p)}</p>`).join('')}${pairs(t.sum.b).map(p=>`<p><b>${TP(p)}</b></p>`).join('')}</div>
+  <div class="card"><h3>${TP(t.fin.t)} <span class="tag">精簡版</span></h3>${pairs(t.fin.l).map(p=>`<p>${TP(p)}</p>`).join('')}${pairs(t.fin.b).map(p=>`<p><b>${TP(p)}</b></p>`).join('')}</div>
+ </div></div>`;
+ $('#p-tools').innerHTML=h;
+}
+function renderCheck(){
+ let h=ptag(["▍每日打卡","▍Check-in"])+`<div class="sec"><h2>${TP(CK.title)}</h2>${pairs(CK.intro).map(p=>`<p class="sub">${TP(p)}</p>`).join('')}</div>
+ <div class="tool"><input type="date" id="day"><div class="bar"><i id="barI"></i></div><b id="tot">0/36</b><div class="hist" id="hist"></div></div>`;
+ LAYERS.forEach((L,li)=>{
+  h+=`<div class="sec"><h2>${TP(L.ck)}</h2><div class="grid">`;
+  for(let k=0;k<6;k++){const i=li*6+k,m=M[i];
+   h+=`<div class="card L${li}"><label class="ck"><input type="checkbox" data-m="${i}"><span><span class="num">${nn(i)}</span><b>${T(m[0],m[1])}</b><br>${T(m[14],m[15])}</span></label></div>`;
+  }
+  h+=`</div><p class="sub">${L2('本層成果','Layer outcome')} ${TP(L.out)}</p></div>`;
+ });
+ h+=`<div class="sec"><h2>${T('每日核心6項｜忙碌時只做這6件','Daily Core 6 | When Busy, Do Just These 6')}</h2><div class="grid">`+
+  CK.core.map((c,i)=>`<div class="card L${i}"><label class="ck"><input type="checkbox" data-c="${i}"><span>${TP(c)}</span></label></div>`).join('')+`</div></div>`;
+ h+=`<div class="sec"><h2>${T('每日成果評分表｜6大系統','Daily Results Score | 6 Systems')}</h2><div class="grid"><div class="card">
+  <div class="pills" id="pills"></div><p class="big" id="sys"></p>
+  ${CK.fields.map((f,i)=>`${L2(f[0],f[1])}<input class="fld" data-fd="${i}">`).join('')}
+  <p class="alt">${TP(CK.scoreNote)}</p></div>
+  <div class="card"><h3>${T('每日15分鐘｜Life OS快速執行流程','Daily 15 Minutes | Life OS Quick Routine')}</h3>${CK.flow.map(f=>`<p>${TP(f)}</p>`).join('')}</div></div></div>`;
+ h+=`<div class="sec"><h2>${T('每週升級｜6個問題','Weekly Upgrade | 6 Questions')} <span class="tag" id="wk"></span></h2><div class="grid">`+
+  CK.weekly.map((q,i)=>`<div class="card"><p>${TP(q)}</p><textarea data-w="${i}" placeholder="寫下本週的答案… / This week’s answer…"></textarea></div>`).join('')+`</div></div>`;
+ h+=`<div class="sec"><h2>${T('Life OS最終目標','The Ultimate Goals of Life OS')}</h2><div class="grid"><div class="card">${CK.goals.map(g=>`<p>${TP(g)}</p>`).join('')}</div>
+  <div class="card hl">${pairs(CK.end).map(p=>`<p><b>${TP(p)}</b></p>`).join('')}</div></div></div>`;
+ $('#p-check').innerHTML=h;
+}
+
+/* ============ CHECK-IN LOGIC ============ */
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return t.getUTCFullYear()+'-W'+String(Math.ceil(((t-y)/864e5+1)/7)).padStart(2,'0')}
+let cur;
+const dKey=()=>'lifeos36-d-'+cur, wKey=()=>'lifeos36-w-'+isoWeek(new Date(cur+'T12:00'));
+const blank=()=>({m:[],c:[],f:['','','']});
+function loadDay(){
+ const d=S.get(dKey(),blank()), w=S.get(wKey(),['','','','','','']);
+ $$('[data-m]').forEach(x=>x.checked=d.m.includes(+x.dataset.m));
+ $$('[data-c]').forEach(x=>x.checked=d.c.includes(+x.dataset.c));
+ $$('[data-fd]').forEach(x=>x.value=d.f[+x.dataset.fd]||'');
+ $$('[data-w]').forEach(x=>x.value=w[+x.dataset.w]||'');
+ $('#wk').textContent=isoWeek(new Date(cur+'T12:00'));
+ refresh();
+}
+function saveDay(){
+ const d={m:[...$$('[data-m]')].filter(x=>x.checked).map(x=>+x.dataset.m),c:[...$$('[data-c]')].filter(x=>x.checked).map(x=>+x.dataset.c),f:[...$$('[data-fd]')].map(x=>x.value)};
+ S.set(dKey(),d);S.set(wKey(),[...$$('[data-w]')].map(x=>x.value));refresh();
+}
+function refresh(){
+ const m=[...$$('[data-m]')].filter(x=>x.checked).map(x=>+x.dataset.m), c=[...$$('[data-c]')].filter(x=>x.checked).map(x=>+x.dataset.c);
+ $$('[data-m],[data-c]').forEach(x=>x.closest('.card').classList.toggle('done',x.checked));
+ $('#tot').textContent=m.length+'/36';$('#barI').style.width=(m.length/36*100)+'%';
+ let n=0;$('#pills').innerHTML=LAYERS.map((L,i)=>{const ok=c.includes(i)||m.some(x=>Math.floor(x/6)===i);if(ok)n++;return `<span class="${ok?'ok':''}">${ok?'✓':'○'} ${T(L.s[0],L.s[1])}</span>`}).join('');
+ $('#sys').innerHTML=T(`今日完成：${n}／6項`,`Completed today: ${n} / 6`);
+ // 7-day history
+ const base=new Date(cur+'T12:00');let hh='';
+ for(let k=6;k>=0;k--){const d=new Date(base);d.setDate(d.getDate()-k);const key=ymd(d),v=key===cur?m.length:S.get('lifeos36-d-'+key,blank()).m.length;
+  hh+=`<span title="${key}" style="${v?`background:color-mix(in srgb,var(--acc) ${20+v/36*80}%,transparent);color:#fff`:''}">${d.getMonth()+1}/${d.getDate()}<br>${v}</span>`}
+ $('#hist').innerHTML=hh;
+}
+
+/* ============ SEARCH / LANG / TABS ============ */
+function doSearch(){
+ const q=$('#q').value.trim().toLowerCase();
+ document.body.classList.toggle('searching',!!q);let n=0;
+ $$('.card').forEach(c=>{const hit=!q||c.textContent.toLowerCase().includes(q);c.classList.toggle('hide',!hit);
+  if(q&&hit){n++;const dt=c.querySelector('details');if(dt&&dt.textContent.toLowerCase().includes(q))dt.open=true}});
+ $$('.sec').forEach(s=>s.classList.toggle('hide',!!q&&!s.querySelector('.card:not(.hide)')));
+ $$('.ptag').forEach(p=>p.classList.toggle('hide',!!q&&!p.parentElement.querySelector('.card:not(.hide)')));
+ $('#count').innerHTML=q?T(`找到 ${n} 筆結果`,`${n} results found`):'';
+}
+function setLang(l){document.body.className=document.body.className.replace(/lang-\w+/,'lang-'+l);$$('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));S.set('lifeos36-lang',l)}
+function setTab(t){$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));S.set('lifeos36-tab',t);window.scrollTo(0,0)}
+
+renderFrame();renderModels();renderTools();renderCheck();
+cur=ymd(new Date());$('#day').value=cur;loadDay();
+$('#day').addEventListener('change',e=>{if(e.target.value){cur=e.target.value;loadDay()}});
+$('#p-check').addEventListener('change',e=>{if(e.target.matches('[data-m],[data-c]'))saveDay()});
+$('#p-check').addEventListener('input',e=>{if(e.target.matches('[data-fd],[data-w]'))saveDay()});
+$('#q').addEventListener('input',doSearch);
+$('#lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#q').value='';doSearch();setTab(b.dataset.t)}});
+setLang(S.get('lifeos36-lang','both'));setTab(S.get('lifeos36-tab','frame'));
+</script>
+</body>
+</html>

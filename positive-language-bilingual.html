@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>積極語言LifeOS雙語APP</title>
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#22252b;--mut:#6b7078;--line:#e3dfd6;--acc:#2f6f62;--acc2:#e9f2ef;--warn:#b5651d;--bad:#a8443a;--gold:#c08a1e}
+@media (prefers-color-scheme:dark){:root{--bg:#15171a;--card:#1f2226;--ink:#e8e6e1;--mut:#9aa0a8;--line:#33373d;--acc:#6cc0ab;--acc2:#1f3530;--warn:#e0a060;--bad:#e07a6e;--gold:#e0b44a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:920px;margin:0 auto}
+h1{font-size:17px;margin:0;flex:1;min-width:160px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--ink);padding:5px 10px;cursor:pointer;font-size:13px}
+.seg button.on{background:var(--acc);color:#fff}
+#q{width:100%;max-width:920px;display:block;margin:8px auto 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:15px}
+nav{display:flex;gap:4px;max-width:920px;margin:8px auto 0;overflow-x:auto}
+nav button{flex:1;min-width:70px;border:0;background:transparent;color:var(--mut);padding:7px 4px;border-bottom:2px solid transparent;cursor:pointer;font-size:14px;white-space:nowrap}
+nav button.on{color:var(--acc);border-color:var(--acc);font-weight:600}
+main{max-width:920px;margin:0 auto;padding:14px 16px 60px}
+.en{color:var(--mut);font-size:.92em}
+.enl{color:var(--mut);font-size:.8em;margin-left:4px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:5px 12px;cursor:pointer;font-size:13px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip.on .enl{color:#e8f5f1}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px}
+.cmeta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);margin-bottom:8px}
+.num{font-weight:700;color:var(--acc)}
+.sent{font-size:18px;font-weight:600;margin-bottom:12px}
+.sent .en{font-weight:400;font-size:15px}
+.qa{background:var(--acc2);border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:14px}
+.qa b{display:block;font-size:12px;color:var(--acc)}
+.sbtn{display:flex;gap:6px;margin:10px 0}
+.sbtn button,.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 10px;cursor:pointer;font-size:13px}
+.sbtn button{flex:1}
+.sbtn button.on.done{background:var(--acc);color:#fff;border-color:var(--acc)}
+.sbtn button.on.part{background:var(--warn);color:#fff;border-color:var(--warn)}
+.sbtn button.on.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+textarea,input,select{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+textarea{min-height:64px;resize:vertical}
+.small{font-size:12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px;cursor:pointer;font-size:12px;min-height:62px}
+.tile b{color:var(--acc)}
+.tile.done{border-color:var(--acc);background:var(--acc2)}
+.tile.part{border-color:var(--warn)}
+.tile.no{border-color:var(--bad)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+summary{padding:10px 12px;cursor:pointer;font-weight:600}
+.lines{padding:0 12px 10px}
+.ln{padding:6px 0;border-top:1px dashed var(--line)}
+.ln.bold{font-weight:700;color:var(--acc)}
+.intro .ln{border:0}
+.banner{display:flex;gap:12px;align-items:center}
+.badge{font-size:30px}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0}
+.bar i{display:block;height:100%;background:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.stat b{display:block;font-size:22px;color:var(--acc)}
+.tier{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:8px;opacity:.6}
+.tier.cur{opacity:1;border-color:var(--acc);box-shadow:0 0 0 2px var(--acc2)}
+.tier.ok{opacity:1}
+.tier .ico{font-size:28px}
+ul{margin:4px 0;padding-left:20px}
+.fb{border-top:1px dashed var(--line);padding:6px 0;font-size:13px}
+.tag{display:inline-block;background:var(--acc2);color:var(--acc);border-radius:6px;padding:0 6px;font-size:12px}
+.lock{color:var(--mut);text-align:center;padding:20px}
+mark{background:#f6e27a;color:#000}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1;min-width:140px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding:30px 12px;z-index:20;overflow:auto}
+#modal.show{display:flex}
+#mbody{background:var(--bg);border-radius:14px;max-width:600px;width:100%;padding:14px;position:relative}
+#mclose{position:absolute;right:10px;top:6px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--mut)}
+h2{font-size:16px;margin:4px 0 10px}
+.res{cursor:pointer}
+.res:hover{background:var(--acc2)}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <h1>積極語言 Life OS <span class="enl">Positive Language Life OS</span></h1>
+  <div class="seg" id="langSeg"><button data-lang="zh">中</button><button data-lang="both">雙語</button><button data-lang="en">EN</button></div>
+ </div>
+ <input id="q" type="search" placeholder="搜尋內容、任務卡、成果… / Search content, cards, results…">
+ <nav id="nav"></nav>
+</header>
+<main id="view"></main>
+<div id="modal"><div id="mbody"><button id="mclose">✕</button><div id="mcontent"></div></div></div>
+
+<script>
+/* ===== 內容資料（格式：中文||English；## 章節；##* 任務卡章節；?> 反思問題；=> 最小行動；! 重點句） ===== */
+const RAW=[
+{id:'p100',zh:'正向語言系統100策',en:'Positive Language System: 100 Strategies',sub:'從自我否定到High Agency的人生語言重建工程||Rebuilding life language from self-denial to High Agency',text:`
+! 核心｜你每天對自己說的話，會影響你注意什麼、如何解釋事情、採取什麼行動，以及如何理解自己。||Core | What you say to yourself every day shapes what you notice, how you interpret events, what you do, and how you understand yourself.
+! 最重要的升級｜正向語言不是一直說好話，而是把「無能為力的敘事」轉換成「可以驗證、可以行動、可以更新的語言」。||Key upgrade | Positive language isn't saying nice things all the time — it turns "helpless narratives" into language you can test, act on, and update.
+##* 一｜本體層：語言如何影響人生||I | Ontology: How Language Shapes Life
+?> 今天我反覆使用的哪一句話，正在影響我的注意力？||Which phrase I keep repeating today is steering my attention?
+=> 寫下一句今天常說的話，改寫成可行動的版本。||Write down one phrase you said often today and rewrite it as an actionable version.
+01｜語言是思考工具｜你如何描述問題，會影響你如何理解問題。||01 | Language is a thinking tool | How you describe a problem shapes how you understand it.
+02｜語言是注意力導航｜你反覆關注什麼，大腦就容易優先注意相關訊息。||02 | Language navigates attention | Whatever you repeatedly focus on, your brain tends to notice first.
+03｜語言是情緒調節器｜不同的解釋方式，可能引發不同程度的壓力與希望。||03 | Language regulates emotion | Different interpretations can bring different levels of stress and hope.
+04｜語言是身分建構器｜「我是失敗者」與「我正在學習」會形成不同的自我理解。||04 | Language builds identity | "I am a failure" and "I am learning" create different self-understandings.
+05｜語言是行動啟動器｜把困難說成具體任務，比反覆責備自己更容易開始。||05 | Language starts action | Framing a difficulty as a concrete task makes starting easier than repeated self-blame.
+06｜語言是關係調節器｜指責容易引發防衛，清楚表達需求更有助合作。||06 | Language regulates relationships | Blame triggers defensiveness; clearly stated needs support cooperation.
+07｜語言是預測模型｜你對未來的描述，會影響自己願意嘗試哪些選項。||07 | Language is a prediction model | How you describe the future affects which options you are willing to try.
+08｜語言是回饋系統｜每天檢查說法與結果，可以逐漸修正不準確的信念。||08 | Language is a feedback system | Checking your words against results daily gradually corrects inaccurate beliefs.
+09｜語言是選擇權工具｜不把一次失敗定義成永久身分，就能保留其他可能。||09 | Language preserves choice | Not defining one failure as a permanent identity keeps other possibilities open.
+10｜語言是能力累積器｜反覆使用具體行動語言，有助形成可持續的習慣。||10 | Language accumulates ability | Repeatedly using concrete action language helps form sustainable habits.
+##* 二｜結構層：六大語言更新機制||II | Structure: Six Language Update Mechanisms
+?> 我現在的說法，需要更新身分、時間、歸因、控制、策略或證據中的哪一項？||Which does my current wording need to update: identity, time, attribution, control, strategy, or evidence?
+=> 選一句舊說法，用本卡的更新方向重寫一次。||Pick one old phrase and rewrite it using this card's update direction.
+11｜身分更新｜從「我是什麼人」轉向「我正在培養什麼能力」。||11 | Identity update | From "what kind of person I am" to "what ability I am developing."
+12｜時間更新｜從「永遠如此」轉向「目前如此，未來仍可改變」。||12 | Time update | From "it's always like this" to "it's like this for now; the future can still change."
+13｜歸因更新｜從「都是我的問題」轉向「有哪些因素共同造成結果」。||13 | Attribution update | From "it's all my fault" to "which factors together caused this result?"
+14｜控制更新｜從「我控制不了」轉向「哪些部分是我能影響的」。||14 | Control update | From "I can't control it" to "which parts can I influence?"
+15｜策略更新｜從「我做不到」轉向「還有哪些方法可以測試」。||15 | Strategy update | From "I can't do it" to "what other methods can I test?"
+16｜證據更新｜從「我覺得一定會失敗」轉向「目前有哪些支持或反對的證據」。||16 | Evidence update | From "I feel I'll definitely fail" to "what evidence currently supports or contradicts this?"
+##* 三｜機制層：八大正向語言運作原理||III | Mechanisms: Eight Working Principles
+?> 這個原理今天可以怎麼用在我身上？||How can I apply this principle to myself today?
+=> 用這個原理設計一個5分鐘行動並完成。||Design and complete a 5-minute action based on this principle.
+17｜自證預言｜期待可能影響行為，行為再影響結果，但並非說什麼就一定成真。||17 | Self-fulfilling prophecy | Expectations can shape behavior and behavior shapes results — but saying something doesn't make it come true.
+18｜認知重評｜改變對事件的解釋，有機會降低不必要的情緒負擔。||18 | Cognitive reappraisal | Changing how you interpret an event can reduce unnecessary emotional burden.
+19｜成長型思維｜把能力視為可以透過練習與回饋逐步改善。||19 | Growth mindset | Seeing ability as something that improves step by step through practice and feedback.
+20｜自我效能｜累積成功經驗，比空泛宣稱自己很強更能建立信心。||20 | Self-efficacy | Accumulating real successes builds confidence better than empty claims of being strong.
+21｜自我慈悲｜承認困難而不羞辱自己，較容易重新開始。||21 | Self-compassion | Acknowledging difficulty without shaming yourself makes it easier to start again.
+22｜行為啟動｜先做一件小事，往往比等待有信心才行動更有效。||22 | Behavioral activation | Doing one small thing first often works better than waiting to feel confident.
+23｜實施意圖｜使用「如果發生X，我就做Y」降低臨時決策負擔。||23 | Implementation intentions | "If X happens, I will do Y" reduces in-the-moment decision load.
+24｜模型修正｜每次遇到與預期不同的結果，都可以更新自己的判斷。||24 | Model revision | Each result that differs from expectation is a chance to update your judgment.
+##* 四｜自我否定→能力成長｜15個語言策略||IV | Self-Denial → Ability Growth | 15 Strategies
+?> 我最近什麼時候說過類似的舊句？||When did I recently say something like the old phrase?
+=> 練習新句中提到的那項能力10分鐘。||Practice the ability named in the new phrase for 10 minutes.
+25｜我太差勁了→我有一項能力需要練習。||25 | I'm terrible → I have one ability that needs practice.
+26｜我什麼都不會→我先學會其中一個步驟。||26 | I can't do anything → I'll learn one of the steps first.
+27｜我就是笨→我還沒找到適合的學習方法。||27 | I'm just stupid → I haven't found the right learning method yet.
+28｜我永遠學不會→我需要調整練習次數與方式。||28 | I'll never learn → I need to adjust how often and how I practice.
+29｜我比別人差→我先比較自己上週與今天的進步。||29 | I'm worse than others → I'll first compare my progress from last week to today.
+30｜我沒有天分→我先測試練習能改善多少。||30 | I have no talent → I'll first test how much practice can improve.
+31｜我沒有價值→我的價值不只由一次表現決定。||31 | I'm worthless → My worth isn't decided by a single performance.
+32｜我不夠好→我可以指出一項具體需要改善的地方。||32 | I'm not good enough → I can point out one specific thing to improve.
+33｜我總是搞砸→這次哪個步驟出了問題？||33 | I always mess up → Which step went wrong this time?
+34｜我做什麼都不成功→哪些方法有效，哪些方法需要更換？||34 | Nothing I do works → Which methods work, and which need replacing?
+35｜別人都比我厲害→我可以觀察他們用了哪些方法。||35 | Everyone is better than me → I can observe which methods they use.
+36｜我不值得被肯定→我可以客觀看見自己的努力與成果。||36 | I don't deserve recognition → I can see my efforts and results objectively.
+37｜我沒有能力→我可以從最小能力開始累積。||37 | I have no ability → I can start building from the smallest skill.
+38｜我就是這種人→現在的習慣不是永久的身分。||38 | That's just who I am → Current habits are not a permanent identity.
+39｜我不可能改變→我可以先改變一個可控制的行動。||39 | I can't possibly change → I can first change one controllable action.
+##* 五｜害怕失敗→模型更新｜15個語言策略||V | Fear of Failure → Model Update | 15 Strategies
+?> 如果失敗只是資訊，它正在告訴我什麼？||If failure is just information, what is it telling me?
+=> 記錄一個錯誤與一個解法。||Record one mistake and one fix.
+40｜失敗太丟臉→失敗提供需要修正的資訊。||40 | Failure is too embarrassing → Failure provides information about what to fix.
+41｜這次完蛋了→先確認實際損失與可補救部分。||41 | It's all over this time → First confirm the actual losses and what can be remedied.
+42｜我不能犯錯→我需要建立降低錯誤的檢查機制。||42 | I can't make mistakes → I need a checking system that reduces errors.
+43｜我怕別人笑→我更重視自己是否真的進步。||43 | I'm afraid people will laugh → I care more about whether I'm truly improving.
+44｜萬一失敗怎麼辦→我先設計失敗後的補救方案。||44 | What if I fail? → I'll design a recovery plan for failure first.
+45｜我一定要成功→我先提高成功機率並管理風險。||45 | I must succeed → I'll raise the odds of success and manage risk first.
+46｜我做錯就是沒用→錯誤不等於整個人的價值。||46 | If I'm wrong I'm useless → A mistake doesn't equal my whole worth as a person.
+47｜我不敢開始→我先做一個風險可控的小實驗。||47 | I don't dare to start → I'll run a small experiment with controllable risk.
+48｜我失敗太多次→我需要分析重複失敗的共同原因。||48 | I've failed too many times → I need to analyze the common cause of repeated failures.
+49｜我運氣不好→哪些因素可以由我調整？||49 | I'm unlucky → Which factors can I adjust?
+50｜我不想再試→我先休息，再評估是否值得繼續。||50 | I don't want to try again → I'll rest first, then assess whether it's worth continuing.
+51｜努力沒有用→我需要確認努力方向是否有效。||51 | Effort is useless → I need to check whether my effort is aimed in an effective direction.
+52｜我又退步了→我比較長期趨勢，不只看今天。||52 | I've slipped again → I'll look at the long-term trend, not just today.
+53｜這條路走不通→我可以測試其他路線。||53 | This road is a dead end → I can test other routes.
+54｜我必須完美→我先完成可用版本，再持續優化。||54 | I must be perfect → I'll finish a usable version first, then keep improving it.
+##* 六｜被動求生→主動創造｜15個語言策略||VI | Passive Survival → Active Creation | 15 Strategies
+?> 這件事有哪個部分是我現在就能處理的？||Which part of this can I handle right now?
+=> 照新句做一個最小步驟。||Take one smallest step following the new phrase.
+55｜我沒有選擇→我先列出目前還有的選項。||55 | I have no choice → I'll first list the options I still have.
+56｜我只能等→我可以先完成準備工作。||56 | I can only wait → I can finish the preparation work first.
+57｜沒有人幫我→我先確認自己能做什麼，再尋求適當協助。||57 | No one helps me → I'll first see what I can do, then seek appropriate help.
+58｜我不知道怎麼辦→我先把問題拆成三個小問題。||58 | I don't know what to do → I'll break the problem into three smaller problems.
+59｜事情太多了→我先選出最重要的一件事。||59 | There's too much to do → I'll pick the single most important thing first.
+60｜我沒有時間→我重新檢查時間分配與優先順序。||60 | I have no time → I'll re-examine my time allocation and priorities.
+61｜我沒有資源→我先盤點現有資源與缺口。||61 | I have no resources → I'll first inventory my current resources and gaps.
+62｜我做不到全部→我先完成最重要的20%。||62 | I can't do it all → I'll finish the most important 20% first.
+63｜我每天都很忙→我檢查哪些忙碌真正創造價值。||63 | I'm busy every day → I'll check which busyness truly creates value.
+64｜問題一直來→我需要建立能重複使用的處理流程。||64 | Problems keep coming → I need a reusable process to handle them.
+65｜我只能靠自己→我可以建立合理分工與合作。||65 | I can only rely on myself → I can set up reasonable division of labor and cooperation.
+66｜我只能一直付出→我需要設計可持續的交換與界線。||66 | I can only keep giving → I need to design sustainable exchange and boundaries.
+67｜我不知道未來→我先建立可以應對變化的能力。||67 | I don't know the future → I'll build abilities that can handle change.
+68｜別人不給機會→我先增加可被看見的作品與能力。||68 | Others don't give me chances → I'll first increase my visible work and skills.
+69｜我不知道從哪開始→我現在先做五分鐘。||69 | I don't know where to start → I'll do five minutes right now.
+##* 七｜情緒內耗→情緒調節｜12個語言策略||VII | Emotional Drain → Emotional Regulation | 12 Strategies
+?> 這個情緒在提醒我什麼需求或界線？||What need or boundary is this emotion signaling?
+=> 先停10秒、深呼吸，再寫下真正的需求。||Pause 10 seconds, breathe, then write down your real need.
+70｜我不應該生氣→生氣是訊號，我需要了解需求與界線。||70 | I shouldn't be angry → Anger is a signal; I need to understand my needs and boundaries.
+71｜我不能難過→難過可以被允許，也可以尋求支持。||71 | I can't be sad → Sadness is allowed, and I can seek support.
+72｜我快被氣死→我先讓身體安靜，再決定如何回應。||72 | I'm furious → I'll calm my body first, then decide how to respond.
+73｜我一定要忍→我可以選擇表達、協商或退出。||73 | I must endure → I can choose to express, negotiate, or exit.
+74｜我很焦慮所以做不到→我可以帶著焦慮完成一個小步驟。||74 | I'm too anxious to do it → I can complete one small step while feeling anxious.
+75｜我必須讓大家滿意→我需要尊重別人，也尊重自己的限制。||75 | I must please everyone → I need to respect others and also my own limits.
+76｜別人不高興就是我的錯→我只承擔自己真正應負的責任。||76 | If others are upset it's my fault → I take on only the responsibility that's truly mine.
+77｜我不能拒絕→拒絕不合理要求也是負責任。||77 | I can't refuse → Refusing unreasonable requests is also being responsible.
+78｜我一定要贏過對方→我先確認真正想達成的目標。||78 | I must beat them → I'll first confirm the goal I really want to achieve.
+79｜我不能示弱→尋求協助也是成熟的能力。||79 | I can't show weakness → Asking for help is a mature ability too.
+80｜我應該一直正能量→我可以誠實面對情緒，再選擇行動。||80 | I should always be positive → I can face my emotions honestly, then choose an action.
+81｜我受夠了→我需要辨識負擔來源，調整界線與資源。||81 | I've had enough → I need to identify the source of the burden and adjust boundaries and resources.
+##* 八｜人際衝突→責任共好｜10個語言策略||VIII | Interpersonal Conflict → Shared Responsibility | 10 Strategies
+?> 我想要的是贏，還是把問題解決？||Do I want to win, or to solve the problem?
+=> 用新句提出一個具體需求或約定。||Use the new phrase to state one concrete need or agreement.
+82｜你每次都這樣→這次具體發生了什麼？||82 | You always do this → What specifically happened this time?
+83｜都是你的錯→我們各自需要承擔什麼責任？||83 | It's all your fault → What responsibility does each of us need to take?
+84｜你根本不懂我→我把自己的需求說清楚。||84 | You don't understand me at all → I'll state my needs clearly.
+85｜你應該知道→我直接說明期待與期限。||85 | You should know → I'll state my expectations and deadline directly.
+86｜我幫你這麼多→我們需要重新確認付出與分工。||86 | I've helped you so much → We need to reconfirm contributions and division of work.
+87｜你不改我就完了→我先決定自己可以採取的行動。||87 | If you don't change, I'm done for → I'll first decide which actions I can take.
+88｜我一定要說服你→我可以表達立場，也接受對方有選擇。||88 | I must convince you → I can state my position and accept that you have a choice.
+89｜你讓我失望→這件事沒有符合原本的承諾。||89 | You disappointed me → This didn't meet the original commitment.
+90｜我不想再合作→先確認問題是否可以修正，以及退出條件。||90 | I don't want to work together anymore → First check whether the problem can be fixed, and what the exit conditions are.
+91｜我只好一直忍→我可以建立規則，讓合作更公平。||91 | I just have to keep enduring → I can set rules that make cooperation fairer.
+##* 九｜被動反應→High Agency｜9個語言策略||IX | Passive Reaction → High Agency | 9 Strategies
+?> 把願望改成問題後，我的答案是什麼？||Once the wish becomes a question, what is my answer?
+=> 回答新句的問題，並完成第一個行動。||Answer the new question and complete the first action.
+92｜我想變好→今天我要完成哪一項行動？||92 | I want to get better → Which action will I complete today?
+93｜我希望有錢→我要解決誰的什麼問題？||93 | I want to be wealthy → Whose problem will I solve?
+94｜我想更自律→我要建立什麼固定流程？||94 | I want more self-discipline → What fixed routine will I build?
+95｜我想學更多→我要把哪個知識用出來？||95 | I want to learn more → Which knowledge will I put to use?
+96｜我想成功→我要用什麼指標檢查成果？||96 | I want success → What metric will I use to check results?
+97｜我想改變家庭→我要先建立哪一項責任界線？||97 | I want to change my family → Which responsibility boundary will I set first?
+98｜我想讓學生進步→我要讓學生每天練習哪個能力？||98 | I want my students to improve → Which skill will students practice every day?
+99｜我想擴大社群→我要為會員解決哪個反覆出現的問題？||99 | I want to grow my community → Which recurring problem will I solve for members?
+100｜我想擁有自由→我要建立哪些能力，減少對舊模式的依賴？||100 | I want freedom → Which abilities will I build to reduce reliance on old patterns?
+## 十｜正向語言五步驟框架圖||X | The Five-Step Positive Language Framework
+第一步｜覺察Notice→發現自己正在說什麼。||Step 1 | Notice → Discover what you are saying.
+第二步｜辨識Identify→找出誇大、絕對化、貼標籤或無助的語言。||Step 2 | Identify → Find exaggerated, absolute, labeling, or helpless language.
+第三步｜重寫Reframe→改成真實、具體、可更新的說法。||Step 3 | Reframe → Rewrite it as true, specific, updatable wording.
+第四步｜行動Act→立即完成一個最小行動。||Step 4 | Act → Complete one minimal action immediately.
+第五步｜回饋Review→檢查行動結果，修正下一次說法。||Step 5 | Review → Check the result and revise your wording next time.
+! 完整循環｜語言→注意力→情緒→選擇→行動→結果→回饋→新語言。||Full loop | Language → Attention → Emotion → Choice → Action → Result → Feedback → New language.
+## 十一｜七大實戰工具||XI | Seven Practical Tools
+工具一｜禁用絕對化字詞→少用「永遠、一定、全部、從來」。||Tool 1 | Drop absolutes → Use "always, definitely, all, never" less.
+工具二｜增加時間限定詞→多用「目前、這次、暫時、下一步」。||Tool 2 | Add time qualifiers → Use "currently, this time, for now, next step" more.
+工具三｜增加能力詞→多用「練習、改善、學會、調整」。||Tool 3 | Add ability words → Use "practice, improve, learn, adjust" more.
+工具四｜增加選擇詞→多用「可以選擇、先測試、還有其他方法」。||Tool 4 | Add choice words → Use "I can choose, test first, there are other ways" more.
+工具五｜增加責任詞→多用「我能控制、我願承擔、我需要協商」。||Tool 5 | Add responsibility words → Use "I can control, I'm willing to own, I need to negotiate" more.
+工具六｜增加證據詞→多用「根據什麼、如何確認、結果如何」。||Tool 6 | Add evidence words → Use "based on what, how to confirm, what was the result" more.
+工具七｜增加行動詞→多用「今天、五分鐘、第一步、完成」。||Tool 7 | Add action words → Use "today, five minutes, first step, done" more.
+## 十二｜每天五分鐘語言更新表||XII | Daily 5-Minute Language Update Sheet
+□ 早上｜今天我要成為什麼樣的人？||□ Morning | Who do I want to be today?
+□ 遇到困難｜我現在使用的是事實語言，還是災難化語言？||□ Facing difficulty | Am I using factual language or catastrophizing language?
+□ 遇到情緒｜我真正的需求與界線是什麼？||□ Facing emotion | What are my real needs and boundaries?
+□ 遇到失敗｜這次結果告訴我哪個方法需要修正？||□ Facing failure | Which method does this result tell me to fix?
+□ 遇到衝突｜我能否清楚表達，而不是指責或討好？||□ Facing conflict | Can I express myself clearly instead of blaming or pleasing?
+□ 晚上｜今天哪一句新語言幫助我完成行動？||□ Evening | Which new phrase helped me take action today?
+□ 每週｜找出最常出現的三句負面語言，建立新的替代句。||□ Weekly | Find my three most frequent negative phrases and create new replacements.
+## 十三｜對應107學生的五句每日語言||XIII | Five Daily Phrases for Class 107 Students
+01｜我不是不會，我正在練習。||01 | I am not there yet, but I am learning.
+02｜考不好不是終點，而是找出弱點的機會。||02 | A low score helps me find what to improve.
+03｜真正的強者，不需要老師一直提醒。||03 | Strong students learn to manage themselves.
+04｜我可以先完成一件小事。||04 | I can start with one small action.
+05｜我今天的進步，也可以幫助別人進步。||05 | My growth can help others grow.
+## 十四｜對應家庭、教學與事業||XIV | Applying It to Family, Teaching & Business
+家庭｜從「所有問題都要我處理」改成「我建立責任分工與合理界線」。||Family | From "I have to handle every problem" to "I build a division of responsibility and reasonable boundaries."
+教學｜從「學生都不自律」改成「我要設計讓學生練習自律的制度」。||Teaching | From "students lack self-discipline" to "I'll design systems that let students practice self-discipline."
+團購｜從「怎麼沒有人買」改成「會員還有哪些問題沒有被有效解決」。||Group buying | From "why is no one buying?" to "which member problems haven't been effectively solved?"
+APP｜從「我要做更多內容」改成「哪個功能能讓使用者真正改善行為」。||App | From "I need to make more content" to "which feature truly helps users improve their behavior?"
+財務｜從「我要賺更多」改成「我要提高可持續收入並控制風險」。||Finance | From "I need to earn more" to "I'll raise sustainable income and control risk."
+## 十五｜正向語言的十條最高原則||XV | Ten Highest Principles of Positive Language
+01｜正向不是否認現實，而是看清現實後保留行動能力。||01 | Positivity isn't denying reality; it's keeping the ability to act after seeing reality clearly.
+02｜自信不是一直說自己很強，而是累積自己做得到的證據。||02 | Confidence isn't constantly saying you're strong; it's accumulating evidence that you can do it.
+03｜成長不是沒有負面情緒，而是不讓情緒決定全部行動。||03 | Growth isn't having no negative emotions; it's not letting emotions decide every action.
+04｜失敗不是身分，而是需要分析的結果。||04 | Failure isn't an identity; it's a result to analyze.
+05｜語言不能直接改變外在世界，但可以改變理解與回應世界的方法。||05 | Language can't directly change the outside world, but it can change how you understand and respond to it.
+06｜真正的鼓勵，要能轉化成具體行動。||06 | Real encouragement must translate into concrete action.
+07｜真正的自由，是不被過去的自我定義限制。||07 | Real freedom is not being limited by past definitions of yourself.
+08｜真正的責任，是承擔自己能控制的部分，而不是承擔所有人的問題。||08 | Real responsibility is owning what you can control, not carrying everyone's problems.
+09｜真正的智慧，是持續修正自己的預測模型。||09 | Real wisdom is continuously revising your own prediction model.
+10｜真正的High Agency，是用更準確的語言理解世界，再用有效行動創造價值。||10 | Real High Agency is understanding the world with more accurate language, then creating value through effective action.
+! 最終公式｜正向語言系統＝真實描述＋可更新身分＋具體目標＋最小行動＋結果驗證。||Final formula | Positive language system = honest description + updatable identity + concrete goals + minimal action + result verification.
+! 最終金句｜不要只對自己說「一切都會變好」，而要說「我正在找到讓事情變好的方法」。||Final line | Don't just tell yourself "everything will be fine" — say "I am finding ways to make things better."
+! 科學定位｜自我對話、認知重評與行為練習可能影響情緒及行動，但語言不是決定命運的魔法，也沒有證據顯示正向措辭必然使成功率倍增或持續分泌某種特定的「積極情緒激素」。||Scientific note | Self-talk, cognitive reappraisal and behavioral practice may influence emotion and action, but language is not magic that decides fate, and there is no evidence that positive wording necessarily multiplies success or continuously releases a specific "positive-emotion hormone."
+`},
+{id:'active',zh:'積極語言系統',en:'Positive Language System',sub:'從被問題困住，到成為能解決問題的人||From being stuck in problems to becoming a problem-solver',text:`
+! 核心本質｜真正有力量的語言，不是每天告訴自己「我一定成功」，而是讓大腦從「反覆描述困難」轉向「尋找可以改變的部分」。||Essence | Truly powerful language isn't telling yourself "I will definitely succeed" every day — it shifts the brain from repeatedly describing difficulty to looking for what can change.
+語言不是魔法，不能直接改變現實，卻能影響注意力、情緒、判斷與下一步行動。||Language isn't magic and can't directly change reality, but it influences attention, emotion, judgment, and your next action.
+! 人生升級公式｜語言→注意力→解釋方式→行動選擇→現實回饋→身分更新。||Life upgrade formula | Language → Attention → Interpretation → Action choice → Real-world feedback → Identity update.
+## 一｜本體層：語言為什麼會影響人生？||I | Ontology: Why Does Language Affect Life?
+01｜語言是大腦解釋世界的工具。||01 | Language is the brain's tool for interpreting the world.
+02｜同一件事情，可以有不同的解釋方式。||02 | The same event can be interpreted in different ways.
+03｜不同解釋，可能帶來不同情緒與行動。||03 | Different interpretations can lead to different emotions and actions.
+04｜如果總說「我永遠做不到」，就容易忽略還能嘗試的方法。||04 | If you keep saying "I'll never manage," you tend to overlook methods you could still try.
+05｜如果改說「我目前還不會」，就保留了學習的可能。||05 | If you say "I can't do it yet," you keep the possibility of learning.
+06｜積極語言不是否認困難，而是不讓困難決定全部人生。||06 | Positive language doesn't deny difficulty; it refuses to let difficulty decide your whole life.
+## 二｜結構層：五種語言決定五種思考方向||II | Structure: Five Kinds of Language, Five Directions of Thought
+01｜身分語言：我是一個什麼樣的人？||01 | Identity language: What kind of person am I?
+舊｜我就是失敗者。||Old | I'm just a failure.
+新｜我是正在累積經驗的學習者。||New | I'm a learner who is accumulating experience.
+02｜問題語言：我怎麼解釋困難？||02 | Problem language: How do I interpret difficulty?
+舊｜為什麼倒楣的總是我？||Old | Why am I always the unlucky one?
+新｜這件事情有哪些部分可以處理？||New | Which parts of this can be handled?
+03｜能力語言：我如何看待不足？||03 | Ability language: How do I view my shortcomings?
+舊｜我根本沒有能力。||Old | I have no ability at all.
+新｜我還缺少哪些能力？||New | Which abilities am I still missing?
+04｜行動語言：我如何開始？||04 | Action language: How do I start?
+舊｜等我準備好了再做。||Old | I'll do it when I'm ready.
+新｜今天先完成最小的一步。||New | Today I'll complete the smallest step first.
+05｜更新語言：我如何面對錯誤？||05 | Update language: How do I face mistakes?
+舊｜我又失敗了。||Old | I failed again.
+新｜這次結果告訴我，哪個方法需要調整？||New | Which method does this result tell me to adjust?
+## 三｜機制層：積極語言如何形成正向循環？||III | Mechanism: How Positive Language Builds a Positive Loop
+舊循環｜遇到困難→否定自己→焦慮增加→減少嘗試→問題持續→更加否定自己。||Old loop | Difficulty → self-denial → more anxiety → fewer attempts → problem persists → even more self-denial.
+新循環｜遇到困難→描述事實→找出可控部分→完成小行動→觀察結果→更新方法。||New loop | Difficulty → describe the facts → find controllable parts → complete a small action → observe results → update the method.
+比喻｜語言就像汽車導航。||Metaphor | Language is like a car's GPS.
+一直說「我迷路了」，不會讓汽車找到路。||Repeating "I'm lost" won't help the car find its way.
+改問「我現在在哪裡？目的地在哪裡？下一個路口怎麼走？」才有機會重新導航。||Asking "Where am I now? Where is my destination? How do I take the next turn?" is what makes rerouting possible.
+## 四｜原文最重要的三個觀念||IV | The Three Most Important Ideas
+01｜從受害者到倖存者。||01 | From victim to survivor.
+意思｜承認自己受過傷害，但不把傷害當成永久身分。||Meaning | Acknowledge that you were hurt, without making the hurt a permanent identity.
+提醒｜遭受不公平待遇的人確實可能是受害者，承認事實與維護權益並不妨礙成長。||Note | People treated unfairly may truly be victims; acknowledging facts and defending one's rights do not hinder growth.
+02｜從無能為力到尋找方法。||02 | From helplessness to finding methods.
+意思｜把「永遠不行」改成「目前還沒找到可行的方法」。||Meaning | Change "it'll never work" to "I haven't found a workable method yet."
+提醒｜有些事情確實不在個人控制範圍內，成熟的策略也包括求助、退出與設界線。||Note | Some things really are beyond personal control; mature strategies also include asking for help, exiting, and setting boundaries.
+03｜從等待命運改變到主動行動。||03 | From waiting for fate to change to taking action.
+意思｜用具體行動檢驗新的想法，而不是只依賴正面口號。||Meaning | Test new ideas with concrete actions instead of relying only on positive slogans.
+提醒｜原文引用的芒格語句與部分人物故事，尚未核對原始出處，不宜直接當成已證實的逐字引言。||Note | The Munger quote and some personal stories cited in the original have not been checked against original sources and should not be treated as verified verbatim quotes.
+## 五｜20組人生語言升級||V | 20 Life Language Upgrades
+01｜我沒有辦法→我目前有哪些可行選項？||01 | There's nothing I can do → What workable options do I have right now?
+02｜我就是不夠好→我最需要改善哪一項能力？||02 | I'm just not good enough → Which ability do I most need to improve?
+03｜我一直失敗→我反覆犯了哪一種錯誤？||03 | I keep failing → What kind of mistake do I keep repeating?
+04｜沒有人幫我→我可以向誰提出具體求助？||04 | No one helps me → Whom can I ask for specific help?
+05｜事情太難了→我可以先完成哪個小步驟？||05 | It's too hard → Which small step can I complete first?
+06｜我浪費很多時間→我今天可以停止哪件低價值的事？||06 | I waste so much time → Which low-value activity can I stop today?
+07｜別人都比我厲害→我可以向別人學習什麼？||07 | Everyone is better than me → What can I learn from others?
+08｜我很倒楣→哪些因素可以預防或改善？||08 | I'm so unlucky → Which factors can be prevented or improved?
+09｜我什麼都做不好→哪一件事情我已經有進步？||09 | I can't do anything well → In which area have I already improved?
+10｜我沒有選擇→我還有哪些尚未看見的選項？||10 | I have no choice → Which options haven't I seen yet?
+11｜我一定要成功→我先定義什麼叫有效成果。||11 | I must succeed → I'll first define what an effective result is.
+12｜我不能犯錯→我需要建立低成本試錯機制。||12 | I can't make mistakes → I need a low-cost trial-and-error mechanism.
+13｜別人不理解我→我能否更清楚表達需求？||13 | Others don't understand me → Can I express my needs more clearly?
+14｜我一定要讓大家滿意→我需要分清自己的責任。||14 | I must satisfy everyone → I need to separate out what my responsibilities are.
+15｜我不能拒絕→我可以有禮貌地設定界線。||15 | I can't refuse → I can set boundaries politely.
+16｜我已經太晚了→我現在開始，還能累積什麼？||16 | It's already too late → If I start now, what can I still build?
+17｜我必須靠自己→我可以整合哪些資源？||17 | I have to rely on myself → Which resources can I bring together?
+18｜我很害怕失敗→我可以先做哪個風險較低的測試？||18 | I'm afraid of failing → Which lower-risk test can I try first?
+19｜我不想再受傷→我需要建立哪些保護機制？||19 | I don't want to be hurt again → What protective mechanisms do I need?
+20｜我的人生被過去決定→我今天可以改變哪個行為？||20 | My life was decided by my past → Which behavior can I change today?
+## 六｜對應Life OS十大能力||VI | Mapping to the Ten Life OS Abilities
+界線OS｜我可以關心別人，但不必承擔所有責任。||Boundary OS | I can care about others without carrying all their responsibilities.
+自律OS｜我不需要等待心情好，先完成一個小任務。||Discipline OS | I don't need to wait for a good mood; I'll finish one small task first.
+專注OS｜我把注意力放在真正重要的事情。||Focus OS | I put my attention on what really matters.
+復盤OS｜結果不如預期，我要檢查模型而不是否定自己。||Review OS | When results fall short, I check the model rather than deny myself.
+練習OS｜不會不是終點，而是練習的起點。||Practice OS | Not knowing how isn't the end; it's where practice begins.
+槓桿OS｜我可以使用AI、工具與合作減少重複勞動。||Leverage OS | I can use AI, tools, and cooperation to reduce repetitive work.
+執行OS｜再好的想法，都需要真實行動。||Execution OS | Even the best idea needs real action.
+關係OS｜我可以尊重別人，也能保護自己的界線。||Relationship OS | I can respect others and still protect my own boundaries.
+知識OS｜我不只收藏答案，還要建立可以更新的知識系統。||Knowledge OS | I don't just collect answers; I build a knowledge system that can be updated.
+成長OS｜現在的我不是最後的我。||Growth OS | Who I am now is not who I will be in the end.
+## 七｜每天三分鐘的語言更新訓練||VII | Daily 3-Minute Language Update Training
+第一分鐘｜記錄今天最常出現的一句負面自我對話。||Minute 1 | Record the negative self-talk that appeared most often today.
+第二分鐘｜把它改寫成符合事實、保留選擇的新語言。||Minute 2 | Rewrite it as new language that fits the facts and keeps choices open.
+第三分鐘｜完成一個能驗證新語言的小行動。||Minute 3 | Complete one small action that tests the new language.
+範例｜「我根本教不好學生」→「哪些學生在哪些題型卡住？」→「明天先調整一個教學步驟」。||Example | "I just can't teach my students well" → "Which students get stuck on which question types?" → "Tomorrow I'll adjust one teaching step."
+範例｜「社群收入無法成長」→「新客戶在哪個環節流失？」→「今天測試一種新的內容開頭」。||Example | "My community income can't grow" → "At which stage do new customers drop off?" → "Today I'll test a new way to open my content."
+範例｜「家人的問題永遠處理不完」→「哪些責任應由其他人共同承擔？」→「今天明確說出一項分工界線」。||Example | "My family's problems never end" → "Which responsibilities should others share?" → "Today I'll clearly state one division-of-labor boundary."
+## 八｜最高層次的語言智慧||VIII | The Highest Levels of Language Wisdom
+第一層｜抱怨語言：反覆描述自己受到什麼影響。||Level 1 | Complaint language: repeatedly describing how you were affected.
+第二層｜覺察語言：辨識自己真正的感受與需要。||Level 2 | Awareness language: identifying your real feelings and needs.
+第三層｜責任語言：分清哪些事情可以由自己處理。||Level 3 | Responsibility language: distinguishing what you can handle yourself.
+第四層｜行動語言：把問題轉成可以執行的步驟。||Level 4 | Action language: turning problems into executable steps.
+第五層｜更新語言：利用結果修正原本的想法。||Level 5 | Update language: using results to revise your original thinking.
+第六層｜創造語言：把解決問題的經驗轉成幫助他人的方法。||Level 6 | Creation language: turning problem-solving experience into ways to help others.
+## 終極結論||Ultimate Conclusion
+積極語言的最高境界，不是永遠說好聽的話。||The highest form of positive language is not always saying pleasant things.
+而是面對真實問題時，仍然能說出清楚、負責、可以行動的話。||It is still being able to speak clearly, responsibly, and actionably when facing real problems.
+! 不否認痛苦，但不讓痛苦決定身分。||Don't deny pain, but don't let pain define your identity.
+! 不否認限制，但持續尋找可行選項。||Don't deny limits, but keep looking for workable options.
+! 不否認錯誤，但讓錯誤成為更新模型的資訊。||Don't deny mistakes, but let them become information for updating your model.
+! 最重要的生命語言｜我不需要證明自己永遠正確，我需要讓自己持續變得更有能力。||The most important life language | I don't need to prove I'm always right; I need to keep becoming more capable.
+`},
+{id:'daily',zh:'一頁每日行動表',en:'One-Page Daily Action Sheet',sub:'積極語言Life OS||Positive Language Life OS',text:`
+! 核心公式｜舊語言→新問題→最小行動→檢查結果→更新自己。||Core formula | Old language → New question → Minimal action → Check results → Update yourself.
+## 20個生活情境||20 Everyday Situations
+01｜自我否定｜舊：我不夠好。｜新：我還缺少哪項能力？｜行動：練習10分鐘。||01 | Self-denial | Old: I'm not good enough. | New: Which ability am I still missing? | Action: Practice for 10 minutes.
+02｜害怕失敗｜舊：失敗很丟臉。｜新：這次能學到什麼？｜行動：記錄一個錯誤與解法。||02 | Fear of failure | Old: Failing is embarrassing. | New: What can I learn this time? | Action: Record one mistake and its fix.
+03｜遇到困難｜舊：我沒辦法。｜新：還有什麼方法？｜行動：列出兩個選項。||03 | Facing difficulty | Old: I can't. | New: What other methods are there? | Action: List two options.
+04｜習慣拖延｜舊：明天再做。｜新：現在能先做什麼？｜行動：立即做2分鐘。||04 | Procrastination | Old: I'll do it tomorrow. | New: What can I do first right now? | Action: Do it for 2 minutes immediately.
+05｜容易焦慮｜舊：事情一定會很糟。｜新：事實是什麼？｜行動：區分事實與猜測。||05 | Anxiety | Old: Things will definitely go badly. | New: What are the facts? | Action: Separate facts from guesses.
+06｜過度比較｜舊：別人都比我強。｜新：我比昨天進步什麼？｜行動：記錄一項進步。||06 | Over-comparing | Old: Everyone is stronger than me. | New: How have I improved since yesterday? | Action: Record one improvement.
+07｜過度付出｜舊：我必須幫所有人。｜新：哪些是我的責任？｜行動：設定一項界線。||07 | Over-giving | Old: I must help everyone. | New: Which things are my responsibility? | Action: Set one boundary.
+08｜害怕拒絕｜舊：拒絕會被討厭。｜新：我能如何尊重又堅定？｜行動：練習說一次不。||08 | Fear of saying no | Old: Refusing will make people dislike me. | New: How can I be respectful yet firm? | Action: Practice saying no once.
+09｜情緒失控｜舊：都是別人的錯。｜新：我能控制自己的哪個反應？｜行動：先停10秒再回應。||09 | Losing your temper | Old: It's all someone else's fault. | New: Which of my reactions can I control? | Action: Pause 10 seconds before responding.
+10｜關係衝突｜舊：他根本不懂我。｜新：我需要如何說清楚？｜行動：提出一個具體需求。||10 | Relationship conflict | Old: They just don't understand me. | New: How do I need to say it clearly? | Action: Make one specific request.
+11｜工作壓力｜舊：事情永遠做不完。｜新：哪件事最重要？｜行動：先完成一項核心任務。||11 | Work pressure | Old: The work never ends. | New: What matters most? | Action: Finish one core task first.
+12｜時間不足｜舊：我沒有時間。｜新：什麼事情可以停止？｜行動：刪除一項低價值工作。||12 | Lack of time | Old: I have no time. | New: What can I stop doing? | Action: Remove one low-value task.
+13｜學習挫折｜舊：我就是學不會。｜新：我卡在哪個步驟？｜行動：訂正一道錯題。||13 | Learning setback | Old: I just can't learn this. | New: Which step am I stuck on? | Action: Correct one wrong answer.
+14｜缺乏信心｜舊：我一定做不到。｜新：我曾經完成什麼？｜行動：回顧一個成功經驗。||14 | Low confidence | Old: I definitely can't do it. | New: What have I completed before? | Action: Review one past success.
+15｜缺乏資源｜舊：沒有人幫我。｜新：誰能提供適當協助？｜行動：提出一次具體求助。||15 | Lack of resources | Old: No one helps me. | New: Who can offer appropriate help? | Action: Make one specific request for help.
+16｜收入停滯｜舊：賺錢太難了。｜新：我能解決誰的問題？｜行動：找出一個真實需求。||16 | Stagnant income | Old: Making money is too hard. | New: Whose problem can I solve? | Action: Identify one real need.
+17｜創業受挫｜舊：產品沒有人買。｜新：客戶為什麼不買？｜行動：詢問一位潛在客戶。||17 | Business setback | Old: No one buys the product. | New: Why don't customers buy? | Action: Ask one potential customer.
+18｜害怕改變｜舊：以前都是這樣。｜新：有沒有更好的方法？｜行動：測試一個新流程。||18 | Fear of change | Old: It's always been done this way. | New: Is there a better way? | Action: Test one new process.
+19｜過去創傷｜舊：我的人生被傷害毀了。｜新：我現在需要哪些支持與保護？｜行動：建立一項安全界線。||19 | Past trauma | Old: My life was ruined by what happened. | New: What support and protection do I need now? | Action: Set one safety boundary.
+20｜人生迷惘｜舊：我不知道未來怎麼辦。｜新：我希望成為什麼樣的人？｜行動：完成一項符合目標的小事。||20 | Feeling lost | Old: I don't know what to do about the future. | New: Who do I want to become? | Action: Do one small thing that fits that goal.
+## 十大Life OS能力對應||The Ten Life OS Abilities
+界線OS｜我可以幫忙，但不必承擔所有責任。||Boundary OS | I can help, but I don't have to carry every responsibility.
+自律OS｜我先開始，不必等待完美心情。||Discipline OS | I start first; I don't need to wait for the perfect mood.
+專注OS｜我把時間留給真正重要的事情。||Focus OS | I save my time for what truly matters.
+復盤OS｜我不責怪自己，而是檢查方法。||Review OS | I don't blame myself; I check the method.
+練習OS｜我現在不會，但可以逐步學會。||Practice OS | I can't do it now, but I can learn step by step.
+槓桿OS｜我可以整合AI、工具與他人的能力。||Leverage OS | I can combine AI, tools, and other people's abilities.
+執行OS｜我每天至少完成一個小成果。||Execution OS | I complete at least one small result every day.
+關係OS｜我尊重別人，也尊重自己的需要。||Relationship OS | I respect others and respect my own needs.
+知識OS｜我用新證據修正舊觀念。||Knowledge OS | I revise old ideas with new evidence.
+成長OS｜我不是固定不變的人，我可以持續更新。||Growth OS | I'm not a fixed person; I can keep updating.
+## 每日3分鐘打卡||Daily 3-Minute Check-in
+早上1分鐘｜今天我要練習哪一句新語言？||Morning, 1 min | Which new phrase will I practice today?
+白天1分鐘｜我完成了哪個最小行動？||Daytime, 1 min | Which minimal action did I complete?
+晚上1分鐘｜結果如何？明天要修正什麼？||Evening, 1 min | How did it go? What will I adjust tomorrow?
+## 五個更新問題||Five Update Questions
+①我現在說的是事實，還是猜測？||① Am I stating facts, or guesses?
+②我正在否定自己，還是在描述問題？||② Am I denying myself, or describing the problem?
+③哪些事情可以控制，哪些需要接受或求助？||③ What can I control, and what do I need to accept or get help with?
+④我今天能完成的最小行動是什麼？||④ What is the smallest action I can complete today?
+⑤這次經驗讓我的判斷更準確了嗎？||⑤ Did this experience make my judgment more accurate?
+## 快速記憶口訣||Quick Memory Mantra
+少否定、多提問。||Less denial, more questions.
+少抱怨、多行動。||Less complaining, more action.
+少比較、多練習。||Less comparing, more practice.
+少內耗、多界線。||Less inner drain, more boundaries.
+少固執、多更新。||Less stubbornness, more updating.
+! 終極金句｜語言改變思考方向，行動創造新的經驗，回饋修正人生模型。||Ultimate line | Language changes the direction of thought, action creates new experience, and feedback revises your life model.
+! 真正的積極，不是相信自己什麼都能做到，而是面對困難時，仍然能找到下一步。||True positivity isn't believing you can do anything; it's still finding the next step when facing difficulty.
+`},
+{id:'cancer',zh:'癌友積極語言系統100句',en:'100 Positive Phrases for People with Cancer',sub:'從恐懼、無助到希望、力量與生命自主權||From fear and helplessness to hope, strength, and autonomy',text:`
+核心理念｜積極不是假裝不痛苦，而是在困難中保留希望、選擇與尊嚴。||Core idea | Being positive isn't pretending there's no pain; it's keeping hope, choice, and dignity in hard times.
+! 生命智慧｜癌症是我正在面對的疾病，不是我全部的身分。||Life wisdom | Cancer is an illness I am facing, not my whole identity.
+! 重要提醒｜癌症不是負面情緒造成的，正向思考也不能保證治癒。||Important | Cancer is not caused by negative emotions, and positive thinking cannot guarantee a cure.
+真正的力量｜接受治療、照顧身體、表達情緒、尋求支持、珍惜生活。||Real strength | Receiving treatment, caring for the body, expressing emotions, seeking support, cherishing life.
+成長公式｜看見現實→照顧自己→尋找資源→採取行動→調整方法。||Growth formula | See reality → Care for yourself → Find resources → Take action → Adjust the approach.
+##* 一｜從恐懼到安心：10句||I | From Fear to Reassurance: 10 Phrases
+?> 此刻最讓我擔心的是什麼？哪一部分是今天能先掌握的？||What worries me most right now? Which part can I get a handle on today?
+=> 把一個擔心寫成要問醫療團隊的問題。||Turn one worry into a question for your care team.
+01｜我可以害怕，但不必讓恐懼替我決定一切。||01 | I can be afraid, but I don't have to let fear decide everything for me.
+02｜今天還不知道的事情，可以一步一步了解。||02 | What I don't know today, I can learn step by step.
+03｜我不需要一次想完所有未來，只需要照顧好今天。||03 | I don't need to think through the whole future at once; I just need to take care of today.
+04｜害怕不是軟弱，而是提醒我需要支持。||04 | Fear isn't weakness; it's a reminder that I need support.
+05｜我可以擔心病情，也可以保留希望。||05 | I can worry about my condition and still hold on to hope.
+06｜檢查結果是一份資訊，不是對我人生價值的判決。||06 | A test result is information, not a verdict on the worth of my life.
+07｜面對不確定，我可以先掌握能掌握的事情。||07 | Facing uncertainty, I can first take hold of what I can.
+08｜我不必預測所有壞結果，只需要做好合理準備。||08 | I don't have to predict every bad outcome; I just need reasonable preparation.
+09｜我可以向醫師問清楚，而不是獨自猜測。||09 | I can ask my doctor clearly instead of guessing alone.
+10｜今天的平安，值得我好好珍惜。||10 | Today's peace is worth cherishing.
+##* 二｜從自我否定到生命價值：10句||II | From Self-Denial to Life's Worth: 10 Phrases
+?> 今天有什麼讓我感覺自己仍然是完整的人？||What today reminds me that I am still a whole person?
+=> 對自己說出這句話，並寫下一項自己珍惜的特質。||Say this phrase to yourself and write down one quality of yours you treasure.
+11｜我生病了，但我仍然是一個完整而有價值的人。||11 | I am ill, but I am still a whole and valuable person.
+12｜我的價值不取決於身體是否健康。||12 | My worth doesn't depend on whether my body is healthy.
+13｜即使需要別人照顧，我仍然值得被尊重。||13 | Even if I need others to care for me, I still deserve respect.
+14｜我不是家人的負擔，我是值得被愛的人。||14 | I am not a burden to my family; I am someone worthy of love.
+15｜我不需要用堅強來證明自己的價值。||15 | I don't need to be strong to prove my worth.
+16｜今天做得比昨天少，不代表我變得沒有用。||16 | Doing less today than yesterday doesn't mean I've become useless.
+17｜我可以接受自己的脆弱，也保留自己的尊嚴。||17 | I can accept my vulnerability and keep my dignity.
+18｜疾病改變了生活，卻不必抹去我的身分。||18 | Illness has changed my life, but it doesn't have to erase who I am.
+19｜我不必與健康時的自己比較。||19 | I don't have to compare myself with who I was when healthy.
+20｜我仍然有權利選擇自己重視的生活方式。||20 | I still have the right to choose the way of life I value.
+##* 三｜從無助到行動：10句||III | From Helplessness to Action: 10 Phrases
+?> 今天最需要處理的一件小事是什麼？||What is the one small thing that most needs attention today?
+=> 完成一個可行的小行動，例如記錄症狀或準備問題清單。||Do one doable small action, such as noting symptoms or preparing a question list.
+21｜我無法控制所有病情，但可以參與自己的照護決策。||21 | I can't control everything about my illness, but I can take part in my care decisions.
+22｜不知道怎麼辦時，我可以先提出一個問題。||22 | When I don't know what to do, I can start by asking one question.
+23｜我可以把複雜的治療分成今天需要完成的事情。||23 | I can break complex treatment into what needs doing today.
+24｜我不必懂所有醫學知識，但可以了解自己的治療計畫。||24 | I don't need to know all of medicine, but I can understand my own treatment plan.
+25｜我可以記錄症狀，幫助醫療團隊掌握變化。||25 | I can record my symptoms to help my care team track changes.
+26｜身體不舒服時，主動告知不是麻煩別人。||26 | Speaking up when I feel unwell is not bothering anyone.
+27｜我可以準備問題清單，讓每次回診更有效率。||27 | I can prepare a question list to make each appointment more effective.
+28｜我可以請家人陪診，幫助記住重要資訊。||28 | I can ask family to come to appointments and help remember important information.
+29｜我不需要獨自解決所有問題。||29 | I don't need to solve every problem alone.
+30｜每天一個可行的小行動，也是在照顧生命。||30 | One doable small action each day is also caring for life.
+##* 四｜從治療恐懼到醫療合作：10句||IV | From Fear of Treatment to Medical Partnership: 10 Phrases
+?> 下次回診，我想確認什麼？||What do I want to confirm at my next appointment?
+=> 在問題清單上加上一個問題。||Add one question to your question list.
+31｜治療不是我與身體對抗，而是我與醫療團隊合作。||31 | Treatment isn't me fighting my body; it's me working with my care team.
+32｜我可以了解治療的好處、風險與其他選擇。||32 | I can learn the benefits, risks, and alternatives of a treatment.
+33｜我有權利提出疑問，也有權利充分理解後再決定。||33 | I have the right to ask questions and to decide only after I fully understand.
+34｜副作用值得被認真處理，不需要默默忍耐。||34 | Side effects deserve to be taken seriously, not silently endured.
+35｜治療不順利時，可以與醫師討論調整方案。||35 | When treatment isn't going well, I can discuss adjustments with my doctor.
+36｜我可以關心檢查數字，也關心自己的生活品質。||36 | I can care about test numbers and about my quality of life.
+37｜醫療決策需要證據，不需要被恐嚇或奇蹟宣傳左右。||37 | Medical decisions need evidence, not to be swayed by scare tactics or miracle claims.
+38｜我可以尋求第二意見，讓自己更了解選擇。||38 | I can seek a second opinion to better understand my options.
+39｜即使治療目標改變，我仍然值得得到完整照護。||39 | Even if the goals of treatment change, I still deserve full care.
+40｜我值得被清楚告知、溫柔對待與尊重。||40 | I deserve to be clearly informed, gently treated, and respected.
+##* 五｜從身體焦慮到身體照顧：10句||V | From Body Anxiety to Body Care: 10 Phrases
+?> 我的身體今天需要什麼？||What does my body need today?
+=> 做一件照顧身體的小事：休息、喝水、吃一點東西或告知不適。||Do one small thing for your body: rest, drink water, eat a little, or report discomfort.
+41｜我的身體正在承受辛苦，我願意用耐心照顧它。||41 | My body is going through a hard time, and I'm willing to care for it patiently.
+42｜休息不是偷懶，而是我現在重要的需要。||42 | Resting isn't laziness; it's an important need right now.
+43｜我可以依照體力調整活動，不必勉強自己。||43 | I can adjust my activities to my energy without forcing myself.
+44｜今天能吃下一點食物，也值得感謝自己的努力。||44 | If I could eat a little today, my effort deserves appreciation.
+45｜食慾不佳時，我可以請營養師協助。||45 | When my appetite is poor, I can ask a dietitian for help.
+46｜睡不好時，我可以尋求專業建議，而不是責怪自己。||46 | When I sleep poorly, I can seek professional advice instead of blaming myself.
+47｜疼痛不是意志力測驗，我可以主動尋求止痛協助。||47 | Pain isn't a test of willpower; I can actively seek pain relief.
+48｜身體外觀改變，不會減少我的人格與尊嚴。||48 | Changes in my appearance don't diminish my character or dignity.
+49｜我可以珍惜身體仍然做得到的事情。||49 | I can cherish what my body can still do.
+50｜我不必追求完美健康，只需要適合自己的照護方式。||50 | I don't need perfect health, just a way of care that suits me.
+##* 六｜從情緒壓抑到真實表達：10句||VI | From Suppressing Emotion to Honest Expression: 10 Phrases
+?> 我現在真實的感受是什麼？||What am I truly feeling right now?
+=> 把感受說給一個人聽，或寫下來。||Tell one person how you feel, or write it down.
+51｜我可以哭，也可以笑，兩者都是真實的我。||51 | I can cry and I can laugh; both are the real me.
+52｜我不需要每天都保持正能量。||52 | I don't need to stay positive every day.
+53｜難過時，我可以說出來，不必假裝沒事。||53 | When I'm sad, I can say so; I don't have to pretend I'm fine.
+54｜生氣不代表我不夠成熟，而是我需要理解自己的感受。||54 | Anger doesn't mean I'm immature; it means I need to understand my feelings.
+55｜我可以告訴家人，今天只想有人陪伴。||55 | I can tell my family that today I just want someone with me.
+56｜我不需要為了安慰別人而隱藏自己的害怕。||56 | I don't need to hide my fear to comfort others.
+57｜情緒低落時，尋求心理支持是一種照顧。||57 | When I feel low, seeking psychological support is a form of care.
+58｜我可以接受自己有好日子，也有辛苦的日子。||58 | I can accept that I'll have good days and hard days.
+59｜我不必把每次情緒波動都解釋成病情惡化。||59 | I don't have to read every emotional swing as my illness getting worse.
+60｜我值得被傾聽，而不只是被要求堅強。||60 | I deserve to be listened to, not just told to be strong.
+##* 七｜從孤單到連結：10句||VII | From Loneliness to Connection: 10 Phrases
+?> 我可以向誰說出一個具體需要？||Whom can I tell one specific need?
+=> 傳一則訊息，說出今天需要的陪伴或協助。||Send one message saying what company or help you need today.
+61｜我不需要一個人走完這段路。||61 | I don't have to walk this road alone.
+62｜願意接受幫助，也是成熟的能力。||62 | Being willing to accept help is also a mature ability.
+63｜我可以清楚告訴家人，自己需要什麼。||63 | I can tell my family clearly what I need.
+64｜我可以拒絕不適合自己的偏方與建議。||64 | I can decline folk remedies and advice that don't suit me.
+65｜我可以感謝別人的關心，也保留自己的決定權。||65 | I can thank others for caring and still keep my right to decide.
+66｜我不必滿足每一位親友對治療的期待。||66 | I don't have to meet every relative's or friend's expectations about treatment.
+67｜真正的陪伴，是讓我能安心做自己。||67 | True companionship lets me feel safe being myself.
+68｜我可以與其他病友交流，但不必拿病情互相比較。||68 | I can connect with other patients without comparing our conditions.
+69｜每個人的治療反應不同，我可以尊重自己的歷程。||69 | Everyone responds to treatment differently; I can respect my own journey.
+70｜我可以讓愛進來，也可以為自己保留安靜的空間。||70 | I can let love in and also keep quiet space for myself.
+##* 八｜從失去控制到生命自主：10句||VIII | From Losing Control to Life Autonomy: 10 Phrases
+?> 今天我想把體力留給什麼？||What do I want to save my energy for today?
+=> 安排一件自己真正重視的事。||Arrange one thing you truly value.
+71｜我無法決定所有結果，但仍能決定自己重視什麼。||71 | I can't decide every outcome, but I can still decide what I value.
+72｜我可以選擇今天把時間留給重要的人。||72 | I can choose to spend today with the people who matter.
+73｜我可以重新安排生活，而不是被過去的節奏綁住。||73 | I can rearrange my life instead of being tied to my old pace.
+74｜我有權利知道病情，也有權利討論自己的照護意願。||74 | I have the right to know my condition and to discuss my care wishes.
+75｜我可以把重要心願說出來，不必一直等待以後。||75 | I can voice my important wishes instead of always waiting for later.
+76｜我可以珍惜平凡的日常，不必每天做出偉大的事情。||76 | I can cherish ordinary days; I don't need to do great things every day.
+77｜我不需要用工作效率衡量自己的人生。||77 | I don't need to measure my life by productivity.
+78｜我可以把有限的體力留給真正重要的事。||78 | I can save my limited energy for what really matters.
+79｜我可以重新定義成功：今天過得舒適、有尊嚴、有連結。||79 | I can redefine success: today was comfortable, dignified, and connected.
+80｜即使身體受到限制，我的選擇仍然值得被尊重。||80 | Even with physical limits, my choices still deserve respect.
+##* 九｜從不確定到希望：10句||IX | From Uncertainty to Hope: 10 Phrases
+?> 今天有什麼小小的事值得期待？||What small thing is worth looking forward to today?
+=> 記下一個讓你感到舒服或溫暖的片刻。||Note one moment that felt comfortable or warm.
+81｜希望不是保證結果，而是讓今天仍然有值得期待的事情。||81 | Hope isn't a guaranteed outcome; it's having something worth looking forward to today.
+82｜我可以期待治療進步，也接受醫療存在不確定性。||82 | I can hope treatment helps and accept that medicine has uncertainty.
+83｜我可以為一頓喜歡的飯、一首歌、一段陪伴感到快樂。||83 | I can feel joy in a favorite meal, a song, or time together.
+84｜今天的小小舒服，就是值得珍惜的時刻。||84 | A small comfort today is a moment worth cherishing.
+85｜我不必等待完全康復，才允許自己感受幸福。||85 | I don't have to wait for full recovery before allowing myself happiness.
+86｜我可以把希望放在很多地方，而不只是一張檢查報告。||86 | I can place hope in many things, not just one test report.
+87｜我可以期待明天，也認真生活在今天。||87 | I can look forward to tomorrow and live today fully.
+88｜當原本的方法行不通，我仍然可以和醫療團隊討論新選項。||88 | When the original approach doesn't work, I can still discuss new options with my care team.
+89｜我不需要永遠樂觀，只需要在需要時得到支持。||89 | I don't need to be optimistic all the time; I just need support when I need it.
+90｜無論病情如何變化，我都值得被好好照顧。||90 | However my condition changes, I deserve to be well cared for.
+##* 十｜從疾病經驗到生命智慧：10句||X | From Illness Experience to Life Wisdom: 10 Phrases
+?> 這段經驗讓我看見什麼重要的事？||What important thing has this experience shown me?
+=> 寫下一句想對自己說的溫柔的話。||Write one gentle sentence you want to say to yourself.
+91｜我不必感謝疾病，但可以珍惜自己從經驗中看見的事。||91 | I don't have to be grateful for illness, but I can treasure what I've seen through it.
+92｜我可以放下不重要的爭執，把力氣留給重要的人。||92 | I can let go of unimportant arguments and save my strength for people who matter.
+93｜我可以重新認識自己的需要，不再勉強討好所有人。||93 | I can rediscover my needs and stop forcing myself to please everyone.
+94｜我可以接受生命有無法掌控的部分，也珍惜仍有的選擇。||94 | I can accept that some of life is beyond control, and treasure the choices I still have.
+95｜我不必把痛苦變成成就，才能證明它有意義。||95 | I don't have to turn pain into achievement to prove it meant something.
+96｜如果我願意，可以分享經驗，幫助其他病友少一點孤單。||96 | If I want to, I can share my experience so other patients feel a little less alone.
+97｜我可以原諒自己的不完美，不必為過去所有選擇自責。||97 | I can forgive my imperfections and not blame myself for every past choice.
+98｜我的人生不只有疾病，也有愛、回憶、關係與盼望。||98 | My life isn't only illness; it also holds love, memories, relationships, and hope.
+99｜我不必成為永遠堅強的人，只需要成為能真實面對自己的人。||99 | I don't need to be strong forever; I just need to be honest with myself.
+100｜無論今天是容易還是困難的一天，我都值得被愛、被尊重、被溫柔照顧。||100 | Whether today is easy or hard, I deserve to be loved, respected, and gently cared for.
+## 癌友每日五句行動||Five Daily Action Phrases
+早晨｜今天我最需要照顧的是什麼？||Morning | What do I most need to take care of today?
+治療前｜我有什麼問題需要向醫師確認？||Before treatment | What questions do I need to confirm with my doctor?
+身體不舒服時｜我可以說出症狀，尋求適當協助。||When unwell | I can describe my symptoms and seek appropriate help.
+情緒低落時｜我可以允許自己難過，也可以請人陪伴。||When feeling low | I can allow myself to be sad and ask someone to be with me.
+睡前｜今天有哪一個片刻，讓我感受到平安或溫暖？||Before sleep | Which moment today made me feel peace or warmth?
+## 癌友積極語言五大核心||Five Core Principles
+第一｜不否認病情，而是正確認識病情。||First | Don't deny the illness; understand it accurately.
+第二｜不強迫樂觀，而是允許真實情緒。||Second | Don't force optimism; allow real emotions.
+第三｜不獨自承擔，而是建立支持系統。||Third | Don't carry it alone; build a support system.
+第四｜不追求控制一切，而是珍惜可選擇的部分。||Fourth | Don't try to control everything; treasure what you can choose.
+第五｜不讓疾病定義全部人生，而是持續保有尊嚴與價值。||Fifth | Don't let illness define your whole life; keep your dignity and worth.
+## 終極生命金句||Ultimate Life Phrases
+我可以害怕，但我不必獨自害怕。||I can be afraid, but I don't have to be afraid alone.
+我可以脆弱，但我仍然值得被愛。||I can be fragile, and I am still worthy of love.
+我可以休息，但我不因此失去價值。||I can rest, and I don't lose my worth because of it.
+我可以面對不確定，但仍然保有希望。||I can face uncertainty and still hold hope.
+我不需要戰勝每一天，我只需要被好好照顧，並用適合自己的方式生活。||I don't need to conquer every day; I just need to be well cared for and live in a way that suits me.
+! 真正的積極語言，不是要求癌友一定要贏，而是讓每一位癌友在任何病程中，都保有希望、支持、選擇與尊嚴。||True positive language doesn't demand that people with cancer must win; it lets every person, at any stage, keep hope, support, choice, and dignity.
+`},
+{id:'care',zh:'癌友照顧者積極語言系統100句',en:'100 Positive Phrases for Cancer Caregivers',sub:'從責任耗竭到有愛、有界線、有能力的照顧||From burnout to caring with love, boundaries, and skill',text:`
+核心理念｜照顧不是一個人犧牲到底，而是讓病人得到照顧，也讓照顧者能夠持續生活。||Core idea | Caregiving isn't one person sacrificing everything; it's making sure the patient is cared for and the caregiver can keep living.
+! 最高智慧｜真正的愛，不是承擔所有責任，而是建立能長久運作的照顧系統。||Highest wisdom | Real love isn't carrying every responsibility; it's building a care system that can last.
+更新公式｜看見問題→分清責任→尋找資源→採取行動→檢查結果→調整照顧方式。||Update formula | See the problem → Clarify responsibilities → Find resources → Act → Check results → Adjust how you care.
+##* 一｜從內疚到自我接納||I | From Guilt to Self-Acceptance
+?> 今天我對自己哪裡太苛責？||Where am I being too hard on myself today?
+=> 寫下一件今天已經做到的事。||Write down one thing you've already done today.
+01｜我願意照顧家人，但不需要用犧牲自己證明愛。||01 | I'm willing to care for my family, but I don't need to sacrifice myself to prove love.
+02｜我已經很努力，不必因為做不到全部而責怪自己。||02 | I'm already trying hard; I don't need to blame myself for not doing everything.
+03｜照顧有極限，不代表我的愛有極限。||03 | Caregiving has limits; that doesn't mean my love does.
+04｜我可以疲累，也可以承認自己需要休息。||04 | I can be tired, and I can admit I need rest.
+05｜我不需要成為完美照顧者，只需要成為願意學習的人。||05 | I don't need to be a perfect caregiver, just one willing to learn.
+06｜病情變化不是我一個人的責任。||06 | Changes in the illness are not my responsibility alone.
+07｜我可以盡力協助，但無法保證所有結果。||07 | I can do my best to help, but I can't guarantee every outcome.
+08｜我不必因為偶爾想逃離壓力而否定自己。||08 | I don't need to condemn myself for sometimes wanting to escape the pressure.
+09｜我值得被照顧，不只是負責照顧別人。||09 | I deserve to be cared for too, not only to care for others.
+10｜我可以愛家人，也可以愛自己。||10 | I can love my family, and I can love myself.
+##* 二｜從恐懼到理性判斷||II | From Fear to Rational Judgment
+?> 這是事實、醫療判斷，還是我的猜測？||Is this a fact, a medical judgment, or my guess?
+=> 把一個擔憂寫成要問醫療團隊的問題。||Turn one worry into a question for the care team.
+11｜我可以擔心病情，但不必把每個症狀都想成最壞結果。||11 | I can worry about the illness without imagining the worst for every symptom.
+12｜不知道的事情，我可以向醫療團隊確認。||12 | What I don't know, I can confirm with the care team.
+13｜我不需要預測所有未來，只需要做好合理準備。||13 | I don't need to predict the whole future, just prepare reasonably.
+14｜我可以把擔憂寫成問題，而不是讓它在腦中反覆打轉。||14 | I can write my worries down as questions instead of letting them spin in my head.
+15｜檢查報告是醫療資訊，不是對我照顧能力的評分。||15 | A test report is medical information, not a grade on my caregiving.
+16｜我可以區分已知事實、醫療判斷與自己的猜測。||16 | I can distinguish known facts, medical judgments, and my own guesses.
+17｜我不必相信每一個網路上的癌症故事。||17 | I don't have to believe every cancer story online.
+18｜我可以希望病情改善，也接受醫療存在不確定性。||18 | I can hope for improvement and accept that medicine has uncertainty.
+19｜我可以準備緊急計畫，減少遇到突發狀況時的混亂。||19 | I can prepare an emergency plan to reduce chaos when something sudden happens.
+20｜面對恐懼，我選擇尋找可靠資訊與適當協助。||20 | Facing fear, I choose to seek reliable information and appropriate help.
+##* 三｜從一人承擔到責任分工||III | From Carrying It Alone to Sharing Responsibility
+?> 哪一項照顧工作可以請別人分擔？||Which caregiving task could someone else share?
+=> 列出一項任務，並具體向一位家人提出。||List one task and ask a specific family member to take it.
+21｜照顧是家庭與專業資源共同合作的工作。||21 | Caregiving is a joint effort of family and professional resources.
+22｜我可以負責協調，但不必親自完成每件事情。||22 | I can coordinate without personally doing everything.
+23｜有能力的家人，應該共同討論合理分工。||23 | Capable family members should discuss a fair division of work together.
+24｜我可以把照顧工作列出來，讓大家知道真正的負擔。||24 | I can list the caregiving tasks so everyone sees the real load.
+25｜我可以清楚提出需要幫忙的時間與任務。||25 | I can clearly state the times and tasks I need help with.
+26｜有人不願意協助，不代表我必須無限補位。||26 | If someone won't help, it doesn't mean I must fill every gap forever.
+27｜我可以尋找居家照顧、喘息服務與社會資源。||27 | I can look for home care, respite services, and social resources.
+28｜責任越清楚，照顧越容易長久。||28 | The clearer the responsibilities, the more sustainable the care.
+29｜真正的合作，不是口頭關心，而是具體行動。||29 | Real cooperation isn't verbal concern; it's concrete action.
+30｜我願意幫忙，但照顧系統不能只靠我一個人。||30 | I'm willing to help, but the care system can't rely on me alone.
+##* 四｜從過度付出到健康界線||IV | From Over-Giving to Healthy Boundaries
+?> 今天我能做什麼、做不到什麼？||What can I do today, and what can't I?
+=> 清楚說出一項界線或照顧時間規則。||Clearly state one boundary or caregiving schedule rule.
+31｜我可以關心病人，但不需要全天候待命。||31 | I can care for the patient without being on call around the clock.
+32｜我有權利保留自己的工作、睡眠與生活。||32 | I have the right to keep my work, sleep, and life.
+33｜病人的需求很重要，我的健康也很重要。||33 | The patient's needs matter, and so does my health.
+34｜我可以說明自己能做什麼，也能說明做不到什麼。||34 | I can say what I can do and also what I can't.
+35｜拒絕不合理要求，不代表我沒有愛心。||35 | Refusing unreasonable demands doesn't mean I lack love.
+36｜我可以尊重病人的情緒，但不必接受辱罵與傷害。||36 | I can respect the patient's emotions without accepting abuse or harm.
+37｜我可以協助做決定，但應尊重病人的知情與自主權。||37 | I can help with decisions while respecting the patient's right to know and decide.
+38｜我不需要因為別人的批評而不斷增加付出。||38 | I don't need to keep giving more because of others' criticism.
+39｜我可以設立照顧時間與緊急聯絡規則。||39 | I can set caregiving hours and emergency contact rules.
+40｜界線不是把愛關起來，而是保護愛能夠持續。||40 | Boundaries don't lock love away; they protect love so it can last.
+##* 五｜從情緒內耗到穩定照顧||V | From Emotional Drain to Steady Care
+?> 我現在的情緒需要什麼？||What does my emotion need right now?
+=> 安排10分鐘替手或休息，照顧自己的情緒。||Arrange 10 minutes of cover or rest to care for your emotions.
+41｜我可以難過，不需要每天假裝堅強。||41 | I can be sad; I don't need to pretend to be strong every day.
+42｜我可以哭泣，也可以在休息後重新整理自己。||42 | I can cry, and I can regroup after resting.
+43｜我可以感到生氣，但不需要用傷害性的方式表達。||43 | I can feel angry without expressing it in hurtful ways.
+44｜病人情緒不好時，我不必把每句話都當成對自己的否定。||44 | When the patient is upset, I don't have to take every word as a rejection of me.
+45｜我可以先照顧自己的情緒，再處理眼前的問題。||45 | I can tend to my own emotions first, then deal with the problem at hand.
+46｜當我快要失去耐心，可以先安排安全的替手。||46 | When I'm about to lose patience, I can first arrange a safe substitute.
+47｜我不需要把所有壓力藏起來。||47 | I don't need to hide all my stress.
+48｜我可以找朋友、心理師或支持團體談談。||48 | I can talk with a friend, a therapist, or a support group.
+49｜照顧者的情緒需要被理解，不應只被要求忍耐。||49 | Caregivers' emotions need to be understood, not just met with demands to endure.
+50｜我不需要永遠堅強，我需要穩定的支持系統。||50 | I don't need to be strong forever; I need a stable support system.
+##* 六｜從醫療混亂到照顧能力||VI | From Medical Confusion to Caregiving Skill
+?> 哪一項照護資訊我還不確定？||Which piece of care information am I still unsure about?
+=> 更新一次藥物、回診或症狀紀錄。||Update the medication, appointment, or symptom record once.
+51｜我不必成為醫師，但可以學會基本照護知識。||51 | I don't need to be a doctor, but I can learn basic care knowledge.
+52｜我可以整理病人的藥物、回診與症狀紀錄。||52 | I can organize the patient's medication, appointments, and symptom records.
+53｜不確定藥物怎麼使用時，我會先詢問醫師或藥師。||53 | When I'm unsure how to use a medication, I'll ask a doctor or pharmacist first.
+54｜病人疼痛時，我可以協助表達症狀並尋求止痛處理。||54 | When the patient is in pain, I can help describe symptoms and seek pain relief.
+55｜病人吃不下時，我可以請醫療團隊或營養師協助。||55 | When the patient can't eat, I can ask the care team or a dietitian for help.
+56｜病人情緒低落時，我可以傾聽，而不是急著要求樂觀。||56 | When the patient feels low, I can listen instead of rushing them to be optimistic.
+57｜治療副作用出現時，我可以協助記錄與回報。||57 | When side effects appear, I can help record and report them.
+58｜我可以學習辨識醫療團隊告知的危險徵象。||58 | I can learn to recognize the warning signs the care team has told us about.
+59｜遇到突發病情，我可以依照緊急照護計畫行動。||59 | In a sudden medical situation, I can act according to the emergency care plan.
+60｜我的照顧能力可以透過學習、練習與回饋逐漸提升。||60 | My caregiving skills can grow through learning, practice, and feedback.
+##* 七｜從金錢焦慮到財務管理||VII | From Money Anxiety to Financial Management
+?> 這筆支出是必要，還是可以延後？||Is this expense necessary, or can it wait?
+=> 記錄今天的照顧支出，或查詢一項補助資格。||Record today's care expenses or check eligibility for one subsidy.
+61｜我願意付出，但照顧費用需要合理規劃。||61 | I'm willing to give, but care costs need sensible planning.
+62｜我可以把醫療、生活、交通與看護費用分開記錄。||62 | I can track medical, living, transport, and caregiving costs separately.
+63｜我不需要用無限制花錢證明孝心。||63 | I don't need to spend without limit to prove filial devotion.
+64｜我可以與家人討論固定分攤金額。||64 | I can discuss fixed cost-sharing amounts with family.
+65｜我可以尋找符合資格的醫療與長照補助。||65 | I can look for medical and long-term care subsidies we qualify for.
+66｜照顧需要預算，也需要緊急預備金。||66 | Caregiving needs a budget and an emergency fund.
+67｜我可以區分必要支出與可以延後的支出。||67 | I can separate necessary expenses from those that can wait.
+68｜我不需要為了照顧而讓自己的家庭陷入財務危機。||68 | I don't need to push my own household into financial crisis for caregiving.
+69｜我可以定期檢查照顧成本是否仍可負擔。||69 | I can regularly check whether care costs are still affordable.
+70｜有計畫的付出，比沒有上限的犧牲更容易持續。||70 | Planned giving lasts longer than limitless sacrifice.
+##* 八｜從關係衝突到有效溝通||VIII | From Relationship Conflict to Effective Communication
+?> 我需要對誰說清楚什麼？||What do I need to say clearly, and to whom?
+=> 用一句清楚、不攻擊的話表達需求。||Express a need in one clear, non-attacking sentence.
+71｜我可以先理解病人的害怕，再討論實際需求。||71 | I can first understand the patient's fear, then discuss practical needs.
+72｜我可以用清楚的話說明，而不是期待家人猜到我的辛苦。||72 | I can explain clearly instead of expecting family to guess how hard it is.
+73｜我可以表達不同意見，但不必把每次討論變成爭吵。||73 | I can express disagreement without turning every discussion into a fight.
+74｜我可以尊重病人的選擇，也說明照顧資源的限制。||74 | I can respect the patient's choices and explain the limits of care resources.
+75｜我不需要與每位親戚解釋所有決定。||75 | I don't need to explain every decision to every relative.
+76｜我可以用書面紀錄減少金錢與分工誤會。||76 | I can use written records to reduce misunderstandings about money and tasks.
+77｜我可以感謝真正提供協助的人。||77 | I can thank the people who truly help.
+78｜我可以拒絕沒有根據、可能干擾治療的建議。||78 | I can decline unfounded advice that might interfere with treatment.
+79｜我可以討論問題，不需要攻擊彼此的人格。||79 | We can discuss problems without attacking each other's character.
+80｜好的家庭溝通，是讓責任、需求與決策更加清楚。||80 | Good family communication makes responsibilities, needs, and decisions clearer.
+##* 九｜從耗竭到恢復生命能量||IX | From Exhaustion to Restoring Life Energy
+?> 今天我有好好吃飯、休息嗎？||Have I eaten and rested properly today?
+=> 給自己15分鐘不處理照顧工作的時間。||Give yourself 15 minutes free from caregiving tasks.
+81｜我需要睡眠，因為疲憊會影響判斷與照顧品質。||81 | I need sleep, because exhaustion affects judgment and the quality of care.
+82｜我可以每天保留一段不處理照顧工作的時間。||82 | I can keep a period each day free from caregiving work.
+83｜我可以吃好一餐，不必因為病人吃不下而責怪自己。||83 | I can eat a good meal without blaming myself because the patient can't eat.
+84｜我可以散步、伸展或做適合自己的活動。||84 | I can walk, stretch, or do activities that suit me.
+85｜我可以保留喜歡的音樂、閱讀與興趣。||85 | I can keep the music, reading, and hobbies I love.
+86｜我可以安排替手，讓自己安心休息。||86 | I can arrange cover so I can rest with peace of mind.
+87｜我可以繼續工作與學習，不必讓生活只剩疾病。||87 | I can keep working and learning so life isn't only about illness.
+88｜我可以享受片刻快樂，不需要因此感到內疚。||88 | I can enjoy moments of happiness without feeling guilty.
+89｜我可以定期檢查自己的壓力與身體狀態。||89 | I can regularly check my own stress and physical condition.
+90｜照顧自己不是自私，而是長期照顧能力的一部分。||90 | Caring for myself isn't selfish; it's part of my long-term ability to care.
+##* 十｜從生命無常到成熟智慧||X | From Life's Impermanence to Mature Wisdom
+?> 今天我想珍惜和病人的什麼時刻？||Which moment with the patient do I want to cherish today?
+=> 和病人聊一段生活或回憶，不只談治療。||Talk with the patient about life or memories, not just treatment.
+91｜我可以珍惜相處的時間，而不是只關注檢查數字。||91 | I can cherish our time together instead of focusing only on test numbers.
+92｜我可以陪伴病人，也尊重彼此不同的情緒。||92 | I can be with the patient and respect that our emotions differ.
+93｜我不必把每一天都過成抗癌戰爭。||93 | I don't have to live every day as a war against cancer.
+94｜我可以與病人談生活、回憶與心願，不只有治療。||94 | I can talk with the patient about life, memories, and wishes, not only treatment.
+95｜當病情改變，我可以重新討論照顧目標。||95 | When the condition changes, I can revisit the goals of care.
+96｜即使無法改變疾病結果，我仍然可以協助減少痛苦。||96 | Even if I can't change the outcome, I can still help reduce suffering.
+97｜我可以尊重病人的尊嚴，也保護自己的尊嚴。||97 | I can honor the patient's dignity and protect my own.
+98｜我不需要把每個遺憾都變成自責。||98 | I don't need to turn every regret into self-blame.
+99｜我可以從照顧經驗中學習，但不必感謝痛苦。||99 | I can learn from caregiving without being grateful for the pain.
+100｜我願意用有愛、有智慧、有界線的方式陪伴，而不是耗盡自己。||100 | I choose to accompany with love, wisdom, and boundaries, rather than burning myself out.
+## 十一｜照顧者每日五分鐘行動表||XI | Caregiver's Daily 5-Minute Action Sheet
+早上1分鐘｜今天病人最重要的照顧需求是什麼？||Morning, 1 min | What is the patient's most important care need today?
+早上1分鐘｜今天哪些事情一定要由我完成？||Morning, 1 min | Which tasks must I personally do today?
+中午1分鐘｜哪些任務可以請家人、看護或專業人員協助？||Noon, 1 min | Which tasks can family, aides, or professionals help with?
+晚上1分鐘｜今天我有沒有吃飯、休息、照顧自己的情緒？||Evening, 1 min | Did I eat, rest, and care for my emotions today?
+睡前1分鐘｜今天哪件事情有效？明天要調整什麼？||Before bed, 1 min | What worked today? What will I adjust tomorrow?
+## 十二｜照顧者十大Life OS||XII | Ten Life OS for Caregivers
+01｜界線OS｜我願意付出，但不接受無限責任。||01 | Boundary OS | I'm willing to give, but I don't accept unlimited responsibility.
+02｜自律OS｜我建立固定照顧與休息時間。||02 | Discipline OS | I set fixed times for caregiving and rest.
+03｜專注OS｜我優先處理病人真正重要的需求。||03 | Focus OS | I prioritize the patient's truly important needs.
+04｜復盤OS｜我根據病情與照顧結果調整方法。||04 | Review OS | I adjust my methods based on the condition and care outcomes.
+05｜練習OS｜我持續學習安全、正確的照顧技能。||05 | Practice OS | I keep learning safe, correct caregiving skills.
+06｜槓桿OS｜我善用醫療、長照、社福與科技資源。||06 | Leverage OS | I make good use of medical, long-term care, social welfare, and technology resources.
+07｜執行OS｜我把照顧計畫變成具體分工。||07 | Execution OS | I turn the care plan into a concrete division of tasks.
+08｜關係OS｜我清楚溝通需求、責任與界線。||08 | Relationship OS | I communicate needs, responsibilities, and boundaries clearly.
+09｜知識OS｜我建立病歷、藥物、回診與支出紀錄。||09 | Knowledge OS | I keep records of medical history, medications, appointments, and expenses.
+10｜成長OS｜我讓照顧方式持續更新，而不是一味增加付出。||10 | Growth OS | I keep updating how I care instead of just giving more and more.
+## 十三｜照顧者責任升級心智圖||XIII | Caregiver Responsibility Upgrade Mind Map
+舊模式｜病人生病→我必須全部負責→時間與金錢耗盡→情緒失控→照顧品質下降。||Old model | Patient falls ill → I must handle everything → time and money run out → emotions spiral → care quality drops.
+新模式｜病人生病→評估需求→醫療合作→家庭分工→資源整合→成本管理→定期更新。||New model | Patient falls ill → assess needs → partner with medical team → share family tasks → integrate resources → manage costs → update regularly.
+本體層｜照顧是支持生命與尊嚴，不是證明自己有多會犧牲。||Ontology | Caregiving supports life and dignity; it isn't proof of how much you can sacrifice.
+結構層｜病人＋家屬＋醫療團隊＋照顧服務＋社會資源。||Structure | Patient + family + medical team + care services + social resources.
+機制層｜明確責任降低混亂，合理分工降低耗竭，持續回饋改善照顧。||Mechanism | Clear responsibility reduces chaos, fair division reduces burnout, ongoing feedback improves care.
+行動層｜每日記錄、每週分工、每月財務檢查、病情變化時重新評估。||Action | Daily records, weekly task-sharing, monthly financial checks, reassessment when the condition changes.
+## 十四｜照顧者最重要的十句生命金句||XIV | Ten Most Important Life Phrases for Caregivers
+01｜我可以深愛家人，但不必失去自己。||01 | I can love my family deeply without losing myself.
+02｜照顧不是一個人的責任，而是一個需要合作的系統。||02 | Caregiving isn't one person's responsibility; it's a system that needs cooperation.
+03｜我可以盡力，但不能控制所有結果。||03 | I can do my best, but I can't control every outcome.
+04｜我不需要完美，我需要穩定。||04 | I don't need to be perfect; I need to be steady.
+05｜我的健康，也是家庭照顧資源的一部分。||05 | My health is also part of the family's care resources.
+06｜我可以幫忙，但不必無限補位。||06 | I can help, but I don't have to fill every gap forever.
+07｜真正的孝心，不是花光所有錢，而是建立可持續的照顧。||07 | True filial love isn't spending every cent; it's building sustainable care.
+08｜真正的陪伴，不是24小時守著，而是讓病人得到適當、安全、有尊嚴的照顧。||08 | True companionship isn't watching 24 hours a day; it's ensuring appropriate, safe, dignified care.
+09｜照顧的智慧，不只是解決今天的問題，也要避免明天的系統崩潰。||09 | The wisdom of caregiving is not only solving today's problems but preventing tomorrow's system collapse.
+10｜我願意付出愛，也願意保護自己繼續生活的能力。||10 | I'm willing to give love, and willing to protect my ability to keep living.
+## 終極結論||Ultimate Conclusion
+! 照顧者最高層次的積極語言，不是「我一定要撐下去」，而是「我可以建立一個不需要獨自硬撐的照顧系統」。||A caregiver's highest positive language isn't "I must hold on," but "I can build a care system where I don't have to hold on alone."
+! 真正的愛＝適當照顧＋清楚責任＋健康界線＋資源整合＋持續更新。||Real love = appropriate care + clear responsibility + healthy boundaries + integrated resources + continuous updating.
+! 我願意照顧你，也願意好好照顧自己，讓我們都能保有尊嚴與生活。||I'm willing to care for you and to care for myself, so we can both keep our dignity and our lives.
+`},
+{id:'member',zh:'Life OS會員積極語言系統100句',en:'Life OS Member: 100 Positive Phrases',sub:'從被動反應到High Agency人生升級||From passive reaction to a High Agency life upgrade',text:`
+核心理念｜積極語言不是自我催眠，而是把人生問題轉成可以理解、行動、驗證與更新的任務。||Core idea | Positive language isn't self-hypnosis; it turns life problems into tasks you can understand, act on, verify, and update.
+會員目標｜從情緒內耗、習慣失控、關係糾纏與能力停滯，升級成有智慧、有能力、有界線、能創造價值的人。||Member goal | Upgrade from emotional drain, runaway habits, tangled relationships, and stalled abilities into a wise, capable person with boundaries who creates value.
+! 核心公式｜舊語言→新認知→最小行動→結果回饋→模型更新。||Core formula | Old language → New understanding → Minimal action → Result feedback → Model update.
+每日原則｜不追求一天改變人生，而是每天完成一個能讓人生變好的小行動。||Daily principle | Don't try to change your life in one day; complete one small action each day that makes life better.
+##* 一｜界線OS：從過度付出到責任自主||I | Boundary OS: From Over-Giving to Responsible Autonomy
+?> 今天有哪件事不應由我全部負責？||What today shouldn't be entirely my responsibility?
+=> 對一件不合理的要求說不，或設定一項界線。||Say no to one unreasonable request, or set one boundary.
+01｜我可以愛別人，但不必承擔所有人的人生。||01 | I can love others without carrying everyone's life.
+02｜我願意幫忙，但要先確認自己能負擔多少。||02 | I'm willing to help, but first I'll check how much I can handle.
+03｜拒絕不合理要求，是保護長期合作的能力。||03 | Refusing unreasonable requests is an ability that protects long-term cooperation.
+04｜別人的情緒值得理解，但不需要由我全部負責。||04 | Others' emotions deserve understanding, but they aren't all mine to manage.
+05｜我可以善良，也可以有清楚的原則。||05 | I can be kind and still have clear principles.
+06｜我不需要用金錢換取別人的認同。||06 | I don't need to buy others' approval with money.
+07｜我可以關心家人，也保留自己的生活。||07 | I can care for my family and keep a life of my own.
+08｜責任分清楚，關係才更容易長久。||08 | When responsibilities are clear, relationships last longer.
+09｜真正的利他，不是讓自己被無限消耗。||09 | True altruism isn't letting yourself be endlessly drained.
+10｜我今天要練習的自由，是對一件不合理的要求說不。||10 | The freedom I'll practice today is saying no to one unreasonable request.
+##* 二｜自律OS：從衝動控制到行為自主||II | Discipline OS: From Impulse to Behavioral Autonomy
+?> 今天我要減少哪一個衝動行為？||Which impulsive behavior will I reduce today?
+=> 完成一個五分鐘任務。||Complete one five-minute task.
+11｜我不必等待有動力，才能開始做事。||11 | I don't need to wait for motivation to get started.
+12｜我可以管理手機，而不是讓手機管理我。||12 | I can manage my phone instead of letting it manage me.
+13｜短暫的快樂，不值得交換長期的自由。||13 | Short-lived pleasure isn't worth trading for long-term freedom.
+14｜我可以先完成重要任務，再享受娛樂。||14 | I can finish important tasks first, then enjoy entertainment.
+15｜自律不是懲罰自己，而是保護未來的選擇權。||15 | Discipline isn't punishing myself; it's protecting my future choices.
+16｜我不需要一次改掉所有壞習慣。||16 | I don't need to break every bad habit at once.
+17｜每天進步一點，比偶爾努力一天更容易持續。||17 | Improving a little each day lasts longer than one occasional burst of effort.
+18｜我可以調整環境，減少意志力的消耗。||18 | I can adjust my environment to use less willpower.
+19｜我不必追求完美，只需要提高完成率。||19 | I don't need perfection, just a higher completion rate.
+20｜我今天要建立的自律，是完成一個五分鐘任務。||20 | The discipline I'll build today is finishing one five-minute task.
+##* 三｜專注OS：從資訊過載到注意力自主||III | Focus OS: From Information Overload to Attention Autonomy
+?> 今天最重要的一件事是什麼？||What is the single most important thing today?
+=> 完成一段不被打斷的工作（例如25分鐘）。||Complete one uninterrupted work block (e.g., 25 minutes).
+21｜我的注意力有限，所以我要把它留給重要的事情。||21 | My attention is limited, so I'll save it for what matters.
+22｜不是每個訊息，都值得我立刻回應。||22 | Not every message deserves an immediate reply.
+23｜我可以關心世界，但不必追逐所有新聞。||23 | I can care about the world without chasing every news story.
+24｜忙碌不等於有效，完成重要成果才更有價值。||24 | Busy isn't effective; completing important results is what matters.
+25｜我可以同時擁有很多興趣，但每天只設定少數優先任務。||25 | I can have many interests but set only a few priority tasks each day.
+26｜我不需要把每個人的問題都變成自己的工作。||26 | I don't need to make everyone's problems my job.
+27｜專注不是做更多，而是減少不必要的切換。||27 | Focus isn't doing more; it's reducing unnecessary switching.
+28｜我可以停止沒有成果的重複思考。||28 | I can stop repetitive thinking that produces nothing.
+29｜真正的效率，是把時間投入能產生價值的事情。||29 | Real efficiency is investing time in what creates value.
+30｜我今天要練習的專注，是完成一段不被打斷的工作。||30 | The focus I'll practice today is completing one uninterrupted block of work.
+##* 四｜復盤OS：從自責抱怨到模型更新||IV | Review OS: From Self-Blame and Complaint to Model Update
+?> 昨天哪個判斷需要修正？||Which judgment from yesterday needs revising?
+=> 記錄一個錯誤與一個修正方法。||Record one mistake and one way to fix it.
+31｜結果不好，不代表我整個人不好。||31 | A bad result doesn't mean I'm a bad person.
+32｜我不需要證明自己永遠正確。||32 | I don't need to prove I'm always right.
+33｜每次錯誤，都可以幫助我發現方法的漏洞。||33 | Every mistake can help me find a gap in my method.
+34｜我可以接受批評，也可以判斷哪些批評有用。||34 | I can accept criticism and also judge which criticism is useful.
+35｜我不必反覆後悔，而是整理下一次的改善方法。||35 | Instead of endless regret, I'll work out how to improve next time.
+36｜我可以把情緒轉成問題，把問題轉成行動。||36 | I can turn emotions into questions, and questions into actions.
+37｜預測錯誤不是羞恥，而是需要更新的訊號。||37 | A wrong prediction isn't shameful; it's a signal to update.
+38｜我願意修改觀念，不必被過去的自己綁住。||38 | I'm willing to revise my views and not be bound by my past self.
+39｜真正的成長，是讓下一次判斷比這一次更準確。||39 | Real growth is making the next judgment more accurate than this one.
+40｜我今天要完成的復盤，是記錄一個錯誤與一個修正方法。||40 | Today's review: record one mistake and one fix.
+##* 五｜練習OS：從能力焦慮到持續精進||V | Practice OS: From Ability Anxiety to Continuous Improvement
+?> 今天我要練習哪一項能力？||Which ability will I practice today?
+=> 完成一次有回饋的練習。||Complete one practice session with feedback.
+41｜我現在不會，不代表我永遠學不會。||41 | Not knowing how now doesn't mean I'll never learn.
+42｜能力不是靠想像增加，而是靠練習與回饋累積。||42 | Ability doesn't grow by imagining; it builds through practice and feedback.
+43｜我可以從最簡單的步驟開始。||43 | I can start with the simplest step.
+44｜我不需要和高手比較起點，只需要學習他們的方法。||44 | I don't need to compare my starting point with experts, just learn their methods.
+45｜遇到困難時，我先找出真正卡住的地方。||45 | When I hit difficulty, I first find where I'm really stuck.
+46｜重複練習不是浪費時間，而是讓技能逐漸熟練。||46 | Repeated practice isn't wasted time; it gradually builds skill.
+47｜我可以請教別人，也要練習獨立思考。||47 | I can ask others for advice and still practice thinking independently.
+48｜我不只收藏知識，更要把知識用在生活。||48 | I don't just collect knowledge; I apply it to life.
+49｜我可以透過教別人，檢查自己是否真的理解。||49 | I can check whether I truly understand by teaching others.
+50｜我今天要提升的能力，是完成一次有回饋的練習。||50 | The ability I'll build today is completing one practice session with feedback.
+##* 六｜槓桿OS：從單打獨鬥到資源整合||VI | Leverage OS: From Going It Alone to Integrating Resources
+?> 哪件事可以交給AI、工具或適合的人協助？||What can I hand to AI, tools, or the right person?
+=> 讓一項重複工作變得更簡單。||Make one repetitive task simpler.
+51｜我不必親自完成所有工作，才能創造價值。||51 | I don't have to do every task myself to create value.
+52｜我可以使用AI提高整理、分析與創作效率。||52 | I can use AI to work more efficiently at organizing, analyzing, and creating.
+53｜AI提供的是推演與建議，最終仍需要我判斷。||53 | AI offers reasoning and suggestions; the final judgment is still mine.
+54｜我可以把重複工作整理成標準流程。||54 | I can turn repetitive work into a standard process.
+55｜我可以讓工具處理例行工作，把時間留給重要決策。||55 | I can let tools handle routine work and save my time for important decisions.
+56｜我不需要懂所有事情，但要知道如何找到可靠資源。||56 | I don't need to know everything, but I need to know how to find reliable resources.
+57｜真正的槓桿，是讓同樣的時間產生更多有效成果。||57 | Real leverage is getting more effective results from the same time.
+58｜我可以與能力互補的人合作。||58 | I can work with people whose abilities complement mine.
+59｜我可以把一次解決問題的經驗，整理成可重複使用的方法。||59 | I can turn one problem-solving experience into a reusable method.
+60｜我今天要建立的槓桿，是讓一項重複工作變得更簡單。||60 | The leverage I'll build today is making one repetitive task simpler.
+##* 七｜執行OS：從空想拖延到成果創造||VII | Execution OS: From Daydreaming and Delay to Creating Results
+?> 今天要完成什麼最小成果？||What smallest result will I complete today?
+=> 完成並記錄一項可以檢查的成果。||Complete and record one checkable result.
+61｜再好的想法，不開始就不會產生結果。||61 | Even the best idea produces nothing if you never start.
+62｜我可以先完成初稿，再逐步改善。||62 | I can finish a first draft, then improve it step by step.
+63｜行動不必完美，但需要可以檢查的成果。||63 | Action doesn't need to be perfect, but it needs a checkable result.
+64｜我不需要等待所有條件都準備好。||64 | I don't need to wait until every condition is ready.
+65｜我可以把大目標拆成今天能完成的小任務。||65 | I can break big goals into small tasks I can finish today.
+66｜遇到阻礙時，我先找出下一個可行步驟。||66 | When I hit an obstacle, I first find the next workable step.
+67｜我不把忙碌當成成就，而是檢查真正完成了什麼。||67 | I don't treat busyness as achievement; I check what I actually completed.
+68｜我可以設定期限，減少無止境的猶豫。||68 | I can set deadlines to reduce endless hesitation.
+69｜每一次完成，都在累積對自己的信任。||69 | Every completion builds trust in myself.
+70｜我今天要證明的不是自己多厲害，而是完成一項成果。||70 | What I'll prove today isn't how great I am, but that I can complete one result.
+##* 八｜關係OS：從情緒糾纏到責任共好||VIII | Relationship OS: From Emotional Entanglement to Shared Responsibility
+?> 今天要改善哪一次溝通？||Which conversation will I improve today?
+=> 完成一次清楚、尊重的溝通。||Have one clear, respectful conversation.
+71｜我可以尊重別人，也尊重自己的需要。||71 | I can respect others and respect my own needs.
+72｜真正的溝通，是讓彼此更了解事實與需求。||72 | Real communication helps both sides better understand facts and needs.
+73｜我不必贏得每一次爭論。||73 | I don't have to win every argument.
+74｜我可以理解別人的情緒，但不接受傷害性的行為。||74 | I can understand others' emotions without accepting harmful behavior.
+75｜好的關係需要信任，也需要明確責任。||75 | Good relationships need trust and clear responsibilities.
+76｜我可以表達感謝，不把別人的付出視為理所當然。||76 | I can express thanks and not take others' efforts for granted.
+77｜我可以承認錯誤，並用行動修復關係。||77 | I can admit mistakes and repair relationships through action.
+78｜我不需要靠討好維持所有關係。||78 | I don't need to people-please to maintain every relationship.
+79｜真正的利己利他，是讓合作雙方都能持續受益。||79 | True mutual benefit lets both sides of a partnership keep gaining.
+80｜我今天要改善的關係，是完成一次清楚、尊重的溝通。||80 | The relationship I'll improve today: one clear, respectful conversation.
+##* 九｜知識OS：從資訊收藏到智慧資產||IX | Knowledge OS: From Collecting Information to Building Wisdom Assets
+?> 今天要把哪個經驗整理成知識？||Which experience will I turn into knowledge today?
+=> 把一個問題整理成一個可用的方法。||Turn one problem into one usable method.
+81｜知道很多，不代表能解決問題。||81 | Knowing a lot doesn't mean you can solve problems.
+82｜我可以把複雜知識轉成簡單、可執行的方法。||82 | I can turn complex knowledge into simple, actionable methods.
+83｜我不需要相信每一個看起來專業的說法。||83 | I don't need to believe every claim that sounds professional.
+84｜我可以先查證，再決定是否採用。||84 | I can verify first, then decide whether to adopt it.
+85｜我願意尋找反對自己觀點的證據。||85 | I'm willing to look for evidence against my own views.
+86｜我可以把生活問題整理成可重複使用的知識。||86 | I can turn life problems into reusable knowledge.
+87｜我不只記住答案，更要理解背後的機制。||87 | I don't just memorize answers; I understand the mechanisms behind them.
+88｜我可以建立自己的知識資料庫，減少重複學習。||88 | I can build my own knowledge base to avoid relearning.
+89｜知識真正的價值，是幫助自己與別人做出更好的決定。||89 | Knowledge's real value is helping me and others make better decisions.
+90｜我今天要累積的智慧，是把一個問題整理成一個可用的方法。||90 | The wisdom I'll build today is turning one problem into a usable method.
+##* 十｜成長OS：從固定身分到持續進化||X | Growth OS: From Fixed Identity to Continuous Evolution
+?> 今天哪個行動能增加未來的選擇？||Which action today can increase my future options?
+=> 完成一項能增加未來選擇的行動。||Complete one action that expands your future options.
+91｜現在的我，不是未來的全部可能。||91 | Who I am now isn't all I can become.
+92｜過去的經驗可以提醒我，但不必限制我的選擇。||92 | Past experience can remind me, but it doesn't have to limit my choices.
+93｜我可以重新定義成功，不必永遠追逐別人的標準。||93 | I can redefine success instead of always chasing others' standards.
+94｜我可以接受自己的限制，也持續培養新的能力。||94 | I can accept my limits and keep building new abilities.
+95｜我不需要每天都進步很多，但要保留更新的可能。||95 | I don't need big progress every day, but I keep the possibility of updating.
+96｜真正的自由，是不被舊習慣與舊觀念綁架。||96 | Real freedom is not being held hostage by old habits and old ideas.
+97｜我可以把壓力轉成學習問題，但不必美化所有痛苦。||97 | I can turn pressure into learning questions without glorifying all pain.
+98｜我可以透過解決真實問題，創造別人願意交換的價值。||98 | By solving real problems, I can create value others are willing to exchange for.
+99｜我希望自己的成長，也能改善身邊人的生活。||99 | I hope my growth can also improve the lives of those around me.
+100｜我不追求成為永遠不犯錯的人，而是成為持續修正、持續創造的人。||100 | I don't aim to be someone who never makes mistakes, but someone who keeps correcting and creating.
+## 十一｜Life OS會員每日10分鐘行動表||XI | Life OS Member Daily 10-Minute Action Sheet
+第1分鐘｜界線OS：今天有哪件事不應由我全部負責？||Minute 1 | Boundary OS: What today shouldn't be entirely my responsibility?
+第2分鐘｜自律OS：今天我要減少哪一個衝動行為？||Minute 2 | Discipline OS: Which impulsive behavior will I reduce today?
+第3分鐘｜專注OS：今天最重要的一件事是什麼？||Minute 3 | Focus OS: What is the most important thing today?
+第4分鐘｜復盤OS：昨天哪個判斷需要修正？||Minute 4 | Review OS: Which judgment from yesterday needs revising?
+第5分鐘｜練習OS：今天我要練習哪一項能力？||Minute 5 | Practice OS: Which ability will I practice today?
+第6分鐘｜槓桿OS：哪件事可以交給AI、工具或適合的人協助？||Minute 6 | Leverage OS: What can I hand to AI, tools, or the right person?
+第7分鐘｜執行OS：今天要完成什麼最小成果？||Minute 7 | Execution OS: What smallest result will I complete today?
+第8分鐘｜關係OS：今天要改善哪一次溝通？||Minute 8 | Relationship OS: Which conversation will I improve today?
+第9分鐘｜知識OS：今天要把哪個經驗整理成知識？||Minute 9 | Knowledge OS: Which experience will I turn into knowledge today?
+第10分鐘｜成長OS：今天哪個行動能增加未來的選擇？||Minute 10 | Growth OS: Which action today can increase my future options?
+## 十二｜Life OS會員每週更新表||XII | Life OS Member Weekly Update Sheet
+週一｜界線日：整理責任，停止一項不必要的消耗。||Monday | Boundary Day: Sort out responsibilities and stop one unnecessary drain.
+週二｜自律日：改善一個讓自己分心的習慣。||Tuesday | Discipline Day: Improve one habit that distracts you.
+週三｜能力日：練習一項能提高生活或工作品質的技能。||Wednesday | Ability Day: Practice one skill that raises the quality of life or work.
+週四｜槓桿日：建立一項AI工具或標準流程。||Thursday | Leverage Day: Build one AI tool or standard process.
+週五｜創造日：完成一項對自己或別人有價值的成果。||Friday | Creation Day: Complete one result valuable to yourself or others.
+週六｜關係日：改善一項合作、溝通或家庭分工。||Saturday | Relationship Day: Improve one collaboration, conversation, or family task-sharing.
+週日｜復盤日：檢查本週成果、身心狀態與下週調整方向。||Sunday | Review Day: Check this week's results, your physical and mental state, and next week's adjustments.
+## 十三｜會員APP每日任務設計||XIII | Member App Daily Task Design
+每日金句｜系統提供一則積極語言。||Daily phrase | The system offers one positive phrase.
+情境辨識｜會員選出今天最困擾自己的問題。||Situation | The member picks the problem troubling them most today.
+認知更新｜把舊敘事改寫成符合事實的新語言。||Cognitive update | Rewrite the old narrative as new, fact-based language.
+最小行動｜選擇一項5分鐘內可以開始的任務。||Minimal action | Choose a task that can be started within 5 minutes.
+成果回報｜記錄完成、部分完成或尚未完成。||Report | Record done, partly done, or not yet done.
+模型修正｜寫下哪個方法有效、哪個需要調整。||Model revision | Write down which method worked and which needs adjusting.
+每週回顧｜查看最常遇到的問題與進步情況。||Weekly review | Look at your most frequent problems and your progress.
+會員成長指標｜任務完成率、問題解決率、習慣維持率、實際成果與自我評估。||Growth metrics | Task completion rate, problem-solving rate, habit retention, real results, and self-assessment.
+! 重要原則｜不以打卡次數直接代表人生進步，而是觀察真實行為是否改善。||Key principle | Check-in counts don't directly equal life progress; look at whether real behavior improves.
+## 十四｜Life OS會員六階段進化地圖||XIV | Life OS Member Six-Stage Evolution Map
+第一階段｜覺察者：我開始看見自己的語言與習慣。||Stage 1 | Noticer: I begin to see my language and habits.
+第二階段｜選擇者：我學會區分可控與不可控。||Stage 2 | Chooser: I learn to separate the controllable from the uncontrollable.
+第三階段｜行動者：我開始完成具體的小任務。||Stage 3 | Doer: I begin completing concrete small tasks.
+第四階段｜更新者：我利用結果修正原本的方法。||Stage 4 | Updater: I use results to revise my methods.
+第五階段｜創造者：我能把能力轉成實際成果。||Stage 5 | Creator: I can turn abilities into real results.
+第六階段｜利他者：我能把有效經驗分享給需要的人。||Stage 6 | Contributor: I can share effective experience with those who need it.
+## 十五｜Life OS會員最高智慧||XV | Life OS Member's Highest Wisdom
+從抱怨人生→學會描述問題。||From complaining about life → learning to describe problems.
+從否定自己→學會培養能力。||From denying yourself → learning to build abilities.
+從等待別人→學會主動行動。||From waiting for others → learning to take initiative.
+從情緒糾纏→學會清楚界線。||From emotional entanglement → learning clear boundaries.
+從資訊焦慮→學會知識整理。||From information anxiety → learning to organize knowledge.
+從害怕失敗→學會低成本試錯。||From fearing failure → learning low-cost trial and error.
+從依賴意志力→學會設計環境。||From relying on willpower → learning to design your environment.
+從單打獨鬥→學會整合資源。||From going it alone → learning to integrate resources.
+從追求認同→學會創造價值。||From seeking approval → learning to create value.
+從固定身分→學會持續更新。||From a fixed identity → learning to keep updating.
+## 終極金句||Ultimate Phrases
+我不是過去經驗的囚犯，而是可以持續更新自己的人。||I'm not a prisoner of past experience; I'm someone who can keep updating myself.
+我不需要控制所有事情，但可以提高自己的選擇能力。||I don't need to control everything, but I can improve my ability to choose.
+我不需要永遠正確，但要願意接受新證據。||I don't need to always be right, but I must be willing to accept new evidence.
+我不需要承擔所有人的人生，但可以創造真正有價值的幫助。||I don't need to carry everyone's life, but I can create truly valuable help.
+我不只是知識的收藏者，更要成為問題的解決者。||I'm not just a collector of knowledge; I aim to be a solver of problems.
+! Life OS的最高目標｜讓每一位會員從被動承受人生，進化成能管理自己、解決問題、創造價值、利己利人的High Agency行動者。||Life OS's highest goal | Help every member evolve from passively enduring life into a High Agency actor who manages themselves, solves problems, creates value, and benefits both self and others.
+! 每日核心口訣｜看見問題、分清責任、找到方法、開始行動、檢查結果、持續更新。||Daily core mantra | See the problem, clarify responsibility, find a method, start acting, check results, keep updating.
+`}
+];
+
+/* ===== 解析 ===== */
+const sp=s=>{const i=s.indexOf('||');return i<0?[s.trim(),'']:[s.slice(0,i).trim(),s.slice(i+2).trim()]};
+const DOCS=RAW.map(d=>{const secs=[],intro=[];let cur=null;
+ d.text.split('\n').forEach(raw=>{const ln=raw.trim();if(!ln)return;
+  if(ln.startsWith('##')){const deck=ln[2]==='*';const [zh,en]=sp(ln.replace(/^##\*?\s*/,''));cur={zh,en,deck,lines:[]};secs.push(cur);return}
+  if(ln.startsWith('?>')){const [zh,en]=sp(ln.slice(2));cur.q={zh,en};return}
+  if(ln.startsWith('=>')){const [zh,en]=sp(ln.slice(2));cur.a={zh,en};return}
+  let type='item',s=ln;if(ln.startsWith('!')){type='bold';s=ln.slice(1)}
+  const [zh,en]=sp(s);(cur?cur.lines:intro).push({type,zh,en});
+ });
+ const [subZh,subEn]=sp(d.sub||'');
+ const cards=[];secs.filter(s=>s.deck).forEach(sec=>sec.lines.filter(l=>l.type==='item').forEach(l=>cards.push({n:cards.length+1,sec,l})));
+ return {...d,subZh,subEn,secs,intro,cards};
+});
+const DOC=Object.fromEntries(DOCS.map(d=>[d.id,d]));
+const DECKS=[
+ {id:'member',zh:'會員100句',en:'Member 100',lv:1},
+ {id:'p100',zh:'正向語言100策',en:'Positive 100',lv:2},
+ {id:'cancer',zh:'癌友100句',en:'Patients 100',lv:1},
+ {id:'care',zh:'照顧者100句',en:'Caregivers 100',lv:1}
+];
+const OS=[['界線OS','Boundary OS'],['自律OS','Discipline OS'],['專注OS','Focus OS'],['復盤OS','Review OS'],['練習OS','Practice OS'],['槓桿OS','Leverage OS'],['執行OS','Execution OS'],['關係OS','Relationship OS'],['知識OS','Knowledge OS'],['成長OS','Growth OS']];
+const WEEK=[['復盤日：檢查本週成果、身心狀態與下週調整方向。','Review Day: check this week\'s results, your state, and next week\'s adjustments.'],['界線日：整理責任，停止一項不必要的消耗。','Boundary Day: sort out responsibilities, stop one unnecessary drain.'],['自律日：改善一個讓自己分心的習慣。','Discipline Day: improve one distracting habit.'],['能力日：練習一項能提高生活或工作品質的技能。','Ability Day: practice one skill that raises life or work quality.'],['槓桿日：建立一項AI工具或標準流程。','Leverage Day: build one AI tool or standard process.'],['創造日：完成一項對自己或別人有價值的成果。','Creation Day: complete one valuable result.'],['關係日：改善一項合作、溝通或家庭分工。','Relationship Day: improve one collaboration, conversation, or family task-sharing.']];
+
+/* ===== 等級與解鎖 ===== */
+const REQN={recs:['記錄任務卡','Cards logged'],notes:['修正筆記','Revision notes'],done:['完整完成','Fully done'],ach:['發布成果','Results posted'],fbs:['回饋則數','Feedback entries']};
+const TIERS=[
+ {zh:'覺察者',en:'Noticer',ico:'👁️',d:['我開始看見自己的語言與習慣。','I begin to see my language and habits.'],req:[],un:[['會員100句每日任務卡','Member 100 daily cards'],['癌友、照顧者卡組（支持性內容永遠開放）','Patient & caregiver decks (support content always open)'],['完整內容庫與搜尋','Full library & search']]},
+ {zh:'選擇者',en:'Chooser',ico:'🧭',d:['我學會區分可控與不可控。','I learn to separate the controllable from the uncontrollable.'],req:[['recs',7],['notes',3]],un:[['正向語言100策卡組','Positive Language 100 deck'],['每週回顧統計','Weekly review stats']]},
+ {zh:'行動者',en:'Doer',ico:'🚀',d:['我開始完成具體的小任務。','I begin completing concrete small tasks.'],req:[['recs',21],['done',10]],un:[['成果牆：發布與展示成果','Results wall: post & showcase results'],['自我回饋與系統回饋','Self-feedback & system feedback']]},
+ {zh:'更新者',en:'Updater',ico:'🔄',d:['我利用結果修正原本的方法。','I use results to revise my methods.'],req:[['recs',40],['notes',15]],un:[['模型修正日誌（全部筆記回顧）','Model revision journal (all notes)']]},
+ {zh:'創造者',en:'Creator',ico:'🛠️',d:['我能把能力轉成實際成果。','I can turn abilities into real results.'],req:[['recs',70],['ach',5]],un:[['夥伴／導師回饋（鼓勵、建議、提問）','Peer/mentor feedback (encourage, suggest, ask)'],['成果報告產生器','Results report generator']]},
+ {zh:'利他者',en:'Contributor',ico:'🌱',d:['我能把有效經驗分享給需要的人。','I can share effective experience with those who need it.'],req:[['recs',100],['fbs',10]],un:[['方法卡：把成果轉成可分享的方法','Method cards: turn results into shareable methods'],['利他者導師徽章','Contributor mentor badge']]}
+];
+const FEAT={deck_p100:2,weekly:2,ach:3,journal:4,peer:5,report:5,method:6};
+
+/* ===== 狀態 ===== */
+const KEY='lifeos_positive_lang_v1';
+const def=()=>({lang:'both',tab:'today',deck:'member',doc:'p100',rec:{},ach:[],unlockAll:false});
+let S=(()=>{try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')return Object.assign(def(),v)}catch(e){}return def()})();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let more={},cardFilter='all',modalCard=null;
+
+/* ===== 工具 ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=(zh,en,raw)=>{const a=raw?zh:esc(zh),b=raw?en:esc(en);if(S.lang==='zh'||!b)return a;if(S.lang==='en')return b;return a+'<div class="en">'+b+'</div>'};
+const L=(zh,en)=>S.lang==='zh'?zh:S.lang==='en'?en:zh+'<span class="enl">'+en+'</span>';
+const P=(zh,en)=>S.lang==='en'?en:zh; // plain text (placeholders)
+const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>fmt(new Date());
+const key=(deck,n)=>deck+'-'+n;
+const cardOf=k=>{const i=k.lastIndexOf('-');const d=DOC[k.slice(0,i)];return d&&d.cards[+k.slice(i+1)-1]};
+
+function stats(){
+ const all=Object.entries(S.rec),r=all.filter(([,v])=>v.s);
+ const st={recs:r.length,done:r.filter(([,v])=>v.s==='done').length,part:r.filter(([,v])=>v.s==='part').length,no:r.filter(([,v])=>v.s==='no').length,
+  notes:all.filter(([,v])=>v.note&&v.note.trim()).length,ach:S.ach.length,fbs:S.ach.reduce((a,b)=>a+(b.fb||[]).length,0)};
+ const days=new Set(r.map(([,v])=>v.d));let d=new Date(),streak=0;if(!days.has(fmt(d)))d.setDate(d.getDate()-1);
+ while(days.has(fmt(d))){streak++;d.setDate(d.getDate()-1)}
+ let a7=0;const d7=[];for(let i=0;i<7;i++){const x=new Date();x.setDate(x.getDate()-i);d7.push(fmt(x));if(days.has(fmt(x)))a7++}
+ st.streak=streak;st.active7=a7;st.d7=d7;
+ const rated=S.ach.filter(a=>a.rate);st.rate=rated.length?(rated.reduce((s,a)=>s+ +a.rate,0)/rated.length).toFixed(1):'–';
+ st.cr=st.recs?Math.round(st.done/st.recs*100):0;
+ return st;
+}
+function level(st){let lv=1;for(let i=1;i<TIERS.length;i++){if(TIERS[i].req.every(([k,v])=>st[k]>=v))lv=i+1;else break}return lv}
+const has=f=>S.unlockAll||level(stats())>=FEAT[f];
+const deckOpen=dk=>{const d=DECKS.find(x=>x.id===dk);return S.unlockAll||level(stats())>=d.lv};
+function lockMsg(lv){const t=TIERS[lv-1];return `<div class="box lock">🔒 ${L('達到「'+t.zh+'」等級後解鎖','Unlocks at level "'+t.en+'"')}<div class="small">${t.req.map(([k,v])=>L(REQN[k][0]+' '+v,REQN[k][1]+' '+v)).join('・')}</div></div>`}
+
+/* ===== 渲染 ===== */
+const TABS=[['today','今日','Today'],['cards','任務卡','Cards'],['lib','內容庫','Library'],['tier','等級','Levels'],['res','成果','Results']];
+function render(){
+ document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.lang===S.lang));
+ $('#nav').innerHTML=TABS.map(([id,zh,en])=>`<button data-act="tab" data-v="${id}" class="${S.tab===id?'on':''}">${S.lang==='en'?en:zh+(S.lang==='both'?' <span class="enl">'+en+'</span>':'')}</button>`).join('');
+ $('#q').placeholder=P('搜尋內容、任務卡、成果…','Search content, cards, results…');
+ const q=$('#q').value.trim();
+ $('#view').innerHTML=q?viewSearch(q):({today:viewToday,cards:viewCards,lib:viewLib,tier:viewTier,res:viewRes}[S.tab])();
+ if(modalCard)openCard(modalCard,true);
+}
+function deckChips(){return '<div class="chips">'+DECKS.map(d=>`<button class="chip ${S.deck===d.id?'on':''}" data-act="deck" data-v="${d.id}">${deckOpen(d.id)?'':'🔒 '}${L(d.zh,d.en)}</button>`).join('')+'</div>'}
+function banner(){const st=stats(),lv=level(st),t=TIERS[lv-1],nx=TIERS[lv];
+ let prog='';if(nx){const p=Math.min(...nx.req.map(([k,v])=>st[k]/v));prog=`<div class="bar"><i style="width:${Math.min(100,Math.round(p*100))}%"></i></div><div class="small">${L('下一級：'+nx.zh,'Next: '+nx.en)}｜${nx.req.map(([k,v])=>L(REQN[k][0],REQN[k][1])+' '+Math.min(st[k],v)+'/'+v).join('・')}</div>`}
+ else prog=`<div class="small">🏅 ${L('已達最高等級：利他者導師','Top level reached: Contributor mentor')}</div>`;
+ return `<div class="box banner"><div class="badge">${t.ico}</div><div style="flex:1"><b>Lv.${lv} ${L(t.zh,t.en)}</b>　<span class="small">🔥 ${L('連續','Streak')} ${st.streak} ${L('天','days')}</span>${prog}</div></div>`}
+function cardHTML(dk,c){const k=key(dk,c.n),r=S.rec[k]||{},s=c.sec,d=DOC[dk];
+ const lab=[['done','✅ 完成','Done'],['part','◐ 部分','Partly'],['no','○ 未完成','Not yet']];
+ return `<div class="card"><div class="cmeta"><span class="num">${L(d.zh,d.en)} #${c.n}/100</span><span>${S.lang==='en'?esc(s.en):esc(s.zh)}</span></div>
+ <div class="sent">${T(c.l.zh,c.l.en)}</div>
+ ${s.q?`<div class="qa"><b>${L('反思問題','Reflect')}</b>${T(s.q.zh,s.q.en)}</div>`:''}
+ ${s.a?`<div class="qa"><b>${L('最小行動（5分鐘內可開始）','Minimal action (start within 5 min)')}</b>${T(s.a.zh,s.a.en)}</div>`:''}
+ <div class="sbtn">${lab.map(([v,zh,en])=>`<button data-act="st" data-k="${k}" data-v="${v}" class="${r.s===v?'on '+v:''}">${L(zh,en)}</button>`).join('')}</div>
+ <textarea class="note" data-k="${k}" placeholder="${P('模型修正：什麼有效？什麼需要調整？','Model revision: what worked? what needs adjusting?')}">${esc(r.note||'')}</textarea>
+ ${r.d?`<div class="small">${L('記錄於','Logged')} ${r.d}</div>`:''}</div>`}
+function viewToday(){const dk=S.deck;const wd=WEEK[new Date().getDay()];
+ let h=banner()+`<div class="box"><b>📅 ${L('今日主題','Today\'s theme')}</b><div>${T(wd[0],wd[1])}</div></div>`+deckChips();
+ if(!deckOpen(dk))return h+lockMsg(DECKS.find(x=>x.id===dk).lv);
+ const cards=DOC[dk].cards,td=today();
+ const todays=cards.filter(c=>{const r=S.rec[key(dk,c.n)];return r&&r.s&&r.d===td});
+ const next=cards.find(c=>!(S.rec[key(dk,c.n)]||{}).s);
+ const show=(todays.length&&!more[dk])?todays[todays.length-1]:next;
+ if(!show)return h+`<div class="box">🎉 ${L('這組100張任務卡全部完成！可到「任務卡」重新練習任何一張。','All 100 cards in this deck are done! Revisit any card in "Cards".')}</div>`;
+ h+=`<h2>${L('今日任務卡','Today\'s card')}</h2>`+cardHTML(dk,show);
+ if(todays.length&&!more[dk]&&next)h+=`<p><button class="btn" data-act="more">${L('➕ 加練下一張','➕ Practice next card')}</button> <span class="small">${L('今天已完成','Done today')} ${todays.length}</span></p>`;
+ h+=`<div class="box" style="margin-top:12px"><b>${L('每日3分鐘打卡','Daily 3-minute check-in')}</b><ul><li>${T('早上｜今天我要練習哪一句新語言？','Morning | Which new phrase will I practice?')}</li><li>${T('白天｜我完成了哪個最小行動？（按上方狀態）','Daytime | Which minimal action did I complete? (tap a status above)')}</li><li>${T('晚上｜結果如何？明天要修正什麼？（寫在筆記）','Evening | How did it go? What to adjust? (write in the note)')}</li></ul></div>`;
+ return h}
+function viewCards(){const dk=S.deck;let h=deckChips();if(!deckOpen(dk))return h+lockMsg(DECKS.find(x=>x.id===dk).lv);
+ const fl=[['all','全部','All'],['todo','未記錄','Unlogged'],['done','完成','Done'],['part','部分','Partly'],['no','未完成','Not yet']];
+ h+='<div class="chips">'+fl.map(([v,zh,en])=>`<button class="chip ${cardFilter===v?'on':''}" data-act="cf" data-v="${v}">${L(zh,en)}</button>`).join('')+'</div>';
+ const cs=DOC[dk].cards.filter(c=>{const s=(S.rec[key(dk,c.n)]||{}).s;return cardFilter==='all'||(cardFilter==='todo'?!s:s===cardFilter)});
+ const st=DOC[dk].cards.filter(c=>(S.rec[key(dk,c.n)]||{}).s).length;
+ h+=`<div class="small" style="margin-bottom:6px">${L('進度','Progress')} ${st}/100</div><div class="bar"><i style="width:${st}%"></i></div><div class="grid" style="margin-top:8px">`+cs.map(c=>{const s=(S.rec[key(dk,c.n)]||{}).s||'';const tx=S.lang==='en'?c.l.en:c.l.zh;return `<div class="tile ${s}" data-act="open" data-k="${key(dk,c.n)}"><b>#${c.n}</b> ${esc(tx.replace(/^\d+\s*[｜|]\s*/,'').slice(0,40))}</div>`}).join('')+'</div>';
+ return h}
+function linesHTML(arr){return arr.map(l=>`<div class="ln ${l.type==='bold'?'bold':''}">${T(l.zh,l.en)}</div>`).join('')}
+function viewLib(){const d=DOC[S.doc];
+ let h='<div class="chips">'+DOCS.map(x=>`<button class="chip ${S.doc===x.id?'on':''}" data-act="doc" data-v="${x.id}">${L(x.zh,x.en)}</button>`).join('')+'</div>';
+ h+=`<div class="box"><h2>${T(d.zh,d.en)}</h2><div class="small">${T(d.subZh,d.subEn)}</div><div class="intro">${linesHTML(d.intro)}</div></div>`;
+ h+=d.secs.map((s,i)=>`<details ${i<2?'open':''}><summary>${S.lang==='en'?esc(s.en):esc(s.zh)}${S.lang==='both'?' <span class="enl">'+esc(s.en)+'</span>':''}${s.deck?' <span class="tag">'+L('任務卡','Cards')+'</span>':''}</summary><div class="lines">${linesHTML(s.lines)}</div></details>`).join('');
+ return h}
+function viewTier(){const st=stats(),lv=level(st);
+ let h=banner()+`<div class="box small">${L('等級依「真實行為」升級：記錄任務卡、完整完成、寫下模型修正、發布成果與回饋。打卡次數不等於人生進步，筆記與成果才是關鍵。','Levels are based on real behavior: logging cards, completing them, writing revisions, posting results and feedback. Check-in counts aren\'t life progress — notes and results are.')}<br>💛 ${L('癌友與照顧者內容屬支持性內容，永遠不設門檻。','Patient and caregiver content is supportive and is never locked.')}</div>`;
+ h+=TIERS.map((t,i)=>{const n=i+1,cls=n<lv?'ok':n===lv?'cur':'';
+  const req=t.req.length?t.req.map(([k,v])=>`<div class="small">${L(REQN[k][0],REQN[k][1])} ${Math.min(st[k],v)}/${v}</div><div class="bar"><i style="width:${Math.min(100,st[k]/v*100)}%"></i></div>`).join(''):`<div class="small">${L('起點，立即開始','Starting point')}</div>`;
+  return `<div class="tier ${cls}"><div class="ico">${n<=lv?t.ico:'🔒'}</div><div style="flex:1"><b>Lv.${n} ${L(t.zh,t.en)}</b> ${n<lv?'✅':n===lv?'⭐':''}<div>${T(t.d[0],t.d[1])}</div>${req}<div class="small" style="margin-top:4px"><b>${L('解鎖','Unlocks')}：</b></div><ul class="small">${t.un.map(u=>'<li>'+T(u[0],u[1])+'</li>').join('')}</ul></div></div>`}).join('');
+ h+=`<div class="box"><label><input type="checkbox" data-act="ua" style="width:auto" ${S.unlockAll?'checked':''}> ${L('預覽模式：暫時解鎖全部功能（不影響等級）','Preview mode: temporarily unlock all features (level unchanged)')}</label></div>`;
+ return h}
+function sysFeedback(st){const f=[];
+ if(!st.recs)f.push(['從今天的第一張任務卡開始，完成後按「完成」並寫一句筆記。','Start with today\'s first card; tap Done and write one note.']);
+ const recent=Object.values(S.rec).filter(v=>v.s).sort((a,b)=>a.d<b.d?1:-1).slice(0,14);
+ if(recent.length>=5){const r=recent.filter(v=>v.s==='done').length/recent.length;
+  if(r<0.4)f.push(['最近完成率偏低：行動可能太大，試著把它縮小成2分鐘版本。','Recent completion is low: the action may be too big — shrink it to a 2-minute version.']);
+  else if(r>=0.8)f.push(['最近完成率很高！可以把有效的行動寫成成果，讓進步被看見。','Great recent completion! Turn effective actions into a posted result.'])}
+ if(st.streak>=3)f.push(['已連續'+st.streak+'天，穩定比強度更重要，繼續保持。','A '+st.streak+'-day streak — consistency beats intensity. Keep going.']);
+ if(st.recs>=5&&st.notes/st.recs<0.3)f.push(['筆記比例偏低：寫下「什麼有效／要調整」，是升級到更新者的關鍵。','Few notes: writing "what worked / what to adjust" is key to reaching Updater.']);
+ if(st.active7<=2&&st.recs>0)f.push(['近7天只活躍'+st.active7+'天：設定「如果___，我就打開今日卡」的實施意圖。','Active only '+st.active7+' of the last 7 days: set an intention "If ___, I open today\'s card."']);
+ const secCount={};Object.entries(S.rec).forEach(([k,v])=>{if(!v.s)return;const c=cardOf(k);if(c){const n=c.sec.zh;secCount[n]=(secCount[n]||0)+1}});
+ const top=Object.entries(secCount).sort((a,b)=>b[1]-a[1])[0];if(top)f.push(['你最常練習「'+top[0]+'」。下週可挑一個較少練習的主題平衡一下。','You practice "'+top[0]+'" most. Next week, balance with a less-practiced theme.']);
+ if(st.ach&&st.rate!=='–'&&+st.rate<3)f.push(['成果自評偏低：比較的對象應是上週的自己，而不是別人。','Low self-ratings: compare with last week\'s you, not with others.']);
+ return f}
+function viewRes(){const st=stats();
+ let h=`<div class="stats">
+ <div class="stat"><b>${st.cr}%</b>${L('任務完成率','Completion rate')}</div>
+ <div class="stat"><b>${st.streak}</b>${L('連續天數','Streak days')}</div>
+ <div class="stat"><b>${st.active7}/7</b>${L('近7天習慣維持','7-day habit')}</div>
+ <div class="stat"><b>${st.recs}</b>${L('已記錄任務卡','Cards logged')}</div>
+ <div class="stat"><b>${st.notes}</b>${L('模型修正筆記','Revision notes')}</div>
+ <div class="stat"><b>${st.ach}</b>${L('實際成果','Real results')}</div>
+ <div class="stat"><b>${st.rate}</b>${L('平均自我評估','Avg self-rating')}</div></div>`;
+ h+=`<div class="box"><b>🤖 ${L('系統回饋（依你的紀錄自動產生，不使用AI）','System feedback (rule-based from your records, no AI)')}</b><ul>${sysFeedback(st).map(x=>'<li>'+T(x[0],x[1])+'</li>').join('')||'<li>'+L('持續記錄，回饋會越來越準確。','Keep logging; feedback gets more precise.')+'</li>'}</ul></div>`;
+ // weekly
+ h+=`<h2>📊 ${L('每週回顧','Weekly review')}</h2>`;
+ if(has('weekly')){const wk=Object.entries(S.rec).filter(([,v])=>v.s&&st.d7.includes(v.d));const c={done:0,part:0,no:0},sec={};
+  wk.forEach(([k,v])=>{c[v.s]++;const cd=cardOf(k);if(cd){const n=S.lang==='en'?cd.sec.en:cd.sec.zh;sec[n]=(sec[n]||0)+1}});
+  const ts=Object.entries(sec).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=ts.length?ts[0][1]:1;
+  h+=`<div class="box">${L('近7天','Last 7 days')}：✅ ${c.done}　◐ ${c.part}　○ ${c.no}<div class="small" style="margin-top:6px">${L('最常練習的主題','Most practiced themes')}</div>${ts.map(([n,v])=>`<div class="small">${esc(n)} (${v})</div><div class="bar"><i style="width:${v/mx*100}%"></i></div>`).join('')||'<div class="small">–</div>'}</div>`}
+ else h+=lockMsg(FEAT.weekly);
+ // achievements
+ h+=`<h2>🏆 ${L('成果牆','Results wall')}</h2>`;
+ if(!has('ach'))h+=lockMsg(FEAT.ach);
+ else{
+  h+=`<div class="box"><b>${L('發布一項成果','Post a result')}</b>
+  <div class="row" style="margin-top:6px"><input id="aT" placeholder="${P('成果標題（例：本週拒絕兩次不合理要求）','Title (e.g., Said no to 2 unreasonable requests)')}"><select id="aO">${OS.map((o,i)=>`<option value="${i}">${P(o[0],o[1])}</option>`).join('')}</select></div>
+  <textarea id="aD" style="margin-top:6px" placeholder="${P('做了什麼？用了哪句新語言？','What did you do? Which new phrase helped?')}"></textarea>
+  <div class="row" style="margin-top:6px"><input id="aE" placeholder="${P('證據／指標（例：完成率從40%到70%）','Evidence/metric (e.g., completion 40%→70%)')}"><select id="aR">${[5,4,3,2,1].map(n=>`<option value="${n}">${P('自評','Self-rating')} ${'★'.repeat(n)}</option>`).join('')}</select></div>
+  <p><button class="btn pri" data-act="addAch">${L('發布','Post')}</button></p></div>`;
+  const tools=[];if(has('report'))tools.push(`<button class="btn" data-act="report">📄 ${L('產生成果報告','Generate report')}</button>`);
+  if(tools.length)h+='<p>'+tools.join(' ')+'</p>';
+  const q=S.ach.slice().reverse();
+  h+=q.map(a=>{const o=OS[a.os]||OS[0];const types=has('peer')?[['self','自我回饋','Self'],['enc','👏 鼓勵','Encourage'],['sug','💡 建議','Suggest'],['ask','❓ 提問','Question']]:[['self','自我回饋','Self']];
+   return `<div class="box"><div class="cmeta"><span class="tag">${L(o[0],o[1])}</span><span>${esc(a.d)} ${'★'.repeat(a.rate||0)}</span></div><b>${esc(a.t)}</b><div>${esc(a.desc)}</div>${a.ev?`<div class="small">📈 ${esc(a.ev)}</div>`:''}
+   ${(a.fb||[]).map(f=>{const ty=({self:'🪞',enc:'👏',sug:'💡',ask:'❓'})[f.type]||'';return `<div class="fb">${ty} <b>${esc(f.from||P('我','Me'))}</b>：${esc(f.text)} <span class="small">${esc(f.d)}</span></div>`}).join('')}
+   <div class="row" style="margin-top:6px"><select data-fbt="${a.id}" style="max-width:130px">${types.map(([v,zh,en])=>`<option value="${v}">${P(zh,en)}</option>`).join('')}</select>${has('peer')?`<input data-fbf="${a.id}" placeholder="${P('回饋者（夥伴／導師）','From (peer/mentor)')}" style="max-width:160px">`:''}<input data-fbx="${a.id}" placeholder="${P('回饋內容','Feedback')}"></div>
+   <p><button class="btn" data-act="addFb" data-v="${a.id}">${L('新增回饋','Add feedback')}</button> ${has('method')?`<button class="btn" data-act="method" data-v="${a.id}">🌱 ${L('轉成方法卡','Make method card')}</button>`:''} <button class="btn" data-act="delAch" data-v="${a.id}">🗑</button></p></div>`}).join('')||`<div class="small">${L('還沒有成果，完成任務卡後把有效的行動寫成成果吧。','No results yet. Turn an effective action into a result.')}</div>`;
+  if(!has('peer'))h+=`<div class="small">🔒 ${L('夥伴／導師回饋在「創造者」解鎖','Peer/mentor feedback unlocks at Creator')}</div>`;
+ }
+ // journal
+ h+=`<h2>🔄 ${L('模型修正日誌','Model revision journal')}</h2>`;
+ if(has('journal')){const ns=Object.entries(S.rec).filter(([,v])=>v.note&&v.note.trim()).sort((a,b)=>a[1].d<b[1].d?1:-1);
+  h+=ns.map(([k,v])=>{const c=cardOf(k);return `<div class="box res" data-act="open" data-k="${k}"><div class="small">${esc(v.d)} · ${c?esc(S.lang==='en'?DOC[k.slice(0,k.lastIndexOf('-'))].en:DOC[k.slice(0,k.lastIndexOf('-'))].zh)+' #'+c.n:''}</div>${c?'<div class="small">'+esc(S.lang==='en'?c.l.en:c.l.zh)+'</div>':''}<div>📝 ${esc(v.note)}</div></div>`}).join('')||'<div class="small">–</div>'}
+ else h+=lockMsg(FEAT.journal);
+ h+=`<h2>💾 ${L('資料備份','Backup')}</h2><div class="box small">${L('資料只存在這台電腦的瀏覽器中。可匯出備份或交給導師檢視。','Data is stored only in this browser. Export a backup or share it with a mentor.')}<p><button class="btn" data-act="export">⬇ ${L('匯出JSON','Export JSON')}</button> <label class="btn">⬆ ${L('匯入JSON','Import JSON')}<input type="file" id="imp" accept=".json" style="display:none"></label> <button class="btn" data-act="reset">${L('清除全部資料','Reset all')}</button></p></div>`;
+ return h}
+function viewSearch(q){const ql=q.toLowerCase();const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
+ const hl=s=>esc(s).replace(new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),m=>'<mark>'+m+'</mark>');
+ const m=s=>s&&s.toLowerCase().includes(ql);let n=0,h='';
+ DOCS.forEach(d=>{const rs=[];d.intro.forEach(l=>{if(m(l.zh)||m(l.en))rs.push({l,s:null})});d.secs.forEach(s=>{if(m(s.zh)||m(s.en))rs.push({l:{zh:s.zh,en:s.en,type:'bold'},s});s.lines.forEach(l=>{if(m(l.zh)||m(l.en))rs.push({l,s})})});
+  if(rs.length){n+=rs.length;h+=`<h2>${L(d.zh,d.en)} (${rs.length})</h2>`+rs.slice(0,80).map(({l,s})=>{const ci=s&&s.deck&&l.type==='item'?d.cards.find(c=>c.l===l):null;return `<div class="box res" ${ci?`data-act="open" data-k="${key(d.id,ci.n)}"`:`data-act="goDoc" data-v="${d.id}"`}><div class="small">${s?esc(S.lang==='en'?s.en:s.zh):''}${ci?' · 🃏 '+L('任務卡','Card')+' #'+ci.n:''}</div>${T(hl(l.zh),hl(l.en),1)}</div>`}).join('')}});
+ const as=S.ach.filter(a=>m(a.t)||m(a.desc)||m(a.ev)||(a.fb||[]).some(f=>m(f.text)));
+ if(as.length){n+=as.length;h+=`<h2>${L('成果','Results')} (${as.length})</h2>`+as.map(a=>`<div class="box res" data-act="tab" data-v="res"><b>${hl(a.t)}</b><div class="small">${hl(a.desc)}</div></div>`).join('')}
+ const ns=Object.entries(S.rec).filter(([,v])=>m(v.note));
+ if(ns.length){n+=ns.length;h+=`<h2>${L('筆記','Notes')} (${ns.length})</h2>`+ns.map(([k,v])=>`<div class="box res" data-act="open" data-k="${k}">📝 ${hl(v.note)}</div>`).join('')}
+ return `<div class="small">${L('找到','Found')} ${n} ${L('筆','results')}「${esc(q)}」</div>`+(h||`<div class="lock">${L('沒有符合的結果','No matches')}</div>`)}
+
+/* ===== 彈窗 ===== */
+function openCard(k,refresh){const c=cardOf(k);if(!c)return;modalCard=k;$('#mcontent').innerHTML=cardHTML(k.slice(0,k.lastIndexOf('-')),c);$('#modal').classList.add('show')}
+function showText(title,txt){modalCard=null;$('#mcontent').innerHTML=`<h2>${title}</h2><textarea id="mtxt" style="min-height:260px">${esc(txt)}</textarea><p><button class="btn pri" data-act="copy">${L('複製','Copy')}</button></p>`;$('#modal').classList.add('show')}
+function closeModal(){modalCard=null;$('#modal').classList.remove('show');render()}
+
+/* ===== 事件 ===== */
+document.addEventListener('click',e=>{
+ if(e.target.id==='modal'||e.target.id==='mclose')return closeModal();
+ const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,v=el.dataset.v;
+ if(a==='tab'){S.tab=v;$('#q').value='';save();modalCard=null;$('#modal').classList.remove('show');render();scrollTo(0,0)}
+ else if(a==='deck'){S.deck=v;save();render()}
+ else if(a==='doc'){S.doc=v;save();render()}
+ else if(a==='goDoc'){S.doc=v;S.tab='lib';$('#q').value='';save();render();scrollTo(0,0)}
+ else if(a==='cf'){cardFilter=v;render()}
+ else if(a==='more'){more[S.deck]=true;render()}
+ else if(a==='open'){openCard(el.dataset.k)}
+ else if(a==='st'){const k=el.dataset.k;const ta=document.querySelector(`.note[data-k="${k}"]`);const r=S.rec[k]||{};
+  S.rec[k]={s:v,note:ta?ta.value:(r.note||''),d:r.s?r.d:today()};if(!r.s)S.rec[k].d=today();
+  const dk=k.slice(0,k.lastIndexOf('-'));more[dk]=false;save();render()}
+ else if(a==='ua'){S.unlockAll=el.checked;save();render()}
+ else if(a==='addAch'){const t=$('#aT').value.trim();if(!t){$('#aT').focus();return}
+  S.ach.push({id:Date.now().toString(36),t,os:+$('#aO').value,desc:$('#aD').value.trim(),ev:$('#aE').value.trim(),rate:+$('#aR').value,d:today(),fb:[]});save();render()}
+ else if(a==='delAch'){if(confirm(P('刪除這項成果？','Delete this result?'))){S.ach=S.ach.filter(x=>x.id!==v);save();render()}}
+ else if(a==='addFb'){const x=document.querySelector(`[data-fbx="${v}"]`),t=x.value.trim();if(!t){x.focus();return}
+  const ty=document.querySelector(`[data-fbt="${v}"]`).value,fr=document.querySelector(`[data-fbf="${v}"]`);
+  const ac=S.ach.find(z=>z.id===v);ac.fb=ac.fb||[];ac.fb.push({type:ty,from:fr?fr.value.trim():'',text:t,d:today()});save();render()}
+ else if(a==='method'){const ac=S.ach.find(z=>z.id===v);const o=OS[ac.os]||OS[0];
+  showText(L('方法卡','Method card'),`【${o[0]}方法卡｜${o[1]} Method Card】\n問題／目標 Goal：${ac.t}\n做法 Method：${ac.desc||'-'}\n證據 Evidence：${ac.ev||'-'}\n回饋 Feedback：\n${(ac.fb||[]).map(f=>'・'+f.text).join('\n')||'-'}\n\n核心口訣：看見問題、分清責任、找到方法、開始行動、檢查結果、持續更新。\nSee the problem, clarify responsibility, find a method, act, check results, keep updating.`)}
+ else if(a==='report'){const st=stats(),lv=level(st);
+  showText(L('成果報告','Results report'),`積極語言 Life OS 成果報告 Results Report（${today()}）\n等級 Level：Lv.${lv} ${TIERS[lv-1].zh} ${TIERS[lv-1].en}\n任務完成率 Completion：${st.cr}%（${st.done}/${st.recs}）\n連續天數 Streak：${st.streak}｜近7天 7-day：${st.active7}/7\n模型修正筆記 Notes：${st.notes}\n實際成果 Results：${st.ach}｜平均自評 Avg rating：${st.rate}\n\n成果清單 Results:\n${S.ach.map(x=>'・['+x.d+'] '+x.t+(x.ev?'（'+x.ev+'）':'')).join('\n')||'-'}\n\n系統回饋 Feedback:\n${sysFeedback(st).map(f=>'・'+f[0]).join('\n')}`)}
+ else if(a==='copy'){const t=$('#mtxt');t.select();try{navigator.clipboard.writeText(t.value)}catch(err){document.execCommand('copy')}el.textContent='✓'}
+ else if(a==='export'){const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const u=URL.createObjectURL(b);const x=document.createElement('a');x.href=u;x.download='積極語言LifeOS備份_'+today()+'.json';x.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+ else if(a==='reset'){if(confirm(P('確定清除所有紀錄、筆記與成果？此動作無法復原。','Delete all records, notes and results? This cannot be undone.'))){S=def();save();render()}}
+});
+document.addEventListener('change',e=>{
+ if(e.target.classList.contains('note')){const k=e.target.dataset.k;const r=S.rec[k]||{s:'',d:today()};r.note=e.target.value;S.rec[k]=r;save()}
+ if(e.target.id==='imp'){const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(o&&typeof o==='object'&&o.rec){S=Object.assign(def(),o);save();render();alert(P('匯入完成','Imported'))}else alert(P('檔案格式不符','Invalid file'))}catch(err){alert(P('檔案格式不符','Invalid file'))}};rd.readAsText(f)}
+});
+document.querySelectorAll('#langSeg button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.lang;save();render()});
+let qt;$('#q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(render,150)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').classList.contains('show'))closeModal()});
+render();
+</script>
+</body>
+</html>

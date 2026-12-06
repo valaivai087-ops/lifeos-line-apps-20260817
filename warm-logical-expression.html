@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暖心話術與邏輯表達</title>
+<style>
+:root{
+  --bg:#faf7f2;--card:#ffffff;--ink:#2b2622;--sub:#7a7068;--line:#e8e1d8;
+  --accent:#d9774b;--accent-soft:#fbeadf;--chip:#f1ebe3;--star:#e0a72e;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#1c1a18;--card:#262320;--ink:#eee8e1;--sub:#a99f95;--line:#3a3530;
+  --accent:#ef9466;--accent-soft:#3d2c22;--chip:#322e2a;--star:#f0c050;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px 10px}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:19px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h1 small{font-size:12px;color:var(--sub);font-weight:400}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=search]{flex:1;min-width:180px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:15px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--sub);padding:8px 11px;cursor:pointer;font-size:13px}
+.seg button.on{background:var(--accent);color:#fff}
+.tabs{display:flex;gap:4px;margin-top:10px;overflow-x:auto}
+.tabs button{border:0;background:none;color:var(--sub);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:14px;white-space:nowrap}
+.tabs button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{padding:12px 16px 60px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:4px 10px;border-radius:999px;cursor:pointer;font-size:13px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.count{color:var(--sub);font-size:13px;margin:2px 0 10px}
+.list{display:grid;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.num{color:var(--accent);font-weight:700;font-size:13px;min-width:26px;padding-top:2px}
+.body{flex:1;min-width:0}
+.zh{font-size:15.5px}
+.en{color:var(--sub);font-size:13.5px;line-height:1.5}
+.only-en .en{color:var(--ink);font-size:15px}
+.tags{margin-top:5px;display:flex;gap:4px;flex-wrap:wrap}
+.tag{font-size:11px;background:var(--chip);color:var(--sub);padding:1px 7px;border-radius:6px}
+.star{border:0;background:none;font-size:18px;cursor:pointer;color:var(--line);padding:0 2px;line-height:1}
+.star.on{color:var(--star)}
+.scene{font-size:12.5px;color:var(--accent);font-weight:600;margin-bottom:2px}
+h2{font-size:16px;margin:18px 0 8px;color:var(--accent)}
+h2:first-child{margin-top:4px}
+.lcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.lcard h3{margin:0 0 6px;font-size:16px}
+.lcard h3 .en{font-weight:400;font-size:13px}
+.sec{margin-top:8px}
+.sec-h{font-size:12.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;margin-bottom:3px}
+.lcard ol,.lcard ul{margin:0;padding-left:20px}
+.lcard li{margin:3px 0}
+.lcard li.ex{list-style:none;margin-left:-20px;background:var(--accent-soft);border-radius:8px;padding:6px 10px;margin-top:5px}
+.note{font-size:12px;color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:13px;opacity:0;transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.empty{color:var(--sub);text-align:center;padding:30px 0}
+mark{background:#ffe08a;color:inherit;border-radius:3px}
+@media (prefers-color-scheme: dark){mark{background:#7a5a10}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>💬 暖心話術 × 🧠 邏輯表達 <small>Kind Words & Clear Thinking</small></h1>
+  <div class="row">
+    <input type="search" id="q" placeholder="搜尋中文或英文… Search">
+    <div class="seg" id="lang">
+      <button data-l="zh">中</button><button data-l="en">EN</button><button data-l="both" class="on">雙語</button>
+    </div>
+  </div>
+  <div class="tabs" id="tabs">
+    <button data-t="p" class="on">💬 百句話術</button>
+    <button data-t="s">👥 關係情境</button>
+    <button data-t="l">🧠 邏輯表達</button>
+  </div>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<div class="toast" id="toast"></div>
+
+<script>
+const CATS=[["溫暖共情","Empathy"],["支持鼓勵","Encouragement"],["真誠欣賞","Appreciation"],["感恩珍惜","Gratitude"],["貼心提醒","Caring Reminders"]];
+const RELS={P:["伴侶","Partner"],F:["朋友","Friend"],M:["家人","Family"],W:["同事","Coworker"],K:["孩子","Kids"]};
+const A="PFMWK";
+// [分類, 適用關係, 中文, English]
+const PH=[
+[0,A,"這種事換作是誰都會難受，你已經做得很好了。","Anyone would be upset by this. You've already done really well."],
+[0,"PFMK","不用一個人硬撐，心情不好就說出來，我都在。","You don't have to tough it out alone. If you're feeling down, just tell me — I'm here."],
+[0,"PFMK","想哭就哭出來沒關係，不用假裝堅強，我陪你。","It's okay to cry. You don't have to pretend to be strong — I'm with you."],
+[0,A,"我真的懂你的感受，這真的很不容易。","I really understand how you feel. This is genuinely hard."],
+[0,A,"別再怪自己了，這根本不是你的錯。","Stop blaming yourself. This really isn't your fault."],
+[0,A,"你已經盡力了，剩下的就交給時間吧。","You've given it your all. Let time take care of the rest."],
+[0,"PFMK","不用逼自己馬上好起來，慢慢來就好。","No need to force yourself to feel better right away. Take your time."],
+[0,"PFW","這種鳥事誰遇到都會煩，你的反應很正常。","Anyone would be annoyed by something like this. Your reaction is totally normal."],
+[0,"PFMK","我知道你心裡憋了很多，想說的時候我隨時都在聽。","I know you've been holding a lot in. Whenever you want to talk, I'm listening."],
+[0,A,"辛苦你了，一個人默默扛了這麼多。","That must have been exhausting — carrying all of this on your own."],
+[0,A,"先不用急著做決定，讓自己喘口氣再說。","No rush to decide anything. Catch your breath first."],
+[0,A,"你比你自己以為的還要堅強。","You're stronger than you think."],
+[0,"PFMK","不完美也沒關係，你本來就已經很好了。","It's okay not to be perfect. You're already enough just as you are."],
+[0,"PFMK","你受的委屈跟辛酸，我都看在眼裡。","I've seen everything you've been through — every hurt and every struggle."],
+[0,A,"別想太多了，先把自己照顧好最重要。","Don't overthink it. Taking care of yourself comes first."],
+[0,"PFMK","不管發生什麼事，我都站在你這邊。","Whatever happens, I'm on your side."],
+[0,A,"你願意說出來，就已經很勇敢了。","Just opening up about it already takes courage."],
+[0,A,"不是你不夠好，是這件事本來就很難。","It's not that you're not good enough — this is just genuinely hard."],
+[0,"PFMK","難過就讓自己難過一下，不要一直悶在心裡。","If you're sad, let yourself feel it. Don't keep it bottled up."],
+[0,"PFMK","我會一直陪著你，直到你走出來。","I'll stay right here with you until you get through this."],
+
+[1,A,"我相信你，這件事你一定搞得定。","I believe in you. You've totally got this."],
+[1,A,"都撐到這裡了，再撐一下就會看到轉機。","You've made it this far. Hang in a little longer and things will turn around."],
+[1,"FWK","你的能力大家都看得到，不要小看自己。","Everyone can see what you're capable of. Don't sell yourself short."],
+[1,A,"這次沒做好也沒關係，大不了重來一次。","It's fine if it didn't work out this time. You can always try again."],
+[1,A,"跟以前的你比，你真的進步超多的！","Compared to where you started, you've improved so much!"],
+[1,A,"放心去試，真的出狀況我陪你一起扛。","Go ahead and try. If anything goes wrong, I've got your back."],
+[1,A,"方向對了就堅持下去，一定會有收穫的。","If you're headed the right way, keep at it. It will pay off."],
+[1,A,"你這麼厲害，沒什麼難得倒你的。","You're so capable — there's nothing you can't handle."],
+[1,A,"慢一點沒關係，有在前進就很棒了。","Slow is fine. As long as you keep moving forward, that's great."],
+[1,A,"以前那麼難的事你都做到了，這次一定也沒問題。","You've handled harder things before. This one will be no problem."],
+[1,A,"照自己的節奏走就好，不用跟別人比。","Go at your own pace. There's no need to compare yourself to others."],
+[1,"PFMK","放手去做吧，我挺你到底。","Go for it. I'm behind you all the way."],
+[1,A,"遇到挫折很正常，跨過去就是成長。","Setbacks are normal. Getting past them is how you grow."],
+[1,A,"你的努力大家都有看到，一定會有回報的。","Your hard work hasn't gone unnoticed. It will pay off."],
+[1,"PFWK","不用懷疑自己，我很認同你的判斷。","Don't doubt yourself. I trust your judgment."],
+[1,"PFM","就算別人都不懂你，我也會支持你。","Even if no one else understands, I'll still support you."],
+[1,A,"每個厲害的人，都是這樣跌跌撞撞走過來的。","Everyone who's great got there by stumbling along the way."],
+[1,A,"一步一步來，再難的事都會慢慢解決的。","One step at a time. Even the hardest problems get solved eventually."],
+[1,A,"敢踏出第一步就贏一半了，剩下的慢慢來。","Taking the first step is half the battle. The rest will come."],
+[1,A,"失敗不代表你不行，只是代表方法要調整一下。","Failing doesn't mean you can't do it — it just means the approach needs a tweak."],
+
+[2,"MW","你做事好穩，想得又很周到。","You're so steady, and you think everything through."],
+[2,A,"你的想法好特別，總能想到別人想不到的。","Your ideas are so original — you think of things no one else does."],
+[2,A,"你好細心，連小細節都注意到了。","You're so attentive — you even noticed the little details."],
+[2,"PFW","你講話很有分寸，跟你相處很舒服。","You always know the right thing to say. Being around you is so easy."],
+[2,"WK","你理解力好強，一點就通。","You pick things up so fast — you get it right away."],
+[2,A,"你那種不服輸的韌性，真的讓人很佩服。","Your never-give-up attitude is truly admirable."],
+[2,"W","再亂的事到你手上，都能整理得清清楚楚。","No matter how messy things get, you always sort them out clearly."],
+[2,"PFM","你很真誠，跟你在一起很安心。","You're so genuine. I feel at ease with you."],
+[2,"MW","交給你的事，我都很放心。","Whatever I hand to you, I never have to worry."],
+[2,"PF","你眼光真好，挑的東西都很有品味。","You have great taste — everything you choose is so stylish."],
+[2,A,"能一直堅持做自己，真的很難得。","Staying true to yourself like that is really rare."],
+[2,A,"你就像小太陽，總能讓身邊的人開心起來。","You're like a little ray of sunshine — you brighten everyone's day."],
+[2,"W","你效率超高，執行力真的沒話說。","You're super efficient — your follow-through is second to none."],
+[2,A,"你很會替別人著想，總是顧慮到大家的感受。","You're so considerate — you always think about how others feel."],
+[2,"FWK","你在這方面真的很有天分，一學就會。","You're a natural at this — you learn so quickly."],
+[2,"PFMW","你把生活跟工作都安排得井井有條。","You keep your life and work so well organized."],
+[2,"FW","聽你分析事情，常常讓我一下子就想通了。","Hearing you break things down always makes everything click for me."],
+[2,"FWK","你好有行動力，想到就去做！","You're such a doer — once you have an idea, you act on it!"],
+[2,"PF","越認識你，越發現你身上好多優點。","The more I get to know you, the more wonderful things I discover about you."],
+[2,"FMW","有你幫忙，事情順利多了，真的省了我好多心。","With your help, things went so much smoother. You saved me a lot of trouble."],
+
+[3,"PF","謝謝你一路陪著我，能遇到你真的很幸運。","Thank you for being with me all along. I'm so lucky to have met you."],
+[3,"PM","有你在身邊，我就覺得很安心。","Having you by my side makes me feel safe."],
+[3,"PFM","謝謝你總是這麼用心，什麼事都放在心上。","Thank you for always caring so much and remembering everything."],
+[3,"PM","這輩子能遇到你，是我最大的福氣。","Having you in my life is my greatest blessing."],
+[3,"PF","你好懂我，很多事不用說你就知道。","You get me so well — you know without me saying a word."],
+[3,A,"你的心意我都收到了，真的好感動。","I received your kindness — it truly touched me."],
+[3,"PFM","每次我需要人的時候，你總是會出現。","Whenever I need someone, you're always there."],
+[3,"PF","跟你在一起的時光好輕鬆，每天都很開心。","Time with you is so relaxing — every day feels happy."],
+[3,"PM","謝謝你包容我的小脾氣，我心裡都很感激。","Thanks for putting up with my moods. I'm truly grateful."],
+[3,"F","能有你這樣的知心好友，真的好幸福。","Having a close friend like you makes me so happy."],
+[3,"PFM","你為我做的一切，我都會一直記在心裡。","I'll always remember everything you've done for me."],
+[3,"FW","謝謝你那次幫我收拾殘局，真的救了我一命。","Thanks for helping me clean up that mess — you really saved me."],
+[3,"MW","從你身上學到好多做人做事的道理，真心謝謝你。","I've learned so much from you about life and work. Thank you, sincerely."],
+[3,"PFM","被你放在心上的感覺，真的很幸福。","Knowing I'm on your mind makes me so happy."],
+[3,"PFM","謝謝你一直理解我，支持我做的每個決定。","Thank you for always understanding me and supporting every choice I make."],
+[3,"PF","認識你之後，我的生活變得更美好了。","My life has become so much better since I met you."],
+[3,"PM","你對我的好跟偏心，我都好好記著。","All your kindness and the way you spoil me — I treasure every bit of it."],
+[3,"PFM","跟你相處時，我總覺得自己是被重視的。","When I'm with you, I always feel valued."],
+[3,"PF","謝謝你接受我的不完美，連小缺點都包容。","Thank you for accepting my imperfections, flaws and all."],
+[3,A,"雖然平常很少說，但我真的很謝謝你。","I don't say it often, but I really am grateful for you."],
+
+[4,A,"再忙也要記得吃飯，三餐別亂掉。","No matter how busy you are, don't skip meals."],
+[4,A,"天氣變涼了，記得多穿一點，別感冒了。","It's getting chilly — dress warmly so you don't catch a cold."],
+[4,A,"忙完就好好休息，別把身體累壞了。","Once you're done, get some real rest. Don't wear yourself out."],
+[4,A,"今天辛苦了，晚上早點休息喔。","You worked hard today. Get some rest early tonight."],
+[4,A,"記得多喝水，別等到口渴才喝。","Remember to drink water — don't wait until you're thirsty."],
+[4,A,"少熬夜，早點睡對身體比較好。","Try not to stay up late. Sleeping early is better for you."],
+[4,"PFMK","路上小心，到家記得跟我說一聲。","Get home safe, and text me when you're there."],
+[4,A,"累了就休息，不用每件事都逞強。","Rest when you're tired. You don't have to push through everything."],
+[4,"PFMW","想吃什麼跟我說，我順便幫你帶。","Tell me what you feel like eating — I'll pick it up for you."],
+[4,A,"最近壓力好像很大，別把自己逼太緊。","You seem really stressed lately. Don't push yourself too hard."],
+[4,A,"下雨天路滑，騎車開車都慢一點。","Roads are slippery in the rain — ride or drive slowly."],
+[4,"MW","記得起來走動一下，別一直坐著。","Remember to get up and move around — don't sit all day."],
+[4,"PFM","少吃太油太鹹的外送，有空自己煮比較健康。","Cut back on greasy, salty takeout — home cooking is healthier."],
+[4,A,"手機少滑一點，眼睛也要休息一下。","Put your phone down for a bit — your eyes need a break too."],
+[4,A,"趕時間也別急，安全第一。","Even if you're running late, don't rush. Safety first."],
+[4,A,"有空就做點自己喜歡的事，讓心情放鬆一下。","When you have time, do something you enjoy and unwind."],
+[4,"PMW","身體不舒服就好好休息，工作的事我先幫你頂著。","If you're not feeling well, rest up — I'll cover for you at work."],
+[4,A,"今天有遇到什麼開心的事嗎？跟我分享一下吧！","Anything good happen today? Tell me about it!"],
+[4,A,"小事別太計較，心放寬一點就好。","Don't sweat the small stuff. Just let it go."],
+[4,A,"不管什麼時候，都要好好照顧自己。","Whatever happens, always take good care of yourself."]
+];
+// [關係, 情境中, 情境英, 話術中, 話術英]
+const SC=[
+["P","另一半加班到很晚","Your partner worked late","辛苦了，我煮了宵夜等你，回來先好好休息。","You must be exhausted. I made a late-night snack — come home and rest."],
+["P","吵架後想和好","Making up after a fight","剛剛是我口氣不好，對不起。我在乎的是你，不是輸贏。","Sorry for my tone earlier. What matters to me is you, not winning."],
+["P","對方沒自信的時候","When they feel insecure","在我眼裡，你一直都是最好的。","In my eyes, you've always been the best."],
+["P","紀念日或平凡的一天","An anniversary — or any ordinary day","謝謝你選擇我，跟你在一起的每一天都很值得。","Thank you for choosing me. Every day with you is worth it."],
+["F","朋友失戀","A friend just went through a breakup","是對方不懂得珍惜，今晚我請你吃好料。","It's their loss. Tonight, dinner's on me."],
+["F","面試被拒","Rejected after a job interview","這間沒眼光，你值得更好的地方。","They missed out. You deserve a better place."],
+["F","很久沒聯絡","Haven't talked in a while","剛剛突然想到你，最近過得好嗎？","You just popped into my head — how have you been?"],
+["F","朋友完成一件大事","A friend achieved something big","太猛了吧！我就知道你一定可以，找天幫你慶祝！","That's amazing! I knew you could do it — let's celebrate soon!"],
+["M","爸媽身體不舒服","Your parents aren't feeling well","藥有沒有按時吃？週末我回去陪你們去看醫生。","Have you been taking your medicine? I'll come home this weekend and take you to the doctor."],
+["M","爸媽碎碎念","Your parents are nagging","我知道你們是擔心我，我會注意的，謝謝。","I know you're only worried about me. I'll be careful — thank you."],
+["M","想謝謝爸媽","Thanking your parents","這些年辛苦你們了，換我來照顧你們。","You've worked so hard all these years. Now it's my turn to take care of you."],
+["M","兄弟姊妹遇到難關","A sibling is going through a hard time","不管怎樣，家裡永遠是你的後盾。","No matter what, family will always have your back."],
+["W","同事工作出包","A coworker made a mistake","先別慌，我們一起想辦法補救。","Don't panic. Let's figure out a fix together."],
+["W","下屬表現很好","A team member did great work","這次專案多虧有你，做得很漂亮！","This project succeeded thanks to you — great job!"],
+["W","同事被主管念","A coworker got scolded by the boss","別放在心上，你平常的表現大家都看在眼裡。","Don't take it to heart. Everyone sees how good your work usually is."],
+["W","向主管表達感謝","Thanking your manager","謝謝您願意給我機會，這次真的學到很多。","Thank you for giving me this chance. I learned a lot this time."],
+["K","孩子考試考不好","Your child did poorly on a test","分數不代表你這個人，我們一起看看哪裡可以進步。","A grade doesn't define you. Let's see what we can improve together."],
+["K","孩子害怕上台","Your child is nervous about performing","緊張很正常，不管結果怎樣，我都以你為榮。","Being nervous is normal. Whatever happens, I'm proud of you."],
+["K","孩子跟朋友吵架","Your child fought with a friend","聽起來你很難過，想跟我說說發生什麼事嗎？","Sounds like you're really upset. Want to tell me what happened?"],
+["K","孩子主動幫忙","Your child helped without being asked","謝謝你主動幫忙，你真的長大了！","Thanks for helping without being asked — you're really growing up!"]
+];
+// 邏輯表達：{g群組, t標題, s:[[小標中,小標英,[[中,英,是否例子],...],是否有序]]}
+const LG=[
+{g:["如何成為邏輯清晰的人","Becoming a Clear Thinker"],t:["① 黃金三點論","The Rule of Three"],s:[
+ ["適用場景","When to use",[["發表觀點、回答問題、報告工作，或被臨時點名發言時。","Sharing an opinion, answering questions, giving a report, or being put on the spot."]]],
+ ["怎麼做","How",[["確定你想表達的核心觀點","Pin down your core point"],["圍繞觀點，找出三個支撐理由","Find three reasons that support it"],["用「第一、第二、第三」等連接詞串起來","Link them with words like first, second, third"]],1],
+ ["為什麼有效","Why it works",[["大腦對三點資訊最好吸收：太少顯得想得不夠，太多聽眾記不住。","Three is the sweet spot: fewer feels thin, more is hard to remember."]]],
+ ["例子","Examples",[["為什麼選 A 方案？第一，成本低 30%；第二，交付快一週；第三，風險可控。","Why plan A? First, it's 30% cheaper; second, it delivers a week sooner; third, the risks are manageable.",1],["客戶為什麼選我們？① 痛點抓得準，直擊核心需求 ② 方案好落地，簡單好上手 ③ 售後有保障，用得安心","Why do clients choose us? ① We nail their pain points ② The solution is easy to put into practice ③ Solid after-sales support gives peace of mind",1]]]
+]},
+{g:["如何成為邏輯清晰的人","Becoming a Clear Thinker"],t:["② 複述訓練法","Paraphrase Training"],s:[
+ ["適用場景","When to use",[["聽完主管講話、看完新聞、聽完朋友抱怨。","After a manager's talk, a news story, or a friend venting."]]],
+ ["怎麼做","How",[["對方說完後，先不急著反駁","When they finish, don't rush to argue"],["用自己的話，抓出對方的核心訴求","Pick out their core point in your own words"],["把你的理解複述給對方確認","Say your understanding back to them to confirm"]],1],
+ ["進階練法","Practice drill",[["按「是什麼 → 為什麼（3 點）→ 怎麼做（3 點）」三步概括。","Summarize as: What → Why (3 points) → How (3 points)."]]],
+ ["為什麼有效","Why it works",[["逼大腦主動過濾多餘資訊，快速拆出事實、原因、行動。練久了，聽別人說話能立刻抓到重點，理解和表達一起變強。","It forces your brain to filter out noise and pull out facts, causes and actions. Over time you catch the key point instantly, and both understanding and speaking improve."]]],
+ ["例子（主管交辦任務）","Example (a task from your manager)",[["是什麼：下一季要提升客戶滿意度。\n為什麼：第一，客訴變多；第二，競爭對手在搶客戶；第三，這是公司年度目標。\n怎麼做：第一，優化客服流程；第二，每週回訪老客戶；第三，建立客訴快速回應機制。","What: Raise customer satisfaction next quarter.\nWhy: 1) Complaints are up; 2) competitors are taking customers; 3) it's a company annual goal.\nHow: 1) Streamline customer service; 2) follow up with existing customers weekly; 3) set up a fast complaint-response process.",1]]]
+]},
+{g:["如何成為邏輯清晰的人","Becoming a Clear Thinker"],t:["③ 讀後快說法","Read-and-Recap"],s:[
+ ["適用場景","When to use",[["看完一篇文章、一部影片、一份報告，或聽完一個故事。","After an article, a video, a report, or a story."]]],
+ ["怎麼做","How",[["讀完後把資料闔上","Close the material when you finish"],["30 秒內，用一句話總結核心內容","In 30 seconds, sum up the core idea in one sentence"],["再用 3 分鐘講出文章的幾個段落架構","Then take 3 minutes to walk through its main sections"]],1],
+ ["常用框架（任選一個複述）","Handy frameworks (pick any one)",[["過去 → 現在 → 未來","Past → Present → Future"],["起因 → 經過 → 結果","Cause → Process → Result"],["是什麼 → 為什麼 → 怎麼做","What → Why → How"],["第一 → 第二 → 第三","First → Second → Third"],["事件 → 影響 → 呼籲","Event → Impact → Call to action"],["感謝 → 回顧 → 願景","Thanks → Review → Vision"],["問題 → 原因 → 方案","Problem → Cause → Solution"],["觀點 → 理由 → 例子","Point → Reason → Example"]]],
+ ["為什麼有效","Why it works",[["固定框架就像一套現成的鷹架，避免講話東拉西扯；練久了，吸收資訊後能馬上重組，開口就有條理。","A fixed framework is like ready-made scaffolding that keeps you from rambling. With practice you can reorganize what you take in and speak clearly right away."]]],
+ ["例子（用「問題 → 原因 → 方案」複述員工流失）","Example (Problem → Cause → Solution on staff turnover)",[["問題：近半年核心員工流失率上升 20%。\n原因：薪資沒競爭力、升遷管道不明、工作壓力大。\n方案：調薪、設立雙軌升遷、提供心理諮商資源。","Problem: Key-staff turnover rose 20% in six months.\nCause: Uncompetitive pay, unclear promotion paths, heavy workload.\nSolution: Raise pay, create dual career tracks, offer counseling support.",1]]]
+]},
+{g:["如何成為邏輯清晰的人","Becoming a Clear Thinker"],t:["④ 溝通公式法","The Communication Formula"],s:[
+ ["適用場景","When to use",[["工作出狀況要報告、跟人溝通衝突時。","Reporting a problem at work, or working through a conflict."]]],
+ ["PREP 公式","The PREP formula",[["Point 觀點","Point"],["Reason 理由","Reason"],["Example 舉例","Example"],["Point 重申觀點","Point (restate)"]],1],
+ ["報告版：事實 + 原因 + 方案","Report version: Fact + Cause + Fix",[["先講客觀事實不帶情緒，再拆解原因，同時附上可行對策。既說明現況又展現思考，比較不會吵起來。","State the facts without emotion, then the cause, then a workable fix. It shows the situation and your thinking, and keeps things from turning into an argument."]]],
+ ["例子（專案延誤向老闆報告）","Example (reporting a project delay)",[["事實：專案進度 70%，比預計慢 5 天。\n原因：供應商物料晚 3 天到貨。\n方案：已聯繫備用廠商，下週把進度追回來。","Fact: The project is 70% done, 5 days behind.\nCause: The supplier's materials arrived 3 days late.\nFix: I've lined up a backup vendor; we'll catch up next week.",1]]]
+]},
+{g:["進階表達模型","Advanced Models"],t:["黃金圈法則（價值塑造）","The Golden Circle (building value)"],s:[
+ ["用法","How to use",[["看到爆紅的商業案例，馬上剝掉表面、拆解邏輯：","When you see a hit business case, strip away the surface and break down its logic:"],["Why 為什麼：打中核心動機，講信念與初心","Why: Hit the core motivation — share the belief and the purpose"],["How 怎麼做：給出落地做法，講核心優勢","How: Show the method — explain the key advantage"],["What 是什麼：展示最終成果，交付具體產品或服務","What: Show the result — the actual product or service"]]]
+]},
+{g:["進階表達模型","Advanced Models"],t:["SCQA 架構（說故事推銷）","SCQA (selling with a story)"],s:[
+ ["用法","How to use",[["想推銷方案或願景時，用「衝突劇本」講商業故事：","To pitch an idea or vision, tell it as a story with conflict:"],["S 情境：先鋪陳大家都認同的現況","S — Situation: Set up the status quo everyone agrees on"],["C 衝突：打破平衡，點出痛點或危機","C — Complication: Break the balance; reveal the pain or risk"],["Q 疑問：引導聽眾思考「那該怎麼辦？」","Q — Question: Lead the audience to ask, “So what do we do?”"],["A 答案：提出你的產品或方案作為解法","A — Answer: Present your product or plan as the solution"]]]
+]},
+{g:["進階表達模型","Advanced Models"],t:["PREP 極速報告","PREP for Quick Briefings"],s:[
+ ["用法","How to use",[["時間短、壓力大的報告 = 核心結論 + 邏輯支撐 + 事實案例","A short, high-pressure briefing = conclusion + logic + evidence"],["P 觀點：開門見山，直接亮出結論","P — Point: Get straight to the conclusion"],["R 理由：說明支撐結論的根本原因","R — Reason: Give the underlying reason behind it"],["E 案例：用數據、事實或故事佐證","E — Example: Back it up with data, facts or a story"],["P 重申：首尾呼應，提出明確的下一步（第一步…第二步…）","P — Point again: Close the loop with clear next steps (step one…, step two…)"]]]
+]},
+{g:["進階表達模型","Advanced Models"],t:["非暴力溝通（高情商的批評）","Nonviolent Communication (tactful feedback)"],s:[
+ ["三步驟","Three steps",[["陳述事實：客觀描述，不下評判","State the facts: Describe objectively, no judgment"],["表達感受：說出真實的情緒","Share feelings: Express how you honestly feel"],["提出請求：給出清楚的行動要求","Make a request: Ask for a clear, specific action"]],1],
+ ["例子","Example",[["「這週報告晚交了兩次（事實），我有點擔心會影響客戶進度（感受），下次能不能前一天先跟我說一聲？（請求）」","“The report was late twice this week (fact). I'm a bit worried it'll affect the client's schedule (feeling). Next time, could you give me a heads-up a day ahead? (request)”",1]]]
+]},
+{g:["進階表達模型","Advanced Models"],t:["金字塔原理（高效說服）","The Pyramid Principle (persuading efficiently)"],s:[
+ ["結構","Structure",[["結論：核心結論先講，一開場就亮出底牌","Conclusion: Lead with the main point — show your hand first"],["分點：依業務面向拆解，搭起邏輯骨架","Key points: Break it down by area to build the logical frame"],["事實、案例、數據：用真實細節佐證，建立信任","Facts, cases, data: Support with real detail to build trust"]],1]
+]},
+{g:["進階表達模型","Advanced Models"],t:["同頻共振法則（掌握氣氛）","Building Rapport (reading the room)"],s:[
+ ["三步驟","Three steps",[["先同步：先講對方想聽的，卸下心防","Sync first: Say what they want to hear so they relax"],["敢示弱：再講對方聽得進的，拉近信任距離","Show vulnerability: Say what they're ready to hear, building trust"],["最後才講你想講的，讓重點被真正聽進去","Finally say what you want to say, so your point actually lands"]],1],
+ ["備註","Note",[["原筆記第 3 點被截斷，此處依常見說法補完。","The original note was cut off at step 3; it's completed here from the common version of this saying."]]]
+]},
+{g:["客觀評價","An Honest Review"],t:["這套方法好用嗎？","Does this method work?"],s:[
+ ["可靠的地方","What works",[["「黃金三點論」與「PREP／事實＋原因＋方案」是經典模型，分別涵蓋「說服」和「報告」兩個最常見的場景。","The Rule of Three and PREP / Fact + Cause + Fix are classics that cover the two most common needs: persuading and reporting."],["「複述訓練」練的是資訊過濾與重組，正好補上「聽得懂卻說不出來」的短板。","Paraphrase training builds filtering and restructuring — exactly what helps if you understand but can't put it into words."],["「讀後快說」提供 8 種框架輪流用，避免思考僵化。","Read-and-Recap rotates 8 frameworks, keeping your thinking flexible."]]],
+ ["要注意的地方","Watch out for",[["框架是思考的「鷹架」，熟練後要慢慢擺脫依賴，不然容易變成套公式、聽起來很生硬。","Frameworks are scaffolding. Once fluent, lean on them less, or you'll sound formulaic."],["範例都很理想化；現實中資訊常不完整、又有情緒干擾，要依情況調整。","The examples are idealized. Real life brings missing info and emotions, so adapt."],["邏輯清晰不只是「會說」，更要「想得清楚」：如果對問題本身理解模糊，套再多框架也沒用。","Clarity isn't just speaking well — it's thinking clearly. If you don't understand the problem, no framework will save you."]]],
+ ["怎麼練才有效","How to practice",[["先用框架刻意練習，把結構感變成本能；再拿到真實場景（開會、寫信、溝通衝突）反覆用、碰壁、檢討、再上。","Drill with frameworks until structure becomes instinct, then use them in real situations — meetings, emails, conflicts — and keep trying, reviewing and trying again."]]]
+]}
+];
+
+const $=s=>document.querySelector(s);
+const st={tab:"p",lang:"both",cat:-1,rel:"",fav:false,q:""};
+let favs=[];
+try{favs=JSON.parse(localStorage.getItem("ev-favs")||"[]")}catch(e){}
+try{const l=localStorage.getItem("ev-lang");if(l)st.lang=l}catch(e){}
+const saveFav=()=>{try{localStorage.setItem("ev-favs",JSON.stringify(favs))}catch(e){}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hl=s=>{let h=esc(s).replace(/\n/g,"<br>");if(!st.q)return h;const q=esc(st.q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return h.replace(new RegExp(q,"gi"),m=>"<mark>"+m+"</mark>")};
+const bi=(zh,en)=>st.lang==="zh"?`<div class="zh">${hl(zh)}</div>`:st.lang==="en"?`<div class="en">${hl(en)}</div>`:`<div class="zh">${hl(zh)}</div><div class="en">${hl(en)}</div>`;
+const lbl=(zh,en)=>st.lang==="zh"?zh:st.lang==="en"?en:zh+" "+en;
+const match=(...t)=>!st.q||t.join(" ").toLowerCase().includes(st.q.toLowerCase());
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1400)}
+function copy(zh,en){const txt=st.lang==="en"?en:st.lang==="zh"?zh:zh+"\n"+en;
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("已複製 Copied ✓")).catch(()=>{const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("已複製 Copied ✓")}catch(e){}a.remove()})}
+function relChips(){return `<div class="chips"><button class="chip ${st.rel===""?"on":""}" data-rel="">${lbl("全部關係","All")}</button>`+Object.entries(RELS).map(([k,v])=>`<button class="chip ${st.rel===k?"on":""}" data-rel="${k}">${lbl(v[0],v[1])}</button>`).join("")+`</div>`}
+
+function renderP(){
+  let h=`<div class="chips"><button class="chip ${st.cat<0&&!st.fav?"on":""}" data-cat="-1">${lbl("全部","All")}</button>`+CATS.map((c,i)=>`<button class="chip ${st.cat===i?"on":""}" data-cat="${i}">${lbl(c[0],c[1])}</button>`).join("")+`<button class="chip ${st.fav?"on":""}" data-fav="1">★ ${lbl("收藏","Saved")}</button></div>`+relChips();
+  const rows=PH.map((p,i)=>({p,i})).filter(({p,i})=>(st.cat<0||p[0]===st.cat)&&(!st.rel||p[1].includes(st.rel))&&(!st.fav||favs.includes(i))&&match(p[2],p[3]));
+  h+=`<div class="count">${rows.length} / 100 ${lbl("條・點卡片即可複製","· tap a card to copy")}</div><div class="list">`;
+  h+=rows.map(({p,i})=>`<div class="card" data-i="${i}"><div class="num">${i+1}</div><div class="body">${bi(p[2],p[3])}<div class="tags"><span class="tag">${lbl(CATS[p[0]][0],CATS[p[0]][1])}</span>${p[1]===A?`<span class="tag">${lbl("通用","Any")}</span>`:[...p[1]].map(r=>`<span class="tag">${lbl(RELS[r][0],RELS[r][1])}</span>`).join("")}</div></div><button class="star ${favs.includes(i)?"on":""}" data-star="${i}" title="收藏">★</button></div>`).join("");
+  return h+(rows.length?"":`<div class="empty">${lbl("沒有符合的話術","No matches")}</div>`)+"</div>";
+}
+function renderS(){
+  let h=relChips();
+  const rows=SC.map((s,i)=>({s,i})).filter(({s})=>(!st.rel||s[0]===st.rel)&&match(s[1],s[2],s[3],s[4],...RELS[s[0]]));
+  let last="";
+  h+=`<div class="count">${lbl("點卡片即可複製","Tap a card to copy")}</div>`;
+  rows.forEach(({s,i})=>{if(s[0]!==last){if(last)h+="</div>";last=s[0];h+=`<h2>${lbl(RELS[s[0]][0],RELS[s[0]][1])}</h2><div class="list">`}
+    h+=`<div class="card" data-s="${i}"><div class="body"><div class="scene">${hl(lbl(s[1],s[2]))}</div>${bi(s[3],s[4])}</div></div>`});
+  if(last)h+="</div>";
+  return h+(rows.length?"":`<div class="empty">${lbl("沒有符合的情境","No matches")}</div>`);
+}
+function renderL(){
+  let h="",last="";
+  LG.forEach(c=>{
+    const all=[c.t[0],c.t[1],...c.s.flatMap(s=>[s[0],s[1],...s[2].flatMap(x=>[x[0],x[1]])])];
+    if(!match(...all))return;
+    if(c.g[0]!==last){last=c.g[0];h+=`<h2>${lbl(c.g[0],c.g[1])}</h2>`}
+    const tt=st.lang==="zh"?hl(c.t[0]):st.lang==="en"?hl(c.t[1]):hl(c.t[0])+` <span class="en">· ${hl(c.t[1])}</span>`;
+    h+=`<div class="lcard"><h3>${tt}</h3>`;
+    c.s.forEach(s=>{const tagN=s[3]?"ol":"ul";
+      h+=`<div class="sec"><div class="sec-h">${lbl(s[0],s[1])}</div><${tagN}>`+s[2].map(x=>`<li class="${x[2]?"ex":""}">${bi(x[0],x[1])}</li>`).join("")+`</${tagN}></div>`});
+    h+="</div>";
+  });
+  return h||`<div class="empty">${lbl("沒有符合的內容","No matches")}</div>`;
+}
+function render(){
+  document.body.classList.toggle("only-en",st.lang==="en");
+  document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===st.lang));
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===st.tab));
+  $("#app").innerHTML=st.tab==="p"?renderP():st.tab==="s"?renderS():renderL();
+}
+$("#q").addEventListener("input",e=>{st.q=e.target.value.trim();render()});
+$("#lang").addEventListener("click",e=>{const l=e.target.dataset.l;if(!l)return;st.lang=l;try{localStorage.setItem("ev-lang",l)}catch(_){}render()});
+$("#tabs").addEventListener("click",e=>{const t=e.target.dataset.t;if(!t)return;st.tab=t;render();scrollTo(0,0)});
+$("#app").addEventListener("click",e=>{
+  const d=e.target.closest("[data-star],[data-cat],[data-fav],[data-rel],[data-i],[data-s]");if(!d)return;const ds=d.dataset;
+  if(ds.star!==undefined){e.stopPropagation();const i=+ds.star;favs=favs.includes(i)?favs.filter(x=>x!==i):[...favs,i];saveFav();render();return}
+  if(ds.cat!==undefined){st.cat=+ds.cat;st.fav=false;render();return}
+  if(ds.fav!==undefined){st.fav=!st.fav;st.cat=-1;render();return}
+  if(ds.rel!==undefined){st.rel=ds.rel;render();return}
+  if(ds.i!==undefined){const p=PH[+ds.i];copy(p[2],p[3]);return}
+  if(ds.s!==undefined){const s=SC[+ds.s];copy(s[3],s[4])}
+});
+render();
+</script>
+</body>
+</html>
