@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
-<head>
+<head><script src="https://valaivai087-ops.github.io/lifeos-line-apps-20260817/english-grade-core.js?v=20261210"></script><script src="https://valaivai087-ops.github.io/lifeos-line-apps-20260817/english-grade-student.js?v=20261210" data-app="roots" data-name="必考單字字根字首"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>必考單字 字根字首APP</title>
@@ -882,7 +882,7 @@ function showFCR(){
 
 // === QUIZ ===
 var qqs=[],qidx=0,qans={},qansd=false;
-function buildQuiz(){
+let lgRootRun;function buildQuiz(){lgRootRun=crypto.randomUUID();
   var pool=shuffle(WD).slice(0,20);
   qqs=pool.map(function(w){
     var hasC=w.c&&w.c.length>0&&w.c[0][1];
@@ -918,7 +918,7 @@ function renderQ(){
     return '<button class="qopt" onclick="ansQ('+i+')">'+(o||'—')+'</button>';
   }).join('');
 }
-function ansQ(i){
+function ansQ(i){if(!window.LifeOSGrades?.require())return;
   if(qansd)return;qansd=true;qans[qidx]=i;
   var q=qqs[qidx];var ok=q.opts[i]===q.ans;
   document.querySelectorAll('.qopt').forEach(function(b,j){
@@ -938,7 +938,7 @@ function qPrev(){if(qidx>0){qidx--;renderQ();}}
 function qNext(){if(!qansd)return;if(qidx<qqs.length-1){qidx++;renderQ();}else showQR();}
 function showQR(){
   var correct=Object.keys(qans).filter(function(i){return qqs[i].opts[qans[i]]===qqs[i].ans}).length;
-  document.getElementById('qres').style.display='block';
+  window.LifeOSGrades?.record({id:lgRootRun,unit:'字根字首20題測驗',correct,total:qqs.length});document.getElementById('qres').setAttribute('data-lg-score','');document.getElementById('qres').style.display='block';
   document.getElementById('qres').innerHTML='<div style="background:linear-gradient(135deg,var(--navy),#312e81);border-radius:var(--r);padding:24px;color:#fff;text-align:center;margin-bottom:14px"><div style="font-size:13px;opacity:.7;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px">測驗結果</div><div style="font-size:48px;font-weight:900;color:#ffd700">'+correct+'/'+qqs.length+'</div><div style="font-size:16px;opacity:.9;margin-top:5px">'+(correct/qqs.length>=.9?'🔥字根全掌握！':correct/qqs.length>=.7?'👍很棒！繼續！':'📚多練閃卡加強記憶')+'</div></div><div style="display:flex;gap:10px;justify-content:center"><button class="btnp" onclick="buildQuiz()">🔄再測</button><button class="btng" onclick="go(\'flash\',document.querySelectorAll(\'.nb\')[4])">🃏閃卡</button></div>';
   addXP(15);
 }
