@@ -1,0 +1,1458 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marriage Language OS</title>
+  <style>
+    :root {
+      --ink: #17201b;
+      --muted: #647067;
+      --line: #dfe5df;
+      --paper: #fbfcf8;
+      --soft: #eef5ed;
+      --green: #2f7d57;
+      --green-dark: #1f5f40;
+      --gold: #b5772c;
+      --rose: #bd5b67;
+      --blue: #35738a;
+      --white: #ffffff;
+      --shadow: 0 18px 45px rgba(30, 48, 38, .12);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(238, 245, 237, .95), rgba(251, 252, 248, 1) 44%),
+        url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=82") center top / cover fixed;
+      min-height: 100vh;
+    }
+
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 272px 1fr;
+      min-height: 100vh;
+      background: rgba(251, 252, 248, .84);
+      backdrop-filter: blur(2px);
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      border-right: 1px solid var(--line);
+      background: rgba(255, 255, 255, .86);
+      padding: 22px 16px;
+      overflow: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 8px 22px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: conic-gradient(from 180deg, var(--green), var(--blue), var(--gold), var(--green));
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      line-height: 1.12;
+      margin: 0;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    nav {
+      display: grid;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: var(--radius);
+      text-align: left;
+    }
+
+    .nav-btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+    .nav-btn.active,
+    .nav-btn:hover {
+      background: var(--soft);
+      color: var(--green-dark);
+    }
+
+    main {
+      min-width: 0;
+      padding: 28px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .hero {
+      min-height: clamp(390px, 58vh, 620px);
+      display: grid;
+      align-content: end;
+      padding: clamp(26px, 5vw, 58px);
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(18, 31, 25, .82), rgba(18, 31, 25, .34) 60%, rgba(18, 31, 25, .12)),
+        url("https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=1800&q=82") center / cover;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .hero h2 {
+      max-width: 760px;
+      font-size: clamp(36px, 6vw, 78px);
+      line-height: .96;
+      margin: 0 0 18px;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 680px;
+      font-size: clamp(16px, 2vw, 21px);
+      line-height: 1.75;
+      margin: 0 0 26px;
+      color: rgba(255,255,255,.9);
+    }
+
+    .hero-actions,
+    .row,
+    .chips,
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      background: var(--green);
+      color: var(--white);
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+    }
+
+    .btn.secondary {
+      background: var(--white);
+      color: var(--green-dark);
+      border-color: var(--line);
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border-color: rgba(255,255,255,.5);
+      color: var(--white);
+    }
+
+    .btn.icon {
+      width: 42px;
+      padding: 0;
+    }
+
+    .btn svg { width: 18px; height: 18px; }
+
+    .panel {
+      background: rgba(255,255,255,.92);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 22px rgba(30, 48, 38, .06);
+    }
+
+    .section {
+      display: none;
+      animation: fade .2s ease;
+    }
+
+    .section.active { display: block; }
+    @keyframes fade { from { opacity: .5; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      margin: 0 0 16px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 38px);
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 720px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .span-3 { grid-column: span 3; }
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    .card {
+      padding: 18px;
+      min-width: 0;
+    }
+
+    .metric {
+      display: grid;
+      gap: 8px;
+    }
+
+    .metric strong {
+      font-size: 32px;
+      color: var(--green-dark);
+    }
+
+    .metric span, .muted { color: var(--muted); }
+
+    .bar {
+      height: 9px;
+      background: #e8ece8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      width: var(--value);
+      background: linear-gradient(90deg, var(--green), var(--gold));
+      border-radius: inherit;
+    }
+
+    .daily {
+      display: grid;
+      gap: 14px;
+    }
+
+    .module-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(120px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab {
+      border: 1px solid var(--line);
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 10px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .tab.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--white);
+    }
+
+    .lesson-title {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin: 0 0 12px;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--green-dark);
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .language-pair {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: stretch;
+      margin: 12px 0;
+    }
+
+    .phrase {
+      min-height: 96px;
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--paper);
+      display: grid;
+      align-content: center;
+      gap: 8px;
+      line-height: 1.55;
+    }
+
+    .bilingual {
+      display: grid;
+      gap: 8px;
+    }
+
+    .en-line {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+
+    .zh-line {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .speak {
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--green-dark);
+      border-radius: 999px;
+      width: 32px;
+      height: 32px;
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 32px;
+      padding: 0;
+    }
+
+    .speak:hover {
+      background: var(--soft);
+      border-color: var(--green);
+    }
+
+    .speak svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .phrase.bad { border-left: 4px solid var(--rose); }
+    .phrase.good { border-left: 4px solid var(--green); }
+
+    .arrow {
+      display: grid;
+      place-items: center;
+      color: var(--green);
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 8px;
+    }
+
+    .check {
+      display: flex;
+      gap: 10px;
+      align-items: start;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+
+    .check input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      flex: 0 0 auto;
+    }
+
+    .coach-question {
+      counter-reset: q;
+      display: grid;
+      gap: 8px;
+    }
+
+    .coach-question label {
+      counter-increment: q;
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+    }
+
+    .coach-question label::before {
+      content: counter(q, decimal-leading-zero) "  " attr(data-title);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    textarea, input[type="text"], select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      color: var(--ink);
+      padding: 10px 12px;
+      outline: 0;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 74px;
+      line-height: 1.55;
+    }
+
+    .diagnosis-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .scale {
+      display: grid;
+      grid-template-columns: 180px 1fr 42px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--green);
+    }
+
+    .library-tools {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .library-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      max-height: 620px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .entry {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      display: grid;
+      gap: 8px;
+    }
+
+    .entry b {
+      color: var(--green-dark);
+      font-size: 13px;
+    }
+
+    .tree {
+      display: grid;
+      gap: 14px;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 48px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    .day {
+      aspect-ratio: 1 / 1;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .day.done {
+      color: var(--white);
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .quote {
+      font-size: clamp(20px, 2.8vw, 34px);
+      line-height: 1.45;
+      color: var(--green-dark);
+      margin: 0;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: var(--ink);
+      color: var(--white);
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: .2s ease;
+      z-index: 20;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 1fr; }
+      aside {
+        position: static;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      main { padding: 18px; }
+      .span-3, .span-4, .span-5, .span-6, .span-7, .span-8 { grid-column: span 12; }
+      .module-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .library-list { grid-template-columns: 1fr; }
+      .library-tools { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      nav { grid-template-columns: 1fr; }
+      .topbar, .section-head { align-items: stretch; flex-direction: column; }
+      .language-pair { grid-template-columns: 1fr; }
+      .arrow { transform: rotate(90deg); min-height: 24px; }
+      .scale { grid-template-columns: 1fr; }
+      .skill-row { grid-template-columns: 1fr; }
+      .hero { min-height: 520px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand">
+        <div class="mark">OS</div>
+        <div>
+          <h1>Marriage Language OS</h1>
+          <small>婚姻語言操作系統</small>
+        </div>
+      </div>
+      <nav id="nav"></nav>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div>
+          <strong id="todayLabel"></strong>
+          <div class="muted">每天 3 分鐘，更新一句內在語言、一句外在語言、一個行動。Three minutes a day to update inner language, spoken language, and one action.</div>
+        </div>
+        <div class="actions">
+          <button class="btn secondary" id="resetDay" type="button" title="重新抽取今日練習"></button>
+          <button class="btn" id="completeDaily" type="button" title="完成今日更新"></button>
+        </div>
+      </div>
+
+      <section class="hero section active" id="home">
+        <div>
+          <h2>Marriage Language OS</h2>
+          <p>不是教人吵贏，也不是教人控制對方。This is not about winning arguments or controlling your partner. It is a fixed-flow app with no AI tokens, helping couples update language, understanding, trust, and teamwork every day.</p>
+          <div class="hero-actions">
+            <button class="btn" data-go="daily" type="button"></button>
+            <button class="btn ghost" data-go="dashboard" type="button"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="dashboard">
+        <div class="section-head">
+          <div>
+            <h2>Marriage Dashboard</h2>
+            <p>幸福婚姻 = 安全感 × 尊重 × 理解 × 合作 × 信任 × 修復 × 持續更新。A happy marriage grows through safety, respect, understanding, teamwork, trust, repair, and continuous renewal.</p>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="panel card span-3 metric"><span>連續更新</span><strong id="streak">0</strong><span>days</span></div>
+          <div class="panel card span-3 metric"><span>今日完成率</span><strong id="dailyRate">0%</strong><span>daily practice</span></div>
+          <div class="panel card span-3 metric"><span>語言資料庫</span><strong>1000</strong><span>fixed phrases</span></div>
+          <div class="panel card span-3 metric"><span>關係能力</span><strong id="avgSkill">0</strong><span>average score</span></div>
+          <div class="panel card span-7">
+            <h3>七天更新軌跡</h3>
+            <div class="calendar" id="weekGrid"></div>
+          </div>
+          <div class="panel card span-5">
+            <h3>今日金句</h3>
+            <div class="quote" id="quoteText"></div>
+          </div>
+          <div class="panel card span-12">
+            <h3>核心能力樹</h3>
+            <div class="tree" id="skillTree"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="daily">
+        <div class="section-head">
+          <div>
+            <h2>每日三分鐘更新</h2>
+            <p>像 Duolingo 一樣輕量，但每天練習的是婚姻、人格、愛與信任。Light like Duolingo, but the daily practice is marriage, character, love, and trust.</p>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="panel card span-8 daily">
+            <div class="module-tabs" id="dailyTabs"></div>
+            <article id="lessonPanel"></article>
+          </div>
+          <div class="panel card span-4">
+            <h3>夫妻共同每日教練</h3>
+            <div class="checklist" id="coupleChecklist"></div>
+          </div>
+          <div class="panel card span-12">
+            <h3>今天的一句更新</h3>
+            <div class="language-pair">
+              <div class="phrase bad"><small>低維內在語言</small><span id="innerLow"></span></div>
+              <div class="arrow">→</div>
+              <div class="phrase good"><small>高維內在語言 High-dimensional inner language</small><div id="innerHigh"></div></div>
+            </div>
+            <div class="language-pair">
+              <div class="phrase bad"><small>低維說話</small><span id="outerLow"></span></div>
+              <div class="arrow">→</div>
+              <div class="phrase good"><small>高品質說話 High-quality spoken language</small><div id="outerHigh"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="diagnosis">
+        <div class="section-head">
+          <div>
+            <h2>關係診斷</h2>
+            <p>不是評分誰對誰錯，而是看見今天最需要更新的地方。</p>
+          </div>
+          <button class="btn" id="saveDiagnosis" type="button"></button>
+        </div>
+        <div class="grid">
+          <div class="panel card span-7">
+            <h3>六大診斷</h3>
+            <div class="diagnosis-list" id="diagnosisList"></div>
+          </div>
+          <div class="panel card span-5">
+            <h3>更新建議</h3>
+            <p id="diagnosisAdvice" class="quote"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="coach">
+        <div class="section-head">
+          <div>
+            <h2>人生教練</h2>
+            <p>固定八步，不急著回話。先把事實、猜測、需要與修復方向分開。</p>
+          </div>
+          <button class="btn" id="coachSave" type="button"></button>
+        </div>
+        <div class="panel card">
+          <div class="coach-question" id="coachQuestions"></div>
+        </div>
+      </section>
+
+      <section class="section" id="repair">
+        <div class="section-head">
+          <div>
+            <h2>衝突修復 OS</h2>
+            <p>把衝突從「輸贏模式」切換成「修復模式」。</p>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="panel card span-6">
+            <h3>三段式修復</h3>
+            <div class="checklist" id="repairSteps"></div>
+          </div>
+          <div class="panel card span-6">
+            <h3>修復句產生器</h3>
+            <label>我想修復的事件
+              <input id="repairTopic" type="text" placeholder="例如：剛剛我說話太急" />
+            </label>
+            <label>我真正需要
+              <input id="repairNeed" type="text" placeholder="例如：被理解、先冷靜、一起分擔" />
+            </label>
+            <button class="btn" id="makeRepair" type="button"></button>
+            <div class="phrase good" id="repairOutput" style="margin-top:12px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="library">
+        <div class="section-head">
+          <div>
+            <h2>夫妻語言資料庫</h2>
+            <p>10 大分類 × 每類 100 組固定語言，共 1000 組。Ten categories with one hundred fixed phrases each. All content runs locally with no AI calls.</p>
+          </div>
+        </div>
+        <div class="panel card">
+          <div class="library-tools">
+            <input id="searchBox" type="text" placeholder="搜尋：感謝、道歉、衝突、孩子、家庭..." />
+            <select id="categoryFilter"></select>
+          </div>
+          <div class="library-list" id="libraryList"></div>
+        </div>
+      </section>
+
+      <section class="section" id="challenges">
+        <div class="section-head">
+          <div>
+            <h2>七天挑戰 × 三十天養成</h2>
+            <p>把愛變成可以練習、可以累積、可以複利成長的能力。</p>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="panel card span-6">
+            <h3>七天挑戰</h3>
+            <div class="checklist" id="sevenChallenge"></div>
+          </div>
+          <div class="panel card span-6">
+            <h3>三十天養成</h3>
+            <div class="calendar" id="monthGrid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const icons = {
+      home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>',
+      dashboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>',
+      daily: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-5"/></svg>',
+      diagnosis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20v-6"/><path d="M6 20V10"/><path d="M18 20V4"/></svg>',
+      coach: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-7 7c0 4 7 13 7 13s7-9 7-13a7 7 0 0 0-7-7Z"/><circle cx="12" cy="9" r="2"/></svg>',
+      repair: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-9a4 4 0 0 0 0 8h1"/><path d="m17 4 3 3-3 3"/><path d="M4 17h9a4 4 0 0 0 0-8h-1"/><path d="m7 20-3-3 3-3"/></svg>',
+      library: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4v15.5"/><path d="M20 22V6a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 6.5"/><path d="M8 8h8"/></svg>',
+      challenges: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M5 6H3v3a4 4 0 0 0 4 4"/><path d="M19 6h2v3a4 4 0 0 1-4 4"/></svg>',
+      refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/></svg>',
+      check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m20 6-11 11-5-5"/></svg>',
+      play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3v18l15-9Z"/></svg>',
+      volume: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>'
+    };
+
+    const navItems = [
+      ["home", "首頁"], ["dashboard", "Dashboard"], ["daily", "每日更新"], ["diagnosis", "關係診斷"],
+      ["coach", "人生教練"], ["repair", "衝突修復"], ["library", "語言資料庫"], ["challenges", "挑戰養成"]
+    ];
+
+    const lessons = [
+      {
+        title: "安全感",
+        essence: "安全感不是控制對方，而是讓彼此知道：你不用防衛，我願意理解。",
+        why: "很多爭吵表面是事情，底層其實是害怕失去、害怕不被重視、害怕自己不重要。",
+        wrong: "你是不是不愛我了？",
+        better: "我現在有點沒安全感，可以給我一點確認嗎？",
+        inner: "我的需要值得被說清楚，不需要用攻擊包裝。",
+        outer: "我想被你靠近，也願意聽你真正的想法。",
+        task: "今天主動給對方一句確認：我在，我願意一起面對。",
+        challenge: "連續七天，每天問一次：今天有什麼事讓你比較安心？",
+        quote: "安全感，是兩個人都不用一直猜。"
+      },
+      {
+        title: "尊重",
+        essence: "尊重不是同意每件事，而是在不同意時仍然保護對方的尊嚴。",
+        why: "親密關係越近，越容易把語氣放鬆成傷害，忘了對方不是敵人。",
+        wrong: "你懂不懂？",
+        better: "我再換一個方式說看看，也想聽你的理解。",
+        inner: "不同意不代表不愛；我可以堅定，也可以溫柔。",
+        outer: "我尊重你的感受，也希望我們一起找更好的方式。",
+        task: "今天把一句指責改成一句邀請。",
+        challenge: "七天內不使用羞辱、嘲諷、翻舊帳語句。",
+        quote: "尊重，是愛的底線，也是修復的入口。"
+      },
+      {
+        title: "理解",
+        essence: "理解不是馬上給答案，而是先讓對方感覺被接住。",
+        why: "很多人急著解決問題，反而讓伴侶覺得自己的感受被跳過。",
+        wrong: "你想太多了。",
+        better: "這件事對你來說一定不容易，我想聽你多說一點。",
+        inner: "先理解，再處理；先連結，再解決。",
+        outer: "我先不急著判斷，我想了解你真正難過的是什麼。",
+        task: "今天練習 3 分鐘不打斷傾聽。",
+        challenge: "七天每天回覆一句：我聽到你在意的是……",
+        quote: "被理解的人，才比較願意一起改變。"
+      },
+      {
+        title: "合作",
+        essence: "婚姻不是分勝負，而是把問題放到桌上，兩個人站在同一邊。",
+        why: "壓力來時，人會本能尋找責任歸屬，但關係需要的是共同承擔。",
+        wrong: "都是你的錯。",
+        better: "我們一起找真正的原因，看看今天能先改善哪一件事。",
+        inner: "我不是輸了，我是在和伴侶一起解決問題。",
+        outer: "這件事我們一起扛，我願意做我的部分。",
+        task: "今天主動分擔一件對方常做的小事。",
+        challenge: "七天每天完成一個 10 分鐘共同任務。",
+        quote: "合作，是把你和我，重新放回我們。"
+      },
+      {
+        title: "修復",
+        essence: "好的婚姻不是沒有衝突，而是衝突後能回到信任。",
+        why: "傷害若沒有修復，會沉澱成防衛；修復讓關係重新有路。",
+        wrong: "算了。",
+        better: "這件事對我很重要，我希望我們用比較好的方式談談。",
+        inner: "我可以先放下輸贏，把關係帶回安全。",
+        outer: "剛剛我說得太急了，我想重新來一次。",
+        task: "今天為一個小摩擦做一次 30 秒修復。",
+        challenge: "七天內每次不舒服都用：事實、感受、需要、請求。",
+        quote: "修復不是低頭，是讓愛重新有呼吸。"
+      }
+    ];
+
+    const lessonEnglish = [
+      {
+        title: "Emotional Safety",
+        essence: "Safety is not about controlling your partner. It is letting each other know: you do not need to defend yourself; I am willing to understand.",
+        why: "Many conflicts look like practical issues, but underneath them are fears of losing connection, being unimportant, or not being valued.",
+        wrong: "Do you not love me anymore?",
+        better: "I feel a little insecure right now. Could you give me some reassurance?",
+        inner: "My needs deserve to be expressed clearly, without hiding them inside an attack.",
+        outer: "I want to feel close to you, and I am willing to hear what you truly think.",
+        task: "Offer one sentence of reassurance today: I am here, and I am willing to face this with you.",
+        challenge: "For seven days, ask once a day: what helped you feel safer today?",
+        quote: "Safety means neither person has to keep guessing."
+      },
+      {
+        title: "Respect",
+        essence: "Respect does not mean agreeing with everything. It means protecting your partner's dignity even when you disagree.",
+        why: "The closer we are, the easier it is to let our tone become careless and forget that our partner is not the enemy.",
+        wrong: "Do you even understand?",
+        better: "Let me try saying it another way, and I also want to hear how you understand it.",
+        inner: "Disagreement does not mean lack of love. I can be firm and gentle at the same time.",
+        outer: "I respect your feelings, and I hope we can find a better way together.",
+        task: "Turn one accusation into one invitation today.",
+        challenge: "For seven days, do not use humiliation, sarcasm, or old wounds as weapons.",
+        quote: "Respect is the boundary of love and the doorway to repair."
+      },
+      {
+        title: "Understanding",
+        essence: "Understanding is not rushing to give an answer. It is helping your partner feel received first.",
+        why: "Many people rush to solve the problem, but their partner feels that their feelings were skipped.",
+        wrong: "You are overthinking.",
+        better: "This must not be easy for you. I want to hear more.",
+        inner: "Understand first, then solve. Connect first, then correct.",
+        outer: "I do not want to judge too quickly. I want to understand what truly hurts.",
+        task: "Practice listening for three minutes today without interrupting.",
+        challenge: "For seven days, respond once a day with: what I hear you care about is...",
+        quote: "A person who feels understood is more willing to change together."
+      },
+      {
+        title: "Teamwork",
+        essence: "Marriage is not about winning. It is placing the problem on the table and standing on the same side.",
+        why: "Under pressure, people instinctively search for blame. Relationships need shared responsibility instead.",
+        wrong: "This is all your fault.",
+        better: "Let us find the real reason together and improve one thing today.",
+        inner: "I am not losing. I am solving a problem together with my partner.",
+        outer: "We can carry this together. I am willing to do my part.",
+        task: "Take over one small task your partner often handles today.",
+        challenge: "For seven days, complete one ten-minute shared task each day.",
+        quote: "Teamwork turns you and me back into us."
+      },
+      {
+        title: "Repair",
+        essence: "A good marriage is not conflict-free. It is able to return to trust after conflict.",
+        why: "Unrepaired hurt settles into defensiveness. Repair gives the relationship a path back.",
+        wrong: "Forget it.",
+        better: "This matters to me. I hope we can talk about it in a better way.",
+        inner: "I can put winning aside and bring the relationship back to safety.",
+        outer: "I spoke too quickly just now. I would like to try again.",
+        task: "Make one thirty-second repair after a small friction today.",
+        challenge: "For seven days, use facts, feelings, needs, and requests whenever something feels uncomfortable.",
+        quote: "Repair is not surrender. It lets love breathe again."
+      }
+    ];
+
+    const innerPairs = [
+      ["我受不了你。", "我現在情緒很強烈，我想先冷靜。", "I feel overwhelmed right now, and I want to calm down first."],
+      ["他根本不愛我。", "我現在需要更多安全感。", "I need more reassurance right now."],
+      ["都是你的錯。", "我們一起找真正的原因。", "Let us find the real reason together."],
+      ["我每次都忍耐。", "我要學習把需求說清楚。", "I want to learn to express my needs clearly."],
+      ["他永遠不會改。", "改變需要時間，我們先改善今天的一件事。", "Change takes time. Let us improve one thing today."],
+      ["他都不懂我。", "我還沒有把真正需求表達清楚。", "I may not have expressed my real need clearly yet."],
+      ["他故意惹我。", "也許他的想法和我不同。", "Maybe their perspective is different from mine."],
+      ["我輸了。", "我們不是比輸贏，而是一起解決問題。", "We are not competing. We are solving the problem together."],
+      ["他不尊重我。", "我要先把界線說清楚。", "I need to express my boundaries clearly first."],
+      ["我快瘋了。", "我需要休息一下，再回來討論。", "I need a short break, and then I can come back to talk."]
+    ];
+
+    const outerPairs = [
+      ["你怎麼又這樣？", "我想了解剛剛發生什麼。", "I want to understand what just happened."],
+      ["你每次都……", "這件事情讓我有點難過。", "This situation makes me feel a little sad."],
+      ["你根本不在乎我。", "我希望我們能多花一點時間陪彼此。", "I hope we can spend a little more time with each other."],
+      ["你錯了。", "我們一起看看有沒有更好的方法。", "Let us see if there is a better way together."],
+      ["閉嘴。", "我們先冷靜一下，好嗎？", "Can we calm down first?"],
+      ["你很自私。", "我希望我們一起考慮彼此的需要。", "I hope we can consider each other's needs together."],
+      ["你懂不懂？", "我再換一個方式說看看。", "Let me try saying it another way."],
+      ["不要煩我。", "我現在需要十分鐘整理情緒。", "I need ten minutes to organize my emotions."],
+      ["你為什麼都不做？", "我希望我們一起分擔。", "I hope we can share this responsibility together."],
+      ["算了。", "這件事對我很重要，我希望我們談談。", "This matters to me, and I hope we can talk about it."]
+    ];
+
+    const dailyChecks = ["一句感謝", "一句欣賞", "一句鼓勵", "一次擁抱", "一次傾聽", "一次合作", "一次散步", "一次微笑", "一次原諒", "一次祝福"];
+    const diagnosis = ["安全感", "尊重", "理解", "合作", "信任", "修復"];
+    const skills = ["傾聽力", "理解力", "尊重力", "耐心", "同理心", "情緒管理", "表達能力", "合作能力", "修復能力", "幸福能力"];
+    const coachQs = ["真正發生什麼？", "哪些是事實？", "哪些只是我的猜測？", "我現在真正需要什麼？", "對方真正需要什麼？", "我現在說這句話，是修復還是傷害？", "如果今天是最後一天相處，我還會這樣說嗎？", "換一句能建立信任的說法。"];
+    const repairStepsData = ["停：先讓情緒降溫，不用急著證明自己。", "說：只說事實、感受、需要，不貼標籤。", "修：提出一個今天做得到的小行動。"];
+    const seven = ["稱讚對方一次", "感謝對方一件小事", "傾聽三分鐘不打斷", "主動分擔一件家務", "說出一個真正需要", "完成一次衝突修復", "一起回顧這週的進步"];
+
+    const libraryCategories = [
+      ["appreciation", "欣賞語言", "Appreciation"], ["encouragement", "鼓勵語言", "Encouragement"], ["gratitude", "感謝語言", "Gratitude"],
+      ["apology", "道歉語言", "Apology"], ["repair", "修復語言", "Repair"], ["conflict", "衝突語言", "Conflict"],
+      ["listening", "傾聽語言", "Listening"], ["understanding", "理解語言", "Understanding"], ["parenting", "教育孩子語言", "Parenting"],
+      ["family", "幸福家庭語言", "Happy Family"]
+    ];
+
+    const stems = {
+      appreciation: ["我欣賞你願意", "我看見你今天", "你在這件事上的", "我很珍惜你", "你讓我們家多了"],
+      encouragement: ["我相信你可以", "你已經很努力在", "就算今天不容易，我也會", "我會陪你一起", "我們先完成"],
+      gratitude: ["謝謝你願意", "我很感謝你", "因為你今天", "你替我們做的", "我沒有把你的付出當成"],
+      apology: ["剛剛我說話太急，我願意", "對不起，我忽略了", "我想為我的語氣", "我不該用那種方式", "我願意重新"],
+      repair: ["我想把關係放在前面，讓我們", "我們先停一下，再", "這件事我想用修復的方式", "我願意先做我的部分，包含", "我們不要卡在輸贏，先"],
+      conflict: ["我現在有情緒，但我想", "這件事讓我在意的是", "我不想攻擊你，我想", "我們先釐清事實，再", "我需要一點時間，等等再"],
+      listening: ["我先聽你說完，然後", "我聽到你在意的是", "我想確認我有沒有理解", "你可以再多說一點", "我先不急著給建議，只想"],
+      understanding: ["原來這件事讓你感覺", "我以前可能沒有理解", "站在你的角度，這確實", "我想更懂你在乎的", "你的感受對我很重要，尤其是"],
+      parenting: ["我們先同一陣線，再和孩子", "教育孩子時，我們可以", "孩子需要看見我們", "我願意和你一起討論", "我們先穩住情緒，再"],
+      family: ["我們的家可以每天多一點", "今天讓家更幸福的一件事是", "我想和你一起建立", "我們不是完美家庭，但可以", "謝謝你和我一起經營"]
+    };
+    const endings = ["說清楚。", "慢慢改善。", "先完成一件小事。", "照顧彼此的感受。", "把信任放回來。", "用更溫柔的方式表達。", "一起找方法。", "留下更多安全感。", "把今天過好。", "重新靠近。"];
+
+    const englishStems = {
+      appreciation: ["I appreciate that you are willing to ", "I noticed that today you ", "What I value in you is how you ", "I truly cherish the way you ", "You bring more warmth to our home when you "],
+      encouragement: ["I believe you can ", "You have already worked hard to ", "Even if today is not easy, I will ", "I will stay with you as we ", "Let us first finish one small step and "],
+      gratitude: ["Thank you for being willing to ", "I am grateful that you ", "Because today you ", "What you did for our family helped us ", "I do not take for granted that you "],
+      apology: ["I spoke too quickly, and I am willing to ", "I am sorry that I overlooked your need to ", "I want to apologize for my tone and ", "I should not have spoken that way. I want to ", "I am willing to start again and "],
+      repair: ["I want to put our relationship first, so let us ", "Let us pause first and then ", "I want to repair this by choosing to ", "I am willing to do my part and ", "Let us move away from winning and losing, and "],
+      conflict: ["I have emotions right now, but I want to ", "What matters to me in this situation is to ", "I do not want to attack you. I want to ", "Let us clarify the facts first and ", "I need a little time, and then I can "],
+      listening: ["I will listen first, and then I will ", "What I hear you care about is how we ", "I want to check whether I understood you and ", "You can tell me more, and I will ", "I will not rush to give advice. I just want to "],
+      understanding: ["I can see that this made you feel the need to ", "Maybe I did not understand before, and now I want to ", "From your perspective, it makes sense to ", "I want to better understand why you ", "Your feelings matter to me, especially when you "],
+      parenting: ["Let us stand on the same side first, then ", "When we guide our child, we can ", "Our child needs to see us ", "I am willing to discuss this with you and ", "Let us steady our emotions first, then "],
+      family: ["Our home can become a little more loving when we ", "One thing that makes our family happier today is to ", "I want to build with you a habit to ", "We are not a perfect family, but we can ", "Thank you for building this family with me as we "]
+    };
+    const englishEndings = ["speak clearly.", "improve slowly.", "finish one small thing first.", "care for each other's feelings.", "bring trust back.", "express it more gently.", "look for a solution together.", "leave more emotional safety.", "make today a little better.", "come close again."];
+
+    const state = {
+      lesson: Number(localStorage.getItem("mlosLesson") || new Date().getDate()) % lessons.length,
+      completions: JSON.parse(localStorage.getItem("mlosCompletions") || "{}"),
+      diagnosis: JSON.parse(localStorage.getItem("mlosDiagnosis") || "{}"),
+      checks: JSON.parse(localStorage.getItem("mlosChecks") || "{}")
+    };
+
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+    const todayKey = new Date().toISOString().slice(0,10);
+
+    function esc(text) {
+      return String(text || "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+
+    function speakEnglish(text) {
+      if (!("speechSynthesis" in window)) {
+        toast("這個瀏覽器不支援英文朗讀");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.rate = 0.86;
+      utterance.pitch = 1;
+      const voices = window.speechSynthesis.getVoices();
+      const voice = voices.find(v => /^en[-_]/i.test(v.lang) && /female|samantha|jenny|aria|zira/i.test(v.name)) || voices.find(v => /^en[-_]/i.test(v.lang));
+      if (voice) utterance.voice = voice;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakButton(text) {
+      return `<button class="speak" type="button" data-speak="${esc(text)}" title="播放英文">${icons.volume}</button>`;
+    }
+
+    function bilingual(zh, en) {
+      return `<div class="bilingual"><div class="en-line"><span>${esc(en)}</span>${speakButton(en)}</div><div class="zh-line">${esc(zh)}</div></div>`;
+    }
+
+    function toast(text) {
+      const node = $("#toast");
+      node.textContent = text;
+      node.classList.add("show");
+      setTimeout(() => node.classList.remove("show"), 1800);
+    }
+
+    function setButtonLabels() {
+      $("#resetDay").innerHTML = icons.refresh + "<span>換一句</span>";
+      $("#completeDaily").innerHTML = icons.check + "<span>完成今日</span>";
+      $("#saveDiagnosis").innerHTML = icons.check + "<span>儲存診斷</span>";
+      $("#coachSave").innerHTML = icons.check + "<span>儲存反思</span>";
+      $("#makeRepair").innerHTML = icons.play + "<span>產生修復句</span>";
+      document.querySelector('[data-go="daily"]').innerHTML = icons.play + "<span>開始今日更新</span>";
+      document.querySelector('[data-go="dashboard"]').innerHTML = icons.dashboard + "<span>查看 Dashboard</span>";
+    }
+
+    function renderNav() {
+      $("#nav").innerHTML = navItems.map(([id, label]) => `<button class="nav-btn ${id === "home" ? "active" : ""}" data-go="${id}" type="button">${icons[id]}<span>${label}</span></button>`).join("");
+      $$("[data-go]").forEach(btn => btn.addEventListener("click", () => go(btn.dataset.go)));
+    }
+
+    function go(id) {
+      $$(".section").forEach(s => s.classList.toggle("active", s.id === id));
+      $$(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.go === id));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderDaily() {
+      const lesson = lessons[state.lesson];
+      $("#dailyTabs").innerHTML = lessons.map((l, i) => `<button class="tab ${i === state.lesson ? "active" : ""}" data-lesson="${i}" type="button">${l.title}</button>`).join("");
+      $$(".tab").forEach(tab => tab.addEventListener("click", () => {
+        state.lesson = Number(tab.dataset.lesson);
+        localStorage.setItem("mlosLesson", state.lesson);
+        renderDaily();
+        renderDashboard();
+      }));
+
+      $("#lessonPanel").innerHTML = `
+        <h3 class="lesson-title"><span class="pill">今日主題</span>${lesson.title}</h3>
+        <div class="grid">
+          ${moduleCard("本質 Essence", lesson.essence, lessonEnglish[state.lesson].essence)}
+          ${moduleCard("為什麼會這樣 Why", lesson.why, lessonEnglish[state.lesson].why)}
+          ${moduleCard("常見錯誤說法 Low-quality sentence", lesson.wrong, lessonEnglish[state.lesson].wrong)}
+          ${moduleCard("高品質說法 High-quality sentence", lesson.better, lessonEnglish[state.lesson].better)}
+          ${moduleCard("內在語言更新 Inner language update", lesson.inner, lessonEnglish[state.lesson].inner)}
+          ${moduleCard("外在說話更新 Spoken language update", lesson.outer, lessonEnglish[state.lesson].outer)}
+          ${moduleCard("人生教練 Life coach", "先看見真正需要，再選擇能建立信任的說法。", "See the real need first, then choose words that build trust.")}
+          ${moduleCard("今日任務 Today's task", lesson.task, lessonEnglish[state.lesson].task)}
+          ${moduleCard("七天挑戰 Seven-day challenge", lesson.challenge, lessonEnglish[state.lesson].challenge)}
+          ${moduleCard("金句 Quote", lesson.quote, lessonEnglish[state.lesson].quote)}
+        </div>`;
+
+      const p = innerPairs[state.lesson % innerPairs.length];
+      const o = outerPairs[state.lesson % outerPairs.length];
+      $("#innerLow").textContent = p[0];
+      $("#innerHigh").innerHTML = bilingual(p[1], p[2]);
+      $("#outerLow").textContent = o[0];
+      $("#outerHigh").innerHTML = bilingual(o[1], o[2]);
+
+      $("#coupleChecklist").innerHTML = dailyChecks.map((item, i) => checkHtml(`daily-${i}`, item)).join("");
+      bindChecks();
+      bindSpeakButtons();
+    }
+
+    function moduleCard(title, zh, en) {
+      return `<div class="panel card span-6"><strong>${esc(title)}</strong>${bilingual(zh, en)}</div>`;
+    }
+
+    function checkHtml(id, text) {
+      const checked = state.checks[id] ? "checked" : "";
+      return `<label class="check"><input type="checkbox" data-check="${id}" ${checked}><span>${text}</span></label>`;
+    }
+
+    function bindChecks() {
+      $$("[data-check]").forEach(input => input.addEventListener("change", () => {
+        state.checks[input.dataset.check] = input.checked;
+        localStorage.setItem("mlosChecks", JSON.stringify(state.checks));
+        renderDashboard();
+      }));
+    }
+
+    function bindSpeakButtons() {
+      $$("[data-speak]").forEach(btn => {
+        btn.onclick = () => speakEnglish(btn.dataset.speak);
+      });
+    }
+
+    function renderDiagnosis() {
+      $("#diagnosisList").innerHTML = diagnosis.map(name => {
+        const value = state.diagnosis[name] || 6;
+        return `<label class="scale"><span>${name}</span><input type="range" min="1" max="10" value="${value}" data-diag="${name}"><strong>${value}</strong></label>`;
+      }).join("");
+      $$("[data-diag]").forEach(input => input.addEventListener("input", () => {
+        input.nextElementSibling.textContent = input.value;
+        updateAdvice();
+      }));
+      updateAdvice();
+    }
+
+    function updateAdvice() {
+      const rows = $$("[data-diag]").map(i => [i.dataset.diag, Number(i.value)]).sort((a,b) => a[1] - b[1]);
+      const low = rows[0] || ["安全感", 6];
+      $("#diagnosisAdvice").textContent = `今天先更新「${low[0]}」。不要一次修全部，只做一個會讓關係更安全的小行動。`;
+    }
+
+    function renderCoach() {
+      $("#coachQuestions").innerHTML = coachQs.map((q, i) => {
+        const key = `coach-${todayKey}-${i}`;
+        return `<label data-title="${q}"><textarea data-coach="${key}" placeholder="寫下一句真實但不傷人的回答">${localStorage.getItem(key) || ""}</textarea></label>`;
+      }).join("");
+    }
+
+    function renderRepair() {
+      $("#repairSteps").innerHTML = repairStepsData.map((item, i) => checkHtml(`repair-${i}`, item)).join("");
+      bindChecks();
+    }
+
+    function buildLibrary() {
+      const entries = [];
+      libraryCategories.forEach(([key, label, labelEn]) => {
+        for (let i = 0; i < 100; i++) {
+          const phrase = stems[key][i % stems[key].length] + endings[(i + key.length) % endings.length];
+          const phraseEn = englishStems[key][i % englishStems[key].length] + englishEndings[(i + key.length) % englishEndings.length];
+          const low = outerPairs[i % outerPairs.length][0];
+          const lowEn = outerPairs[i % outerPairs.length][2];
+          entries.push({ id: `${key}-${i + 1}`, key, label, labelEn, low, lowEn, high: phrase, highEn: phraseEn });
+        }
+      });
+      return entries;
+    }
+
+    const library = buildLibrary();
+
+    function renderLibrary() {
+      $("#categoryFilter").innerHTML = `<option value="all">全部分類</option>` + libraryCategories.map(([key, label]) => `<option value="${key}">${label}</option>`).join("");
+      $("#searchBox").addEventListener("input", updateLibrary);
+      $("#categoryFilter").addEventListener("change", updateLibrary);
+      updateLibrary();
+    }
+
+    function updateLibrary() {
+      const q = ($("#searchBox").value || "").trim();
+      const cat = $("#categoryFilter").value || "all";
+      const query = q.toLowerCase();
+      const list = library.filter(e => (cat === "all" || e.key === cat) && (!q || `${e.label}${e.labelEn}${e.low}${e.lowEn}${e.high}${e.highEn}`.toLowerCase().includes(query))).slice(0, 120);
+      $("#libraryList").innerHTML = list.map(e => `
+        <article class="entry">
+          <b>${esc(e.label)} ${esc(e.labelEn)} #${e.id.split("-")[1]}</b>
+          <span class="muted">低維：${e.low}</span>
+          <span class="muted">Low-quality: ${esc(e.lowEn)}</span>
+          <span>高品質：${esc(e.high)}</span>
+          <div class="en-line"><span>${esc(e.highEn)}</span>${speakButton(e.highEn)}</div>
+        </article>`).join("");
+      bindSpeakButtons();
+    }
+
+    function renderChallenges() {
+      $("#sevenChallenge").innerHTML = seven.map((item, i) => checkHtml(`seven-${i}`, item)).join("");
+      $("#monthGrid").innerHTML = Array.from({length: 30}, (_, i) => `<div class="day ${state.checks[`month-${i}`] ? "done" : ""}" data-month="${i}">${i + 1}</div>`).join("");
+      $$("#monthGrid .day").forEach(day => day.addEventListener("click", () => {
+        const key = `month-${day.dataset.month}`;
+        state.checks[key] = !state.checks[key];
+        localStorage.setItem("mlosChecks", JSON.stringify(state.checks));
+        renderChallenges();
+        renderDashboard();
+      }));
+      bindChecks();
+    }
+
+    function renderDashboard() {
+      const dailyTotal = dailyChecks.length;
+      const dailyDone = dailyChecks.filter((_, i) => state.checks[`daily-${i}`]).length;
+      $("#dailyRate").textContent = Math.round((dailyDone / dailyTotal) * 100) + "%";
+      $("#streak").textContent = Object.keys(state.completions).length;
+      $("#quoteText").innerHTML = bilingual(lessons[state.lesson].quote, lessonEnglish[state.lesson].quote);
+      const avg = Math.round(skills.reduce((sum, s, i) => sum + skillValue(i), 0) / skills.length);
+      $("#avgSkill").textContent = avg;
+      $("#skillTree").innerHTML = skills.map((s, i) => {
+        const v = skillValue(i);
+        return `<div class="skill-row"><strong>${s}</strong><div class="bar" style="--value:${v}%"><i></i></div><span>${v}</span></div>`;
+      }).join("");
+      $("#weekGrid").innerHTML = Array.from({length: 7}, (_, i) => {
+        const d = new Date();
+        d.setDate(d.getDate() - (6 - i));
+        const key = d.toISOString().slice(0,10);
+        return `<div class="day ${state.completions[key] ? "done" : ""}">${d.getDate()}</div>`;
+      }).join("");
+      bindSpeakButtons();
+    }
+
+    function skillValue(i) {
+      const checked = Object.values(state.checks).filter(Boolean).length;
+      const base = 34 + ((i * 7 + state.lesson * 9) % 36);
+      const lift = Math.min(28, checked * 2);
+      return Math.min(100, base + lift);
+    }
+
+    function bindActions() {
+      $("#resetDay").addEventListener("click", () => {
+        state.lesson = (state.lesson + 1) % lessons.length;
+        localStorage.setItem("mlosLesson", state.lesson);
+        renderDaily();
+        renderDashboard();
+        toast("已換成新的今日練習");
+      });
+
+      $("#completeDaily").addEventListener("click", () => {
+        state.completions[todayKey] = true;
+        localStorage.setItem("mlosCompletions", JSON.stringify(state.completions));
+        renderDashboard();
+        toast("今日婚姻語言已更新");
+      });
+
+      $("#saveDiagnosis").addEventListener("click", () => {
+        $$("[data-diag]").forEach(input => state.diagnosis[input.dataset.diag] = Number(input.value));
+        localStorage.setItem("mlosDiagnosis", JSON.stringify(state.diagnosis));
+        toast("診斷已儲存");
+      });
+
+      $("#coachSave").addEventListener("click", () => {
+        $$("[data-coach]").forEach(t => localStorage.setItem(t.dataset.coach, t.value));
+        toast("今日反思已儲存");
+      });
+
+      $("#makeRepair").addEventListener("click", () => {
+        const topic = $("#repairTopic").value.trim() || "剛剛那件事";
+        const need = $("#repairNeed").value.trim() || "更多理解與安全感";
+        $("#repairOutput").textContent = `關於「${topic}」，我想先把關係放在前面。我真正需要的是「${need}」。我願意重新說一次，也想聽聽你的感受。`;
+      });
+    }
+
+    function boot() {
+      $("#todayLabel").textContent = new Intl.DateTimeFormat("zh-Hant", { dateStyle: "full" }).format(new Date());
+      setButtonLabels();
+      renderNav();
+      renderDaily();
+      renderDiagnosis();
+      renderCoach();
+      renderRepair();
+      renderLibrary();
+      renderChallenges();
+      renderDashboard();
+      bindActions();
+    }
+
+    boot();
+  </script>
+
+<!-- LifeOS 臉書圖文 v2 -->
+<style>
+#lfbOpen{position:fixed;right:16px;bottom:16px;z-index:2147483000;font:600 16px/1 system-ui,"Microsoft JhengHei",sans-serif;min-height:48px;padding:0 20px;border:0;border-radius:24px;background:#1f5f4c;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+#lfb{position:fixed;inset:0;z-index:2147483001;display:none;background:rgba(10,20,16,.55)}
+#lfb.on{display:block}
+#lfb *{box-sizing:border-box}
+#lfb .lfb-box{position:absolute;inset:16px;max-width:1100px;margin:auto;background:#fffdf8;color:#1d2b26;border-radius:14px;display:flex;flex-direction:column;overflow:hidden;font:17px/1.85 system-ui,"Microsoft JhengHei",sans-serif;text-align:left}
+#lfb .lfb-head{display:flex;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid #e3e6df;flex-wrap:wrap}
+#lfb .lfb-head b{font-size:17px;margin-right:auto}
+#lfb input{flex:1 1 220px;min-height:44px;padding:8px 12px;border:1px solid #cfd8d0;border-radius:8px;font:inherit;font-size:15px;background:#fff;color:#1d2b26}
+#lfb .nosearch input{visibility:hidden}
+#lfb button{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border-radius:8px;border:1px solid #1f5f4c;background:#fff;color:#1f5f4c;cursor:pointer;line-height:1.3}
+#lfb button.pri{background:#1f5f4c;color:#fff}
+#lfb .lfb-tabs{display:flex;gap:6px;padding:8px 16px;border-bottom:1px solid #e3e6df;overflow-x:auto}
+#lfb .lfb-tabs button{flex:0 0 auto;border-color:#cfd8d0;color:#1d2b26}
+#lfb .lfb-tabs button[aria-selected=true]{background:#1f5f4c;border-color:#1f5f4c;color:#fff;font-weight:600}
+#lfb .lfb-main{flex:1;min-height:0;overflow:hidden;display:flex}
+#lfb .lfb-pane{flex:1;min-width:0;overflow:auto;padding:18px 22px 28px}
+#lfb .lfb-pp{display:grid;grid-template-columns:220px 1fr;flex:1;min-height:0}
+#lfb .lfb-list{overflow:auto;border-right:1px solid #e3e6df;padding:8px}
+#lfb .lfb-list button{display:block;width:100%;text-align:left;margin-bottom:6px;border-color:#e3e6df;color:#1d2b26;font-size:14px}
+#lfb .lfb-list button.cur{border-color:#1f5f4c;background:#e8f1ec;font-weight:600}
+#lfb .fb{max-width:680px;background:#fff;border:1px solid #e3e6df;border-radius:12px;padding:16px 18px;margin-bottom:14px}
+#lfb .fb-h{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+#lfb .fb-h .av{width:42px;height:42px;border-radius:50%;background:#1f5f4c;color:#fff;display:grid;place-items:center;font-weight:700;flex:0 0 42px}
+#lfb .fb-h b{display:block;font-size:15px;line-height:1.4}
+#lfb .fb-h small{display:block;color:#6a7a72;font-size:12px;line-height:1.4}
+#lfb .fb p{margin:0 0 14px}
+#lfb .fb-tags{color:#1f5f4c;font-size:15px}
+#lfb .lfb-q{background:#f3f7f1;border-left:4px solid #1f5f4c;border-radius:6px;padding:10px 14px;margin:0 0 10px}
+#lfb .lfb-q.act{background:#fbf5e8;border-left-color:#a86a12}
+#lfb .lfb-q small{display:block;font-size:12px;font-weight:700;color:#1f5f4c;letter-spacing:1px}
+#lfb .lfb-q.act small{color:#a86a12}
+#lfb .lfb-q b{display:block;font-size:17px;line-height:1.7}
+#lfb .lfb-q i{display:block;font-style:normal;color:#4b5a53;font-size:15px;line-height:1.6;font-family:Georgia,"Times New Roman",serif}
+#lfb .lfb-act{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 14px}
+#lfb .lfb-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+#lfb .lfb-card{border:1px solid #e3e6df;border-radius:10px;padding:8px;background:#fff}
+#lfb .lfb-card img{display:block;width:100%;height:auto;border-radius:6px}
+#lfb .lfb-card div{display:flex;gap:6px;margin-top:8px}
+#lfb .lfb-card button{flex:1;font-size:14px;padding:4px 8px}
+#lfb .lfb-svg{overflow-x:auto;border:1px solid #e3e6df;border-radius:10px;background:#fffdf8}
+#lfb .lfb-svg svg{display:block;width:100%;height:auto;min-width:860px}
+#lfb .lfb-fw svg{min-width:0;max-width:860px;margin:auto}
+#lfb table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;line-height:1.6}
+#lfb th,#lfb td{border:1px solid #dfe5de;padding:8px 10px;vertical-align:top;text-align:left}
+#lfb th{background:#e8f1ec;color:#17352b;position:sticky;top:0}
+#lfb td:first-child{white-space:nowrap;font-weight:700;color:#1f5f4c}
+#lfb .lfb-tw{overflow-x:auto}
+#lfb h3{font-size:20px;margin:0 0 4px;color:#17352b}
+#lfb .lfb-note{color:#6a7a72;font-size:14px;margin:0 0 12px}
+#lfb .lfb-st{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#17352b;color:#fff;font-size:14px;padding:6px 14px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none}
+#lfb .lfb-st.on{opacity:1}
+@media(max-width:720px){#lfb .lfb-box{inset:0;border-radius:0}#lfb .lfb-pp{grid-template-columns:1fr;grid-template-rows:auto 1fr}#lfb .lfb-list{display:flex;gap:6px;overflow-x:auto;border-right:0;border-bottom:1px solid #e3e6df}#lfb .lfb-list button{flex:0 0 auto;width:auto;margin:0}#lfb .lfb-pane{padding:14px 16px}}
+</style>
+<button id="lfbOpen" type="button" aria-haspopup="dialog">臉書圖文</button>
+<div id="lfb" role="dialog" aria-modal="true" aria-label="臉書圖文">
+<div class="lfb-box">
+<div class="lfb-head" id="lfbHead"><b>臉書圖文｜婚姻語言操作系統｜Marriage Language OS</b><input type="search" id="lfbQ" placeholder="搜尋…" aria-label="搜尋"><button type="button" id="lfbClose">關閉</button></div>
+<div class="lfb-tabs" role="tablist" id="lfbTabs"><button type="button" role="tab" data-t="post">臉書貼文</button><button type="button" role="tab" data-t="card">30 金句圖卡</button><button type="button" role="tab" data-t="mind">心智圖</button><button type="button" role="tab" data-t="fw">框架圖</button><button type="button" role="tab" data-t="tab">機制表</button></div>
+<div class="lfb-main" id="lfbMain"></div>
+<div class="lfb-st" id="lfbSt" role="status"></div>
+</div></div>
+<script>
+(function(){
+var D={"name": "婚姻語言操作系統｜Marriage Language OS", "fw": {"title": "婚姻語言操作系統｜每日更新的五步", "steps": [["每日三分鐘", "更新內在語言、外在語言，再做一個行動"], ["關係診斷", "不評誰對誰錯，看見今天最需要更新的地方"], ["回話前先停", "固定八步，問：這句話是修復還是傷害？"], ["三段式修復", "衝突後用修復句，讓愛重新有呼吸"], ["七天挑戰到三十天養成", "讓好的說話習慣留下來"]]}, "q30": [["婚姻不是一次決定好的，而是每一天都在被重新創造。", "A marriage isn't decided once; it's recreated every day."], ["每天睡前，各自說一句感謝和一句欣賞。", "Each night before bed, share one thank-you and one appreciation."], ["你在心裡怎麼說對方，最後就會怎麼對待對方。", "How you talk about your partner in your mind becomes how you treat them."], ["把一句心裡的負面語言，換成一句更寬容的話。", "Replace one negative inner sentence about your partner with a kinder one."], ["不是評分誰對誰錯，而是看見最需要更新的地方。", "Don't score who's right; see what most needs renewing."], ["各自替六個面向打分數，一起找出最低的那一項。", "Each score the six areas, and find the lowest one together."], ["開口之前問一句：這句話是修復，還是傷害？", "Before speaking, ask: will this repair or hurt?"], ["想回嘴時，先在心裡走一遍那八個問題。", "When you want to snap back, walk through the eight questions first."], ["修復不是低頭，是讓愛重新有呼吸。", "Repair isn't giving in; it lets love breathe again."], ["用一句修復句，為一個小摩擦先開口。", "Open with one repair sentence for a small conflict."], ["很多婚姻的問題，不是愛不夠，而是詞彙不夠。", "Many marriage problems aren't a lack of love, but a lack of words."], ["從語言資料庫挑三句，每天對伴侶說一句。", "Pick three phrases from the library and say one to your partner each day."], ["七天重新看見彼此，三十天讓好習慣留下來。", "Seven days to see each other anew; thirty days to make it last."], ["把七天挑戰寫在冰箱上，每天完成一個。", "Write the seven-day challenge on the fridge and complete one each day."], ["幸福的婚姻，是每天說對的話。", "A happy marriage is saying the right words daily."], ["你心裡怎麼說對方，就會怎麼對待對方。", "How you speak of your spouse inside shapes how you treat them."], ["不評對錯，只看需要更新的地方。", "Don't judge right or wrong; see what needs updating."], ["想回嘴前先問：這是修復還是傷害？", "Before talking back, ask: repair or harm?"], ["修復不是低頭，是讓愛重新呼吸。", "Repair isn't surrender; it lets love breathe again."], ["修復的能力，比不吵架更重要。", "The ability to repair matters more than never fighting."], ["在每個情境說對話，是一種能力。", "Saying the right thing in each moment is a skill."], ["七天重新看見彼此。", "Seven days to see each other again."], ["三十天，讓好習慣留下來。", "Thirty days to make good habits stay."], ["一句謝謝，勝過十句道理。", "One thank-you beats ten lectures."], ["先聽完，再回話。", "Listen fully before you respond."], ["說「我感覺」，不說「你總是」。", "Say \"I feel,\" not \"you always.\""], ["婚姻的語言，可以重新學習。", "The language of marriage can be relearned."], ["每天三分鐘，關係就會不一樣。", "Three minutes a day changes a relationship."], ["溫柔的話，是最好的保養。", "Gentle words are the best maintenance."], ["愛需要被說出來，也需要被做出來。", "Love needs to be spoken and shown."]], "posts": [{"page": "Dashboard｜幸福婚姻公式與核心能力樹", "tags": "#婚姻語言 #幸福婚姻公式 #核心能力樹 #LifeOS", "s": ["結婚二十年的那對夫妻，在朋友眼中是模範夫妻。有人問他們祕訣是什麼，太太想了想說：「其實我們吵過很多次架，差一點就離婚。後來我們做了一件事：每天晚上，各自對對方說一句感謝，和一句欣賞。剛開始很尷尬，像在背台詞。可是說了一年之後，我們發現，彼此說話的方式變了，家裡的空氣也變了。」", "如果婚姻的幸福靠的是遇到對的人，為什麼那麼多當初很相愛的人，後來會走散？如果愛是一種感覺，為什麼有些人每天在一起，卻越來越感覺不到愛？婚姻裡最重要的，到底是我們有多愛對方，還是我們每天，用什麼樣的語言對待對方？", "這個 APP 寫著一條幸福婚姻的公式：幸福婚姻，等於安全感、尊重、理解、合作、信任、修復，以及持續更新，這幾件事相乘。它也整理了一棵核心能力樹：傾聽力、理解力、尊重力、耐心、同理心、情緒管理、表達能力、合作能力、修復能力，和幸福能力。這些能力，都不是天生的，而是可以在每天的語言裡，一點一點練出來的。它也說清楚：這不是教人吵贏，也不是教人控制對方。", "靠感覺經營婚姻的人說：「我們之間已經沒有感覺了。」靠語言經營婚姻的人說：「我們今天說了幾句讓對方安心的話？」一個等待愛的感覺自己回來，一個用每天的語言，把愛重新找回來；一個把婚姻交給運氣，一個把婚姻當成每天的練習。", "一句感謝，是一份看見；一句欣賞，是一份肯定；一句鼓勵，是一份支持；一次擁抱，是一份安全；一次傾聽，是一份尊重；一次合作，是一份信任；一次原諒，是一份修復。這個 APP 列出的每日小練習，每一個都很小，卻都在悄悄地，替婚姻存下一點點的溫暖。", "我們以為婚姻的大問題，需要很大的改變才能解決；其實很多婚姻的改變，是從一句很小的話開始的。最深的翻轉是：婚姻不是一次就決定好的，而是每一天都在被重新創造。你今天說的那一句話，就是你們明天關係的樣子。好的語言，就是最溫柔的修繕。", "這週，和伴侶一起做一個小小的約定：每天晚上睡前，各自對對方說一句感謝，和一句欣賞。不用很長，像是「謝謝你今天幫我倒垃圾」「我很欣賞你對孩子的耐心」就好。第一天，你們可能會笑場；第三天，開始有一點感動；一個月後，你們會發現，原來好好說話，就能讓家裡變得這麼不一樣。", "一棟房子要住得長久，需要每天打掃、每年修繕；婚姻也是一樣，它需要的不是一次大裝修，而是每天的一點點照顧。願你們每天都用好的語言，替你們的家擦一擦窗；願你們在一句又一句的感謝裡，重新看見彼此；願你們的家，一年比一年更溫暖。"], "q": [["婚姻不是一次決定好的，而是每一天都在被重新創造。", "A marriage isn't decided once; it's recreated every day."], ["每天睡前，各自說一句感謝和一句欣賞。", "Each night before bed, share one thank-you and one appreciation."]], "m": ["幸福的婚姻，不是找到對的人，而是每天說對的話", "婚姻不是一次就決定好的，而是每一天都在被重新創造。", "和伴侶一起做一個小小的約定：每天晚上睡前，各自對對方說一句感謝，和一句欣賞。"]}, {"page": "每日三分鐘更新｜內在語言 × 外在語言 × 一個行動", "tags": "#每日三分鐘 #內在語言 #高品質說話 #LifeOS", "s": ["每次先生晚回家，她心裡第一句話都是：「他根本不在乎這個家。」這句話在心裡說久了，她開口的語氣就越來越冷，先生回家時也越來越不想說話。有一天，她試著換一句心裡的話：「他可能今天工作很累，也很想早點回家。」同樣是晚回家，那天她開門時說的是：「回來啦，累不累？」先生愣了一下，然後很久沒有那麼溫柔地，抱了她一下。", "如果我們只注意自己說出口的話，會不會忽略了，真正影響我們的，是心裡那些沒說出口的話？如果我們在心裡一直用負面的方式想著對方，說出來的話，還能溫柔嗎？婚姻裡的很多衝突，是從說出口的那一刻開始的，還是更早，就從心裡的那一句話開始了？", "這個 APP 的每日更新，只要三分鐘，更新三件事：一句內在語言、一句外在語言、一個行動。內在語言，是你在心裡怎麼想對方；外在語言，是你開口怎麼對對方說；行動，是你今天要為這段關係做的一件小事。它把低維的內在語言，升級成高維的內在語言；把低維的說話，升級成高品質的說話。", "低維的內在語言說：「他就是不在乎我。」高維的內在語言說：「他可能也很累，我想知道他今天過得怎麼樣。」低維的說話說：「你又這麼晚！」高品質的說話說：「今天很晚喔，還好嗎？」一個在心裡先判了刑，一個在心裡先留了一扇門；一個開口就是攻擊，一個開口就是關心。", "把「他總是這樣」換成「他今天這樣，可能有原因」；把「她根本不懂我」換成「我還沒有讓她知道我的需要」；把「你為什麼又……」換成「我注意到……，你還好嗎？」；把「隨便你」換成「我想聽聽你的想法」；把「算了」換成「我們晚一點再好好談」。每一句更新，都是一次小小的修繕。", "我們以為改善婚姻，要先改變對方；其實很多時候，是先改變自己心裡的那一句話。最深的翻轉是：你在心裡怎麼說對方，最後就會怎麼對待對方；而對方感受到的，往往不是你說了什麼，而是你心裡是怎麼看他的。內在語言更新了，外在語言自然就會跟著改變。", "這週，每天花三分鐘，做一次婚姻語言更新：寫下一句你最近常在心裡對伴侶說的負面語言，替它換一句更寬容的內在語言；再想一句今天可以對他說的高品質的話；最後決定一個小行動，例如替他倒一杯水。第一天，你可能覺得很刻意；一週後，你會發現，自己看伴侶的眼神，變得柔軟了許多。", "同一扇窗，如果玻璃上沾滿了灰塵，看出去的風景就是灰的；擦乾淨了，外面其實一直陽光燦爛。願你每天都花三分鐘，擦一擦心裡的那扇窗；願你看見伴侶身上，那些被灰塵遮住的好；願你們之間，每天都多一點清澈，多一點陽光。"], "q": [["你在心裡怎麼說對方，最後就會怎麼對待對方。", "How you talk about your partner in your mind becomes how you treat them."], ["把一句心裡的負面語言，換成一句更寬容的話。", "Replace one negative inner sentence about your partner with a kinder one."]], "m": ["你在心裡怎麼說對方，最後就會怎麼對待對方", "你在心裡怎麼說對方，最後就會怎麼對待對方。", "每天花三分鐘，做一次婚姻語言更新。"]}, {"page": "關係診斷｜六大診斷", "tags": "#關係診斷 #安全感尊重理解 #合作信任修復 #LifeOS", "s": ["他們每次吵架，都在爭誰對誰錯：「是你先不尊重我！」「明明是你先不理我！」吵到最後，誰都沒有贏，兩個人都很累。後來他們一起做了這個 APP 的關係診斷，不是替對方打分數，而是各自替這段關係，在六個面向上打分數。結果他們都在同一個地方打了最低分：修復。他們才發現，問題不是誰比較壞，而是他們從來沒有學會，吵完之後要怎麼和好。", "如果我們一直在爭誰對誰錯，關係會因此變好嗎？如果每一次衝突都在找誰該負責，我們有沒有可能，錯過了真正需要被照顧的地方？一段關係出了問題，我們要找的，是一個該被責怪的人，還是一個需要被修補的地方？", "這個 APP 的關係診斷，看的是六個面向：安全感、尊重、理解、合作、信任和修復。它說：不是評分誰對誰錯，而是看見今天最需要更新的地方。安全感，是在對方面前能不能放心說話；尊重，是有沒有被當成一個平等的人；理解，是有沒有被聽懂；合作，是能不能一起分擔生活；信任，是說到能不能做到；修復，是吵完之後能不能和好。", "找對錯的診斷說：「是你的問題。」找節點的診斷說：「我們在修復這一項，都打了最低分。」一個讓兩個人站在對立面，一個讓兩個人站在同一邊；一個在吵架裡越吵越遠，一個在診斷裡越看越清楚；一個想要贏，一個想要一起變好。", "如果安全感低，先建立一個不批評、不打斷的對話時間；如果尊重低，先停止在別人面前說對方的不好；如果理解低，先練習用對方的話重述一次；如果合作低，先一起寫下家務分工；如果信任低，先從一個小承諾開始兌現；如果修復低，先學會說一句「剛剛是我不好，我們重新談好嗎？」", "我們以為好的關係，是每一項都很高分；其實好的關係，是知道自己哪一項最低，並且願意一起努力。最深的翻轉是：當你們一起看著同一份診斷，你們就不再是彼此的對手，而是一起面對問題的隊友。不過也要記得：如果安全感長期很低，甚至感到被威脅或傷害，請優先保護自己，在台灣可以撥打 113 保護專線。", "這週，和伴侶各自做一次關係診斷，替六個面向從一到十打分數，不討論、不爭辯，只是各自寫下來。然後交換看看，找出你們都覺得最低的那一項，一起決定一個小小的改善行動。第一次交換，你們可能會有點緊張；可是當你們發現，彼此其實都想讓這段關係變好，那份緊張，就會變成一種很溫暖的默契。", "兩個人一起照顧一座花園，與其爭論是誰忘了澆水，不如一起蹲下來看看，哪一株花最需要照顧。願你們不再在關係裡找罪人；願你們一起找到那株最需要被照顧的花；願你們的花園，在兩個人的手裡，越來越茂盛。"], "q": [["不是評分誰對誰錯，而是看見最需要更新的地方。", "Don't score who's right; see what most needs renewing."], ["各自替六個面向打分數，一起找出最低的那一項。", "Each score the six areas, and find the lowest one together."]], "m": ["不是評分誰對誰錯，而是看見今天最需要更新的地方", "當你們一起看著同一份診斷，你們就不再是彼此的對手，而是一起面對問題的隊友。", "和伴侶各自做一次關係診斷，替六個面向從一到十打分數，不討論、不爭辯，只是各自寫下來。"]}, {"page": "人生教練｜固定八步，不急著回話", "tags": "#人生教練 #八個問題 #不急著回話 #LifeOS", "s": ["太太又在抱怨他不幫忙做家事。他心裡一股火冒上來，一句很難聽的話已經到了嘴邊。可是他想起了這個 APP 的八個問題，先在心裡問了一遍：真正發生了什麼？她說我不幫忙。哪些是事實？我這週確實只洗過一次碗。哪些只是猜測？我以為她在故意找我麻煩。我真正需要什麼？被肯定我其實也很累。她真正需要什麼？有人一起分擔。問到第六題，他把那句難聽的話吞了回去。", "如果我們在情緒最激動的時候馬上回話，那些話，真的是我們想說的嗎？如果每一次衝突都是一說出口就後悔，為什麼我們還是一次又一次地這樣做？在想回嘴和真正開口之間，有沒有一段很短的時間，可以讓我們選擇一條不一樣的路？", "這個 APP 的人生教練，有固定的八個步驟，提醒你不急著回話，先把事實、猜測、需要與修復的方向分開。八個問題是：真正發生了什麼？哪些是事實？哪些只是我的猜測？我現在真正需要什麼？對方真正需要什麼？我現在說這句話，是修復還是傷害？如果今天是最後一天相處，我還會這樣說嗎？換一句能建立信任的說法。", "急著回話的人說：「你每次都只會抱怨！」走過八步的人說：「你最近真的很累吧，我們來看看家事可以怎麼分。」一個讓情緒替自己說話，一個讓理解替自己說話；一個說完更生氣，一個說完更靠近；一個在衝突裡選擇贏，一個在衝突裡選擇修復。", "分開事實和猜測，你就少了一半的怒氣；問自己真正需要什麼，你就知道要說什麼；問對方真正需要什麼，你就看見了對方；問這句話是修復還是傷害，你就有機會換一句話；問如果今天是最後一天，你就想起，你們之間最重要的是什麼。八個問題，像八個台階，帶你從衝動，走到理解。", "我們以為吵架的時候，最重要的是把道理講清楚；其實吵架的時候，最重要的是不要說出一句會讓自己後悔的話。最深的翻轉是：那一秒鐘的停頓，比一百句道理更有力量。當你願意在開口之前，先問自己一句「這是修復還是傷害」，你已經替你們的關係，擋下了一次不必要的傷。", "這週，把八個問題抄在手機的備忘錄裡。下一次你想回嘴的時候，先離開一下，打開備忘錄，一題一題地回答，就算只回答前三題也好。然後再回去，用新的那一句話開口。第一次，你可能只來得及問一兩題；練習幾次之後，你會發現，這八個問題會自己在心裡跑一遍，而你的話，也越來越溫柔了。", "射出去的箭收不回來，說出口的話也是。好在，在拉弓和放手之間，永遠有一個可以停下來的瞬間。願你在每一次想射出那支箭的時候，都記得停一下；願你在那一秒裡，選擇放下弓，伸出手；願你們之間，少一點傷口，多一點擁抱。"], "q": [["開口之前問一句：這句話是修復，還是傷害？", "Before speaking, ask: will this repair or hurt?"], ["想回嘴時，先在心裡走一遍那八個問題。", "When you want to snap back, walk through the eight questions first."]], "m": ["想回嘴的那一秒，先問自己：這句話，是修復還是傷害？", "那一秒鐘的停頓，比一百句道理更有力量。", "把八個問題抄在手機的備忘錄裡。"]}, {"page": "衝突修復 OS｜三段式修復與修復句產生器", "tags": "#衝突修復 #修復句 #從輸贏到修復 #LifeOS", "s": ["那天吵完架，兩個人冷戰了三天。她很想和好，可是不知道怎麼開口，總覺得先開口就是認輸；他也很想和好，卻怕一開口又吵起來。三天裡，家裡安靜得可怕，孩子也不敢大聲說話。第四天早上，她終於鼓起勇氣說了一句：「我想把我們的關係放在前面，我們重新談談好嗎？」他愣了一下，眼眶一紅，說：「好，我也很想。」", "如果我們都很想和好，為什麼總是沒有人願意先開口？如果先說對不起就是輸了，那這場沒有贏家的戰爭，要打到什麼時候？傷害如果沒有被修復，會不會慢慢地，沉澱成一道誰也跨不過去的牆？", "這個 APP 的衝突修復 OS，目標是把衝突從「輸贏模式」，切換成「修復模式」。它說：傷害若沒有修復，會沉澱成防衛；修復，讓關係重新有路。它有一個修復句產生器，幫你找到開口的第一句話，例如：「我想把關係放在前面，讓我們……」「我們先停一下，再……」「這件事我想用修復的方式……」「我願意先做我的部分……」「我們不要卡在輸贏，先……」", "輸贏模式說：「我沒有錯，為什麼要我先道歉？」修復模式說：「我不需要先證明誰對，我只想讓我們重新靠近。」一個把和好當成認輸，一個把和好當成勇氣；一個讓冷戰一天一天地延長，一個讓修復從一句話開始；一個在乎面子，一個在乎彼此。", "一句「剛剛我太大聲了」，修復了語氣；一句「我知道你也很累」，修復了理解；一句「我願意先做我的部分」，修復了責任；一句「我們不要卡在輸贏」，修復了方向；一句「我還是很在乎你」，修復了愛。這個 APP 說：修復不是低頭，是讓愛重新有呼吸。", "我們以為先開口的人是輸家，其實先開口的人，往往是最愛這段關係的人。最深的翻轉是：修復的能力，比不吵架更重要。所有長久的關係都會有衝突，差別只在於，有沒有人願意在衝突之後，先伸出手。那一隻手，不是投降，而是邀請。若衝突中有暴力、威脅或長期的羞辱，那已經不只是溝通的問題，請優先保護自己的安全。", "這週，如果你們有一個還沒處理完的小摩擦，試著用一句修復句開口。可以從 APP 的句型開始，例如：「我想把我們的關係放在前面，我們重新談談好嗎？」也可以練習一次三十秒的修復：說出你看見的，說出你的感受，說出你願意做的。第一次開口，你的心會跳得很快；可是話說出口之後，你會感覺到，空氣好像又重新開始流動了。", "冬天結了冰的河，看起來好像不會再流動了；可是只要一點點陽光，冰就會慢慢融化，河水又開始唱歌。願你們之間的每一次冷戰，都等得到那一點陽光；願你有勇氣，成為先融化的那一個；願你們的愛，在一次次的修復裡，一直都有呼吸。"], "q": [["修復不是低頭，是讓愛重新有呼吸。", "Repair isn't giving in; it lets love breathe again."], ["用一句修復句，為一個小摩擦先開口。", "Open with one repair sentence for a small conflict."]], "m": ["修復不是低頭，是讓愛重新有呼吸", "修復的能力，比不吵架更重要。", "如果你們有一個還沒處理完的小摩擦，試著用一句修復句開口。"]}, {"page": "夫妻語言資料庫｜10 大分類 × 1000 組語言", "tags": "#夫妻語言資料庫 #欣賞鼓勵感謝 #道歉修復傾聽 #LifeOS", "s": ["他很愛太太，可是不太會說話。太太難過的時候，他只會說「別想太多」；太太生氣的時候，他只會說「好啦好啦」；太太完成一件很不容易的事，他只會說「不錯啊」。太太常常覺得，他好像不在乎。後來他翻開這個 APP 的語言資料庫，第一次發現：原來欣賞可以這樣說，鼓勵可以這樣說，道歉可以這樣說。他不是不愛，他只是一直缺少，可以表達愛的語言。", "如果愛是一種心意，為什麼有那麼多人明明很愛，對方卻感受不到？如果我們在心裡很在乎，為什麼說出口的話，卻總是那麼乾、那麼冷？我們缺的，真的是愛嗎？還是我們缺少的，是一個能把愛好好送到對方心裡的語言？", "這個 APP 的夫妻語言資料庫，分成十大類：欣賞語言、鼓勵語言、感謝語言、道歉語言、修復語言、衝突語言、傾聽語言、理解語言、教育孩子的語言，以及幸福家庭的語言。每一類有一百組固定的句子，總共一千組，全部在本機運作，不需要任何 AI。它讓每一個不太會說話的人，都能找到一句，剛好能說出心意的話。", "不會表達的人說：「你知道我很愛你啊。」會表達的人說：「我很欣賞你今天在孩子面前，那麼有耐心。」不會表達的人說：「別想太多。」會表達的人說：「聽起來你今天真的很辛苦，要不要跟我說說？」一個讓愛停在心裡，一個讓愛被聽見；一個讓對方猜，一個讓對方確定。", "欣賞，是看見對方做得好的地方；鼓勵，是在對方困難的時候說「我相信你」；感謝，是不把對方的付出當成理所當然；道歉，是承認自己的錯並想辦法彌補；傾聽，是放下手機，好好聽完；理解，是說出「我懂你為什麼會這樣覺得」。每一種語言，都是一把打開對方心門的鑰匙。", "我們以為愛是本能，不需要學習；其實愛的語言，就像任何一種語言，都需要練習。最深的翻轉是：很多婚姻的問題，不是愛不夠，而是詞彙不夠。當你多學會一句欣賞的話、一句道歉的話、一句傾聽的話，你們之間就多了一條，可以讓愛通過的路。", "這週，從十大分類裡選一類你最不擅長的，例如欣賞或道歉，從資料庫裡挑三句，抄在便利貼上。每天找一個機會，用其中一句對伴侶說。說的時候可能會不好意思，可以笑著說「我在練習」。一週後，你會發現，那三句話慢慢變成了你自己的話；而對方臉上的表情，也慢慢變得柔軟了。", "一份禮物再珍貴，如果沒有包好、沒有送出去，對方也永遠收不到。愛的語言，就是那一層包裝紙和那一次親手遞出。願你學會用很多種語言，包裝你的愛；願你每一天都親手把它送到對方手上；願你們在一句又一句的好話裡，越來越確定，自己被好好地愛著。"], "q": [["很多婚姻的問題，不是愛不夠，而是詞彙不夠。", "Many marriage problems aren't a lack of love, but a lack of words."], ["從語言資料庫挑三句，每天對伴侶說一句。", "Pick three phrases from the library and say one to your partner each day."]], "m": ["會說愛的人很多，會在每個情境說對話的人很少", "很多婚姻的問題，不是愛不夠，而是詞彙不夠。", "從十大分類裡選一類你最不擅長的，例如欣賞或道歉，從資料庫裡挑三句，抄在便利貼上。"]}, {"page": "七天挑戰 × 三十天養成", "tags": "#七天挑戰 #三十天養成 #婚姻練習 #LifeOS", "s": ["他們決定一起做這個 APP 的七天挑戰。第一天，稱讚對方一次，兩個人都笑場了；第二天，感謝對方一件小事，太太說謝謝先生每天早上幫她泡咖啡；第三天，傾聽三分鐘不打斷，先生才發現，自己以前總是聽不到一分鐘就插嘴；第四天，主動分擔一件家務；第五天，說出一個真正的需要；第六天，完成一次衝突修復；第七天，一起回顧這週的進步。七天結束，太太說：「我好像重新認識了你一次。」", "如果婚姻需要經營，為什麼我們很少真的安排時間，好好練習？如果我們都希望關係變好，為什麼總是等到出問題了，才想到要努力？有沒有一種方式，能讓我們在平常的日子裡，就一點一點地，讓彼此更靠近？", "這個 APP 設計了一個七天挑戰，和一個三十天養成。七天挑戰的內容是：稱讚對方一次、感謝對方一件小事、傾聽三分鐘不打斷、主動分擔一件家務、說出一個真正的需要、完成一次衝突修復、一起回顧這週的進步。七天，讓你們重新看見彼此；三十天，讓這些好的習慣，慢慢留下來，變成你們家的日常。", "等待改變的夫妻說：「等我們比較有空，再好好經營感情。」一起練習的夫妻說：「我們這七天，每天做一件小事。」一個把關係放在最後，一個把關係排進每一天；一個等出問題才修，一個在平常就保養；一個讓感情慢慢褪色，一個讓感情慢慢加溫。", "第一天的稱讚，讓對方知道自己被看見；第二天的感謝，讓付出不再是理所當然；第三天的傾聽，讓對方知道自己被重視；第四天的分擔，讓生活不再只有一個人扛；第五天的需要，讓對方不必再猜；第六天的修復，讓衝突不再是終點；第七天的回顧，讓你們看見，原來彼此都在努力。", "我們以為好的婚姻，是不需要努力的；其實好的婚姻，是兩個人都願意持續地努力。最深的翻轉是：讓關係變好的，往往不是一次很大的浪漫，而是很多個小小的、每天都做的練習。七天可以讓你們重新開始，三十天可以讓這個開始，長成一個新的習慣。", "這週，邀請伴侶一起做七天挑戰，把七個任務寫在冰箱上，每天完成一個就打一個勾。不需要做得完美，只要每天都做。七天結束後，一起坐下來聊聊：哪一天最難？哪一天最感動？然後決定，要不要接著挑戰三十天。第一天，你們可能會覺得有點彆扭；可是到了第七天，你們會很慶幸，自己有一起開始。", "一盆植物不會因為一天澆了很多水就長得特別好，它需要的是每天一點點的水，和每天一點點的陽光。願你們的婚姻，也有每天一點點的照顧；願你們在七天裡重新看見彼此，在三十天裡養成新的習慣；願你們的家，像一盆被細心照顧的植物，一年四季，都開著花。"], "q": [["七天重新看見彼此，三十天讓好習慣留下來。", "Seven days to see each other anew; thirty days to make it last."], ["把七天挑戰寫在冰箱上，每天完成一個。", "Write the seven-day challenge on the fridge and complete one each day."]], "m": ["七天，讓你們重新看見彼此；三十天，讓好的習慣留下來", "讓關係變好的，往往不是一次很大的浪漫，而是很多個小小的、每天都做的練習。", "邀請伴侶一起做七天挑戰，把七個任務寫在冰箱上，每天完成一個就打一個勾。"]}]},P=D.posts,tab='post',cur=0,cards=null;
+var F='"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif';
+var QL=[['心靈雞湯｜Soul Soup',''],['激勵｜Motivation','act']];
+var NUM='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
+function g(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function n(i){return NUM.charAt(i)||('('+(i+1)+')')}
+function ttl(p){return p.short||p.page}
+var mc=document.createElement('canvas').getContext('2d');
+function wrap(t,font,w){mc.font=font;var tk=String(t).match(/[A-Za-z0-9%'’.,\-]+|\s+|./g)||[],L=[],s='';
+  tk.forEach(function(k){var x=s+k;if(s&&mc.measureText(x).width>w&&!/^\s+$/.test(k)){L.push(s.trim());s=k.replace(/^\s+/,'')}else s=x});
+  if(s.trim())L.push(s.trim());return L}
+function toast(m){var st=g('lfbSt');st.textContent=m;st.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){st.classList.remove('on')},2200)}
+function copy(t,ok){function fall(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();toast(r?ok:'無法自動複製，請手動選取')}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast(ok)},fall);else fall()}
+function dl(url,name){var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function q(){return g('lfbQ').value.trim().toLowerCase()}
+function hit(s){var k=q();return !k||String(s).toLowerCase().indexOf(k)>=0}
+/* 臉書貼文 */
+function ptext(p){return p.s.join('\n\n')+'\n\n'+p.q.map(function(x,k){return '【'+QL[k][0]+'】\n'+x[0]+'\n'+x[1]}).join('\n\n')+'\n\n'+p.tags}
+function post(){
+  var L=P.map(function(p,i){return hit(ptext(p)+p.page)?'<button type="button" data-i="'+i+'" class="'+(i===cur?'cur':'')+'">'+(i+1)+'. '+esc(ttl(p))+'</button>':''}).join('')||'<p style="padding:8px;font-size:14px">沒有符合的貼文</p>';
+  var p=P[cur];
+  g('lfbMain').innerHTML='<div class="lfb-pp"><nav class="lfb-list" aria-label="貼文">'+L+'</nav><div class="lfb-pane" id="lfbPane"><div class="fb"><div class="fb-h"><span class="av">L</span><div><b>LifeOS｜'+esc(D.name)+'</b><small>第 '+(cur+1)+' / '+P.length+' 篇 · '+esc(p.page)+' · 約 '+p.s.join('').replace(/\s/g,'').length+' 字</small></div></div>'+p.s.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+p.q.map(function(x,k){return '<div class="lfb-q '+QL[k][1]+'"><small>'+QL[k][0]+'</small><b>'+esc(x[0])+'</b><i lang="en">'+esc(x[1])+'</i></div>'}).join('')+'<div class="fb-tags">'+esc(p.tags)+'</div></div><div class="lfb-act"><button type="button" class="pri" data-a="cp">複製貼文</button></div><p class="lfb-note">文中情境為示例。</p></div></div>';
+}
+/* 30 金句圖卡 */
+var PAL=[['#1f5f4c','#ffffff','#bfe0cf'],['#7a3e12','#fffaf2','#f0cfae'],['#23395d','#f7f9ff','#c4d2f0'],['#5b2a4f','#fff7fb','#e8c3dc'],['#3d5a1e','#fbfff5','#d3e6bf']];
+function card(i,x){var c=document.createElement('canvas');c.width=c.height=1080;var t=c.getContext('2d'),p=PAL[i%5];
+  t.fillStyle=p[0];t.fillRect(0,0,1080,1080);t.strokeStyle=p[2];t.lineWidth=3;t.strokeRect(56,56,968,968);
+  t.fillStyle=p[2];t.textAlign='left';t.font='600 30px '+F;t.fillText('LifeOS 雙語金句  '+(i<9?'0':'')+(i+1)+' / 30',104,140);
+  t.font='700 150px Georgia,serif';t.globalAlpha=.25;t.fillText('\u201C',90,300);t.globalAlpha=1;
+  var zf='700 64px '+F,ef='italic 38px Georgia,"Times New Roman",serif',z=wrap(x[0],zf,840),e=wrap(x[1],ef,840);
+  var h=z.length*94+44+e.length*54,y=(1080-h)/2+64;t.textAlign='center';
+  t.fillStyle=p[1];t.font=zf;z.forEach(function(l){t.fillText(l,540,y);y+=94});y+=10;
+  t.fillStyle=p[2];t.fillRect(490,y-30,100,3);y+=40;t.font=ef;e.forEach(function(l){t.fillText(l,540,y);y+=54});
+  t.font='28px '+F;t.fillText(D.name,540,968);return c.toDataURL('image/png')}
+function cardsView(){if(!cards)cards=D.q30.map(function(x,i){return card(i,x)});
+  g('lfbMain').innerHTML='<div class="lfb-pane"><h3>30 張雙語金句圖卡</h3><p class="lfb-note">每張 1080×1080，可直接下載貼到臉書、IG 或 LINE。</p><div class="lfb-act"><button type="button" class="pri" data-a="qall">全部金句複製到 LINE</button></div><div class="lfb-cards">'+D.q30.map(function(x,i){return hit(x[0]+x[1])?'<div class="lfb-card"><img src="'+cards[i]+'" alt="'+esc(x[0])+' '+esc(x[1])+'"><div><button type="button" data-a="qdl" data-i="'+i+'">下載圖</button><button type="button" data-a="qcp" data-i="'+i+'">複製文字</button></div></div>':''}).join('')+'</div></div>';}
+function qall(){return '✨ 30 句雙語金句｜'+D.name+'\n\n'+D.q30.map(function(x,i){return (i+1)+'. '+x[0]+'\n   '+x[1]}).join('\n\n')}
+/* 心智圖 */
+function svgEl(W,H,body){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" font-family=\''+F+'\'><rect width="'+W+'" height="'+H+'" fill="#fffdf8"/>'+body+'</svg>'}
+function txt(L,x,y,lh,attr){return L.map(function(l,k){return '<text x="'+x+'" y="'+(y+k*lh)+'" '+attr+'>'+esc(l)+'</text>'}).join('')}
+function mind(){var bw=330,gap=16,W=1240;
+  var N=P.map(function(p,i){var t=wrap((i+1)+'. '+ttl(p),'700 16px '+F,bw-28),c=wrap(p.m[0],'15px '+F,bw-28);return{t:t,c:c,h:22+t.length*22+c.length*21+8}});
+  var R=N.slice(0,Math.ceil(N.length/2)),Lf=N.slice(Math.ceil(N.length/2));
+  function ch(a){return a.reduce(function(s,x){return s+x.h+gap},0)-gap}
+  var H=Math.max(ch(R),ch(Lf),160)+60,cx=W/2,cy=H/2,o='';
+  function place(a,x,sd){var y=(H-ch(a))/2;a.forEach(function(d){d.x=x;d.y=y;d.sd=sd;y+=d.h+gap})}
+  place(R,W-30-bw,1);place(Lf,30,0);
+  N.forEach(function(d){var ex=d.sd?d.x:d.x+bw,ey=d.y+d.h/2,sx=d.sd?cx+125:cx-125,m=(sx+ex)/2;o+='<path d="M'+sx+' '+cy+' C'+m+' '+cy+' '+m+' '+ey+' '+ex+' '+ey+'" fill="none" stroke="#9cbfae" stroke-width="2"/>'});
+  var ct=wrap(D.name,'700 21px '+F,220),hh=ct.length*30+34;
+  o+='<rect x="'+(cx-125)+'" y="'+(cy-hh/2)+'" width="250" height="'+hh+'" rx="18" fill="#1f5f4c"/>'+txt(ct,cx,cy-hh/2+40,30,'text-anchor="middle" font-size="21" font-weight="700" fill="#fff"');
+  N.forEach(function(d){o+='<rect x="'+d.x+'" y="'+d.y+'" width="'+bw+'" height="'+d.h+'" rx="10" fill="#fff" stroke="#9cbfae"/>'+txt(d.t,d.x+14,d.y+26,22,'font-size="16" font-weight="700" fill="#17352b"')+txt(d.c,d.x+14,d.y+30+d.t.length*22,21,'font-size="15" fill="#4b5a53"')});
+  return svgEl(W,H,o)}
+function mindText(){return '🧠 心智圖｜'+D.name+'\n\n'+P.map(function(p,i){return n(i)+' '+ttl(p)+'\n　└ '+p.m[0]}).join('\n\n')}
+/* 框架圖 */
+function fw(){var W=860,o='',y=96,S=D.fw.steps;var tt=wrap(D.fw.title,'700 24px '+F,760);
+  o+=txt(tt,W/2,44,32,'text-anchor="middle" font-size="24" font-weight="700" fill="#17352b"');y=44+tt.length*32+16;
+  S.forEach(function(s,i){var d=wrap(s[1],'16px '+F,620),h=Math.max(70,44+d.length*23);
+    o+='<rect x="60" y="'+y+'" width="740" height="'+h+'" rx="12" fill="'+(i%2?'#fff':'#f3f7f1')+'" stroke="#9cbfae"/><circle cx="104" cy="'+(y+h/2)+'" r="22" fill="#1f5f4c"/><text x="104" y="'+(y+h/2+7)+'" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">'+(i+1)+'</text>'+txt([s[0]],148,y+32,24,'font-size="18" font-weight="700" fill="#17352b"')+txt(d,148,y+58,23,'font-size="16" fill="#4b5a53"');
+    y+=h;if(i<S.length-1){o+='<path d="M430 '+(y+6)+' L430 '+(y+24)+' M420 '+(y+15)+' L430 '+(y+26)+' L440 '+(y+15)+'" stroke="#1f5f4c" stroke-width="3" fill="none"/>';y+=32}});
+  return svgEl(W,y+30,o)}
+function fwText(){return '🧩 框架圖｜'+D.fw.title+'\n\n'+D.fw.steps.map(function(s,i){return n(i)+' '+s[0]+'\n　'+s[1]}).join('\n　↓\n')}
+function svgView(kind){var isM=kind==='mind';
+  g('lfbMain').innerHTML='<div class="lfb-pane"><h3>'+(isM?'心智圖':'框架圖')+'</h3><p class="lfb-note">'+(isM?'中心是本 APP，每一支是一篇貼文的核心機制。':'本 APP 的核心框架，由上而下依序進行。')+'</p><div class="lfb-act"><button type="button" class="pri" data-a="'+kind+'Line">複製到 LINE</button><button type="button" data-a="'+kind+'Png">下載圖片</button></div><div class="lfb-svg '+(isM?'':'lfb-fw')+'" id="lfbSvg">'+(isM?mind():fw())+'</div></div>'}
+function svgPng(name){var s=g('lfbSvg').querySelector('svg'),v=s.viewBox.baseVal,img=new Image();
+  img.onload=function(){var c=document.createElement('canvas');c.width=v.width*2;c.height=v.height*2;var t=c.getContext('2d');t.drawImage(img,0,0,c.width,c.height);try{dl(c.toDataURL('image/png'),name)}catch(e){toast('此瀏覽器無法轉成圖片，請改用截圖')}};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(s))}
+/* 機制表 */
+var TH=['篇','主題','核心機制','認知翻轉','今日行動'];
+function tabView(){g('lfbMain').innerHTML='<div class="lfb-pane"><h3>每篇機制表</h3><p class="lfb-note">一頁看完每篇貼文的機制；按「複製到 LINE」會整理成適合 LINE 閱讀的文字。</p><div class="lfb-act"><button type="button" class="pri" data-a="tabLine">複製到 LINE</button></div><div class="lfb-tw"><table><thead><tr>'+TH.map(function(h){return '<th scope="col">'+h+'</th>'}).join('')+'</tr></thead><tbody>'+P.map(function(p,i){return hit(p.page+p.m.join(''))?'<tr><td>'+(i+1)+'</td><td>'+esc(ttl(p))+'</td><td>'+esc(p.m[0])+'</td><td>'+esc(p.m[1])+'</td><td>'+esc(p.m[2])+'</td></tr>':''}).join('')+'</tbody></table></div></div>'}
+function tabText(){return '📋 每篇機制表｜'+D.name+'\n━━━━━━━━━━\n'+P.map(function(p,i){return n(i)+' '+ttl(p)+'\n・核心機制：'+p.m[0]+'\n・認知翻轉：'+p.m[1]+'\n・今日行動：'+p.m[2]}).join('\n\n')}
+function render(){
+  [].forEach.call(g('lfbTabs').children,function(b){b.setAttribute('aria-selected',b.getAttribute('data-t')===tab)});
+  g('lfbHead').classList.toggle('nosearch',tab==='mind'||tab==='fw');
+  if(tab==='post')post();else if(tab==='card')cardsView();else if(tab==='mind'||tab==='fw')svgView(tab);else tabView();
+}
+g('lfbOpen').onclick=function(){g('lfb').classList.add('on');render();g('lfbQ').focus()};
+g('lfbClose').onclick=function(){g('lfb').classList.remove('on');g('lfbOpen').focus()};
+g('lfbTabs').onclick=function(e){var b=e.target.closest('[data-t]');if(b){tab=b.getAttribute('data-t');render()}};
+g('lfb').addEventListener('click',function(e){
+  if(e.target===g('lfb'))return g('lfbClose').onclick();
+  var b=e.target.closest&&e.target.closest('button');if(!b)return;
+  var a=b.getAttribute('data-a'),i=+b.getAttribute('data-i');
+  if(!a&&b.hasAttribute('data-i')){cur=i;post();var pn=g('lfbPane');if(pn)pn.scrollTop=0;return}
+  if(a==='cp')copy(ptext(P[cur]),'已複製，可直接貼到臉書');
+  if(a==='qall')copy(qall(),'已複製 30 句，可貼到 LINE');
+  if(a==='qcp')copy(D.q30[i][0]+'\n'+D.q30[i][1],'已複製金句');
+  if(a==='qdl')dl(cards[i],D.name+'_金句'+(i+1)+'.png');
+  if(a==='mindLine')copy(mindText(),'已複製心智圖，可貼到 LINE');
+  if(a==='fwLine')copy(fwText(),'已複製框架圖，可貼到 LINE');
+  if(a==='tabLine')copy(tabText(),'已複製機制表，可貼到 LINE');
+  if(a==='mindPng')svgPng(D.name+'_心智圖.png');
+  if(a==='fwPng')svgPng(D.name+'_框架圖.png');
+});
+g('lfbQ').addEventListener('input',function(){if(tab==='post'||tab==='card'||tab==='tab')render()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&g('lfb').classList.contains('on'))g('lfbClose').onclick()});
+})();
+</script>
+</body>
+</html>

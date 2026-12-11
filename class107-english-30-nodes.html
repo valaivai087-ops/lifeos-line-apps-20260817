@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>107班英文30節點</title>
+<style>
+:root{--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--acc:#2563eb;--bg:#f6f7fb}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:16px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 14px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1000px;margin:0 auto}
+h1{font-size:18px;margin:0 8px 0 0;white-space:nowrap}
+#q{flex:1;min-width:200px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+select,button{font:inherit;font-size:14px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer}
+label{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:4px;white-space:nowrap}
+#rate{width:80px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:8px;max-width:1000px;margin-left:auto;margin-right:auto}
+.tabs button{border:none;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 10px;white-space:nowrap;color:var(--mut)}
+.tabs button.on{color:var(--acc);border-bottom-color:var(--acc);font-weight:700}
+main{max-width:1000px;margin:0 auto;padding:10px 14px 60px}
+#info{color:var(--mut);font-size:14px;margin:6px 0}
+.tab>h2{font-size:20px;margin:18px 0 4px;color:var(--acc)}
+.sec>h3{font-size:16px;margin:18px 0 6px;padding:6px 10px;background:#e0e7ff;border-radius:8px}
+.item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;position:relative}
+.item.card{padding:12px 14px}
+.item h4{margin:0 34px 6px 0;font-size:16px}
+.ln{margin:4px 0}
+.chip{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:6px;padding:0 7px;margin:0 6px 2px 0;font-size:14px;font-weight:600}
+.ln.tip .chip{background:#fef3c7;color:#92400e}
+.ans{background:#f0fdf4;border-left:3px solid #16a34a;padding:4px 10px;margin:4px 0;border-radius:4px}
+.ans.hid{filter:blur(6px);cursor:pointer;user-select:none}
+.en{color:#1d4ed8;cursor:pointer;border-bottom:1px dotted #93c5fd}
+.en:hover{background:#dbeafe}
+.en.say{background:#fde68a}
+.spk{position:absolute;top:6px;right:6px;border:none;background:none;font-size:18px;padding:2px 4px}
+.item:not(.card) .ln{padding-right:28px}
+.empty{color:var(--mut);text-align:center;padding:40px}
+@media(max-width:600px){h1{width:100%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="row">
+  <h1>107班英文30節點</h1>
+  <input id="q" type="search" placeholder="搜尋：中文、英文、題型、關鍵字…">
+  <select id="node"><option value="">全部節點</option></select>
+ </div>
+ <div class="row" style="margin-top:6px">
+  <label><input type="checkbox" id="hide">練習模式（遮答案，點一下看）</label>
+  <label>發音<select id="voice"></select></label>
+  <label>語速<input type="range" id="rate" min="0.5" max="1.3" step="0.1" value="0.9"><span id="rv">0.9</span></label>
+  <button id="stop">⏹ 停止</button>
+ </div>
+ <div class="tabs" id="tabs"></div>
+</header>
+<main>
+ <div id="info">點任何<span class="en">blue English text</span>即可發音；🔊 朗讀整張卡的英文。</div>
+ <div id="app"></div>
+</main>
+
+<script type="text/plain" id="src">
+@@ 三層觀念｜90條
+## 本體層｜同一個英文卡點，有三個地方可以改
+核心信念是學生認定的事，例如「閱讀看到生字，這題就沒救了」。
+學習劇本是卡點一出現就反覆上演的動作，例如「遇到生字 → 停下查字 → 忘記前文 → 題組寫不完」。
+預測模板是學生對結果的估計，例如「先跳過生字，我就一定會答錯」。
+三組共用同一套編號。第09條從「怎麼看生字」接到「實際怎麼讀」，最後用一題沒做過的文章驗證。
+## 第一組｜30個核心信念：學生該更新哪些英文學習觀
+01｜英文能力｜舊「我天生沒有英文細胞」→ 新「英文有多項能力，我能先找到目前最拖分的一項。」
+02｜分數意義｜舊「這次分數低，我的實力就到這裡」→ 新「分數是這次的結果，錯題分布能告訴我下週先練什麼。」
+03｜學習時間｜舊「讀得久，進步就會多」→ 新「我用隔天能提取多少、能做對幾題來檢查讀書時間花得值不值。」
+04｜錯題價值｜舊「訂正就是抄下正解」→ 新「訂正要找出當時哪個判斷出錯，才能改下一次的選法。」
+05｜單字掌握｜舊「看到英文認得中文，就算會了」→ 新「在陌生句子辨義、需要時用得出來，才是我要練的能力。」
+06｜複習時機｜舊「背完一輪就可以往下走」→ 新「隔一段時間主動回想，才能知道哪些字真的留下來。」
+07｜一字多義｜舊「一個字有一個固定中文」→ 新「這個字在句中的意思，要連詞性、搭配和前後文一起看。」
+08｜搭配用法｜舊「我知道單字意思，就能自己湊句子」→ 新「我也要學這個字通常跟誰一起出現。」
+09｜閱讀生字｜舊「生字不懂，整題就不會」→ 新「有些字可以先留白，我用上下文判斷它是否影響答案。」
+10｜長句理解｜舊「長句要從第一個字一路翻完」→ 新「我可以先抓主詞、主要動詞和主幹，再回頭處理修飾語。」
+11｜文法用途｜舊「文法是名詞與規則背誦」→ 新「文法幫我看出誰做了什麼、資訊如何連接，以及一句話哪裡需要修。」
+12｜克漏字範圍｜舊「看空格前後兩個字就夠了」→ 新「我先判斷這格考詞性、搭配、句意，還是上下文關係。」
+13｜文意選填｜舊「中文意思最像的放進去就好」→ 新「能填進句型、和鄰近詞搭配，也符合全文意思，才值得選。」
+14｜篇章結構｜舊「邏輯靠讀起來順」→ 新「我可以用代名詞、轉折、因果和段落功能找到接續線索。」
+15｜閱讀定位｜舊「每題都從頭重讀才穩」→ 新「我能用題幹與段落路標縮小範圍，再核對原文。」
+16｜主旨判斷｜舊「最有印象的例子就是主旨」→ 新「主旨要能涵蓋主要段落，例子用來服務那個重點。」
+17｜推論尺度｜舊「現實中有道理，就能當答案」→ 新「閱讀推論要用原文支持，推到證據允許的地方就停。」
+18｜選項陷阱｜舊「選項出現原文單字，通常就是正解」→ 新「我比的是意思，特別留意主客體、程度、範圍與因果。」
+19｜混合題與圖表｜舊「圖表看懂就能直接填」→ 新「我也要確認它和文章的關係、題目指定的範圍與作答格式。」
+20｜考場時間｜舊「每題都想透再往下」→ 新「我能先拿有把握的分，把耗時題標記後回頭。」
+21｜猜題策略｜舊「不會就靠語感或選最長」→ 新「我能先排除與題幹或原文明顯不符的選項，再決定。」
+22｜中譯英｜舊「中文每個字都要翻成英文」→ 新「先保住原意和句子骨架，再用我能掌握的英文表達。」
+23｜作文切題｜舊「寫很多就能彌補漏答」→ 新「題目每項要求都要有具體內容，篇幅才有作用。」
+24｜作文表達｜舊「難字多才容易高分」→ 新「詞用得準、句子清楚、理由有細節，會讓閱卷者更容易理解。」
+25｜作文組織｜舊「背好一篇模板，所有題目都能套」→ 新「我可以保留段落功能，再依題目更換立場、例子與細節。」
+26｜口說與課堂參與｜舊「要講得很流利才可以開口」→ 新「我能先用一句完整英文傳達意思，再依回饋修正。」
+27｜平時課程轉用｜舊「課本是段考的，學測要另外重學」→ 新「課文裡的詞塊、句型和段落功能，可以拿到新文章及新題目用。」
+28｜求助方式｜舊「我問老師『這題不會』就夠了」→ 新「說出我原本怎麼選、依據在哪，老師更能幫我找到卡點。」
+29｜AI使用｜舊「AI幫我改完，我就學會了」→ 新「我能解釋修改原因，並在另一個題目自己寫出來，才有學會的證據。」
+30｜準備節奏｜舊「等有一整晚，才能開始準備學測」→ 新「每天做一個可完成的練習，每週用新題檢查一次，就能持續調整。」
+## 第二組｜30個學習劇本：遇到卡點，當場換哪個動作
+01｜能力貼標籤｜一錯就說「我英文爛」→ 改成先圈出卡點屬於字彙、句構、篇章、作答或時間，再練其中一類。
+02｜看分數就收卷｜考卷一發只看總分 → 改成標出最常失分的兩類，各挑一道做二次作答。
+03｜讀書打卡｜計時結束就打勾 → 改成收書前用兩分鐘寫出今天學到的三項，隔天抽查。
+04｜答案搬運｜對完答案就抄解析 → 改成寫「我當時選＿＿，因為＿＿；漏看的是＿＿」，再做一題同型題。
+05｜熟悉感背字｜翻單字表反覆看 → 改成遮答案回想，再用目標字完成一個新句子。
+06｜隔天全重背｜忘了就整頁從頭讀 → 改成把答不出的字標記重測，熟字延後複習。
+07｜第一義硬套｜看到熟字立刻套常見中文 → 改成先圈詞性和搭配詞，再用候選字義重讀句子。
+08｜單字拼句｜作文要用某字，就直接按中文順序拼 → 改成先找一個課本或字典例句，保留搭配，替換成自己的內容。
+09｜生字停車｜遇到一個不懂就查手機 → 改成先畫記號，讀完這句和下一句，判斷這個字是否影響本題。
+10｜長句逐字翻｜一句讀三遍仍抓不到意思 → 改成先框子句、圈主要動詞、畫主詞，最後用一句中文說主幹。
+11｜文法猜名稱｜看到題目就想這是哪一課 → 改成先指出「這格缺什麼」「這個詞修飾誰」，再找適合的形式。
+12｜克漏字盲選｜看哪個選項最眼熟就填 → 改成先標每格考點，填完把該句和前後句一起讀一遍。
+13｜文意選填逐格卡死｜第一格沒把握就停住 → 改成先標詞性、填高把握格，最後用剩餘選項回查搭配與文意。
+14｜篇章只看順眼｜空格前一句看一眼就選 → 改成同時查看空格前後，核對代名詞的指涉對象和段落功能。
+15｜閱讀全篇重掃｜每看到一題就從第一段讀起 → 改成先標各段功能，用題幹線索定位，再找一句證據。
+16｜用例子代替主旨｜看到有趣的故事就選相同內容 → 改成各段各寫一個關鍵詞，再找能串起多數段落的選項。
+17｜用常理補故事｜看到推論題就加入個人經驗 → 改成寫出原文一句、能推出的一步，超出這一步的選項先放下。
+18｜熟字就勾｜選項和原文用同一個詞就選 → 改成把兩者各自用白話說一次，檢查主詞、程度與因果有沒有變。
+19｜漏讀混合題指令｜看懂文章就憑印象填 → 改成先框「填幾字、是否須用原文、對照哪個欄位」，答案寫完逐項核對。
+20｜卡題硬耗｜在同一題來回改三次還不走 → 改成考前設定跳題時間，到了就標記並前進，回頭優先處理已有線索的題。
+21｜盲猜後反悔｜在最後兩個選項憑感覺來回改 → 改成寫出排除或保留的一條理由，找到新證據才改答案。
+22｜中譯英逐詞硬翻｜卡在一個不會的字就停住 → 改成先寫出誰、做什麼、何時或為什麼，再用會的詞保住原意。
+23｜作文開寫太快｜看完第一句題目就開始寫 → 改成先勾出所有任務，每個任務寫一個要點，交卷前重新逐項勾選。
+24｜作文硬塞難字｜想用背過的難字卻不確定用法 → 改成先寫精準的熟悉詞，再看句子需要補哪個具體細節。
+25｜模板蓋住內容｜題目一換仍硬背原本那一篇 → 改成先寫每段要完成的事，再為這一題換一個貼題的例子。
+26｜課堂不開口｜Pairwork 時把話都交給同伴 → 改成自己先完成一句「觀點＋理由」，第二輪再加一個例子。
+27｜段考後把課本收起來｜考完就換下一課 → 改成從這課抽兩個搭配、一個句型，拿去答一題新的閱讀或寫作任務。
+28｜問答案就走｜私訊老師只貼題號 → 改成同時送出「我選的答案、我看的線索、我現在卡的兩個選項」。
+29｜AI一鍵重寫｜把作文交給AI後直接收下完整版 → 改成請AI指出最多三處問題，自己先改，再用新題重寫一段。
+30｜忙碌日整天歸零｜回家太晚就取消所有英文 → 改成保留10分鐘版本，做五張單字卡、一題錯因或三句寫作，擇一完成。
+## 第三組｜30個預測模板：先估結果，再用新題驗證
+01｜能力診斷｜舊估「我每一項都差」→ 先估哪一類最弱，再各做一小組字彙、句構和閱讀題，核對錯最多的是哪類。
+02｜失分集中度｜舊估「我一定全都要重學」→ 先猜最近兩份考卷哪兩類錯最多，再逐題標記，決定下週優先順序。
+03｜時間與成效｜舊估「讀一小時一定比讀半小時有效」→ 替兩次練習記時間，隔天做同難度小測，比較實際答對數。
+04｜錯題遷移｜舊估「原題訂正會了，同型就會」→ 先估隔天三題能對幾題，再用不同題幹測同一考點。
+05｜字義提取｜舊估「這10個字我全都會」→ 先寫預估答對數，再用10個陌生例句測上下文辨義。
+06｜記憶保留｜舊估「今天背得出，三天後也會」→ 先估三天後會記得幾個，第三天遮答案回想，重排忘得最快的字。
+07｜一字多義｜舊估「常見中文義每句都能通」→ 用同一單字的三個新例句，先預測哪些能套第一義，再核對例句用法。
+08｜搭配產出｜舊估「我看過這個搭配，作文就能用」→ 收起筆記，用同一搭配寫兩個不同情境，核對是否自然且符合原意。
+09｜生字影響｜舊估「文章有五個生字，我肯定少對五題」→ 限時做一篇，訂正時記哪幾個生字真正影響選項。
+10｜長句耗時｜舊估「每句都翻完比較快懂」→ 用兩個同難度長句試「逐字翻」與「先抓主幹」，比較用時與理解正確度。
+11｜句構辨識｜舊估「文法講義看懂了，我就會修句子」→ 用三個新句找主幹並修正一處錯誤，再核對原因。
+12｜克漏字線索｜舊估「我錯都是因為字彙不足」→ 先估文法、搭配與文意各錯幾題，再依解析標記真正漏掉的線索。
+13｜選填流程｜舊估「照空格順序填最穩」→ 用兩組相近難度題目比較順填與高把握先填，記錄時間與正確數。
+14｜篇章接續｜舊估「靠語感就能選到」→ 先選一次，再為每格補上可指認的前後文線索，核對哪些答案有證據。
+15｜閱讀定位效率｜舊估「從頭讀才找得到細節」→ 對兩組相近的細節題試重讀與定位，記每題時間及是否找到正確證據。
+16｜主旨覆蓋｜舊估「最鮮明的例子就是作者重點」→ 選前先估候選主旨能涵蓋幾段，再逐段核對。
+17｜推論可信度｜舊估「我覺得合理，所以機率很高」→ 先估把握度，再找原文證據，對答案後記下自己常在哪一步推太遠。
+18｜選項辨似｜舊估「有原文字眼的選項最可信」→ 在五道錯題標記選項有無重複原文詞，再找真正改變意思的詞。
+19｜混合題失分｜舊估「意思懂了就有分」→ 寫完先估失分會出在理解還是格式，再照題目指令核對字數、來源、拼字和答案範圍。
+20｜跳題效益｜舊估「先跳過，這些題就拿不到分」→ 做兩回計時練習，記跳過幾題、回頭拿回幾題，以及整份未答題數。
+21｜排除的效用｜舊估「不確定的題只能猜」→ 每次剩兩個選項先寫一條排除依據，累積10題檢查哪類依據最可靠。
+22｜翻譯完整度｜舊估「少翻一個難字，整句就不成立」→ 同一句各寫逐字版和主幹版，依原意完整、句構和用字分別檢查。
+23｜作文任務完成｜舊估「字數夠，我應該都有寫到」→ 完稿先自估題目各項要求的完成度，再請同伴指出每項對應的句子。
+24｜難字加分｜舊估「難字越多，表達分一定越高」→ 同段各寫精準熟詞版和進階字彙版，依用詞準確和可讀性比較。
+25｜模板適用｜舊估「熟練一套開頭，就能應付新題」→ 用兩道不同任務的題目，檢查每段是否回答該題要求、有沒有具體內容。
+26｜開口反應｜舊估「我講錯，同伴就聽不懂」→ 開口前先估對方能否重述你的意思，說完請同伴用一句話重述。
+27｜課本遷移｜舊估「課文句型只在本課會考」→ 每週從課文選一個句型，先預測能用到哪種新情境，再完成一題陌生中譯英。
+28｜提問效率｜舊估「老師說出正解，我下次就會」→ 帶著原先判斷去問，隔天做一道變式題，檢查能否自己指出線索。
+29｜AI修改遷移｜舊估「讀懂AI修改版，我以後就會寫」→ 記一項常犯錯誤，隔天關掉AI寫五句，數同一錯誤還出現幾次。
+30｜每週進步｜舊估「我讀了很多，模考應該立刻進步」→ 週初先估一個可測指標，例如「轉折題5題對4題」，週末用新題核對並調整下週練法。
+## 機制層 × 行動層｜107班可用的3分鐘 Exit Ticket
+今天卡在哪一關｜我在第＿＿項卡住，題目是＿＿，我原本用的線索是＿＿。
+下一題只改一個動作｜我先＿＿，再＿＿。例如先圈轉折詞，再判斷作者立場。
+先估再驗證｜我估下一組三題能對＿＿題。隔天實際對＿＿題，我高估或低估的地方是＿＿。
+班級回饋｜同一錯因集中出現，下堂課用一道新題示範。同樣的錯只出現在少數人，就用個別回饋或APP任務處理。
+學生看進步｜每週留下一個能在新題重現的成果，例如「陌生閱讀題能找到原文證據」「中譯英先寫得出主幹」「作文交卷前能找出有沒有漏答」。
+
+@@ 學測題型對照
+## 說明｜接在原本90條後面
+沿用原本01～30的編號。同一編號下的核心信念、學習劇本、預測模板，共用下面的題型對照。每條再補一個可直接出成課堂題、Exit Ticket 或 APP 任務的驗收動作。
+## 一｜官方試卷架構
+第壹部分｜選擇題62分：詞彙題、綜合測驗、文意選填、篇章結構、閱讀測驗。
+第貳部分｜混合題10分：一個題組內有兩種以上作答方式，例如選擇、填充或簡答。圖表判讀可放在這類題組或閱讀訓練中。
+第參部分｜非選擇題28分：中譯英8分，兩題各4分。英文作文20分。
+## 二｜依題型找訓練入口
+詞彙題｜05單字掌握、07一字多義、08搭配用法｜看陌生例句，依句意和搭配選字。
+綜合測驗（克漏字）｜08搭配用法、11文法用途、12克漏字範圍｜先判斷空格在考詞性、搭配、句意，還是前後文關係。
+文意選填｜07一字多義、08搭配用法、13文意選填｜用「詞性 → 搭配 → 段意」三次篩選。
+篇章結構｜14篇章結構、16主旨判斷｜同時讀空格前後，核對指涉、轉折與段落功能。
+閱讀測驗｜09閱讀生字、10長句理解、15閱讀定位、16主旨判斷、17推論尺度、18選項陷阱｜每題留下能支持答案的原文線索。
+混合題｜15閱讀定位、17推論尺度、19混合題與圖表｜先讀作答指令，再把資訊依規定轉成選項、填空或簡答。
+中譯英｜08搭配用法、10長句理解、11文法用途、22中譯英｜先寫出主幹，再補齊原意、時態與修飾語。
+英文作文｜23作文切題、24作文表達、25作文組織｜每項任務都能在文中指出對應句，理由再用具體細節展開。
+## 三｜30個節點逐條對照
+01｜英文能力｜全題型診斷｜用詞彙、句構、閱讀、寫作小任務各測一次，找出最常卡住的一項。
+02｜分數意義｜全題型｜按大題記下失分與主要錯因，找出一項最值得先補的能力。
+03｜學習時間｜全題型，優先用詞彙或閱讀驗收｜記投入時間，隔天用同難度新題檢查答對數。
+04｜錯題價值｜全題型｜原題寫出錯因，再做一道同考點新題，看錯法是否重現。
+05｜單字掌握｜主練詞彙題，延伸到文意選填｜在陌生句子辨義，說出讓你確定字義的前後文線索。
+06｜複習時機｜主練詞彙題，延伸到綜合測驗｜隔天遮住答案回想，第三天換成新句測同一批字。
+07｜一字多義｜主練詞彙題、文意選填｜同一字放進兩個新句，各說出詞性、搭配和句中意思。
+08｜搭配用法｜主練詞彙題、綜合測驗，延伸到中譯英與作文｜先從選項找出正確搭配，再用這組搭配寫一句自己的話。
+09｜閱讀生字｜主練閱讀測驗，延伸到混合題｜圈出生字、先讀完段落，訂正時指出哪個生字真的影響答案。
+10｜長句理解｜主練閱讀測驗，延伸到中譯英｜閱讀時圈主詞與主要動詞，翻譯時先自行寫出同類句子的主幹。
+11｜文法用途｜主練綜合測驗、中譯英｜看到空格或譯句，說明需要的詞性、動詞形式或修飾關係。
+12｜克漏字範圍｜綜合測驗｜每格選完都標一次「句內線索」或「跨句線索」，訂正時查哪類最常漏。
+13｜文意選填｜文意選填｜先標空格需要的詞性，再查搭配和段意，最後為一個易錯空格說出淘汰理由。
+14｜篇章結構｜篇章結構，延伸到閱讀測驗｜每個插入句找一個承接前文的線索，再找一個能接下文的線索。
+15｜閱讀定位｜閱讀測驗、混合題｜依題幹找到段落，畫出證據句，核對選項有沒有改變原文意思。
+16｜主旨判斷｜閱讀測驗，延伸到篇章結構｜每段寫一句話，再檢查候選主旨能連起哪幾段。
+17｜推論尺度｜閱讀測驗、混合題｜寫出「原文明說＿＿，所以可推出＿＿」，檢查中間是否多加了假設。
+18｜選項陷阱｜閱讀測驗，延伸到其他選擇題｜圈出錯誤選項中改變主體、範圍、程度或因果的那個詞。
+19｜混合題與圖表｜混合題、圖表閱讀｜先圈作答指令，再核對欄列、單位、比較範圍與答案形式。
+20｜考場時間｜全卷策略｜整回計時，記下超時題、留白題，以及回頭後拿回多少分。
+21｜猜題策略｜選擇題策略，尤其適合閱讀與綜合測驗｜剩兩個選項時寫出一條排除依據，累積紀錄找出最可靠的線索。
+22｜中譯英｜中譯英｜先完成主幹，再檢查時態、單複數、搭配，以及有沒有漏譯原意。
+23｜作文切題｜英文作文｜題目每項要求各打一個勾，並在文章裡指出實際完成它的句子。
+24｜作文表達｜英文作文，延伸到中譯英｜把一個模糊詞換成精準熟詞，再補一個讓讀者看得見的細節。
+25｜作文組織｜英文作文｜用同樣的段落規劃練兩道不同題目，逐題核對段落是否完成該題指定任務。
+26｜口說與課堂參與｜校內口說訓練，間接支援作文｜Pairwork 先口答「觀點＋理由＋例子」，再改寫成一段英文。
+27｜平時課程轉用｜詞彙題、綜合測驗、中譯英、英文作文｜每課抽一組詞塊和一個句型，放進新題確認能否轉用。
+28｜求助方式｜全題型訂正｜帶著「原選項、原線索、卡點」去問，隔天用新題自行指出證據。
+29｜AI使用｜主練中譯英、英文作文｜AI指出一種錯誤後，學生關掉AI寫五句，計算同類錯誤出現幾次。
+30｜準備節奏｜全題型週複盤｜週初選一種題型，預估新題正確數，週末核對並決定下週保留或改哪個動作。
+## 四｜107班／英文APP可共用的紀錄欄
+紀錄欄｜題型｜節點編號｜我漏看的線索｜下一題換什麼動作｜預估答對數｜實際答對數。
+填寫示範｜閱讀測驗｜18選項陷阱｜把原文的 some 看成選項的 all｜先圈範圍詞再選｜預估3題對2題｜實際3題對3題。
+同一種錯因連續出現，就排同考點的新題。能連續在新題用對方法，再換下一個節點。
+
+@@ 校內 vs 學測
+## 本體層｜校內課程、校內段考、學測，各在看什麼
+校內課程｜跟著課文與主題，練習理解、口說互動、讀寫表達，也能透過老師和同學的回饋修正。
+校內段考｜依各校公告範圍及命題方式，檢查學生是否掌握已教過的字彙、句型與閱讀能力，也可能加入新文章。
+學測英文｜以高中部定必修課程為測驗範圍，透過試卷評量詞彙與語法運用、閱讀理解、翻譯及寫作。學生要在考場獨立作答，把平時所學用在當場看到的材料上。
+## 結構層｜逐題型標出差異
+### 題型一｜詞彙題〔原節點05～08〕
+校內常複習本課單字、中文義、詞性與搭配。學測把字放進句子的語境。
+要多做的一步｜遮住中文，看到陌生例句仍能靠搭配和語意選字。
+### 題型二｜綜合測驗〔08、11、12〕
+校內常集中練本課句型或文法。學測把語法、搭配、句意與上下文線索放在同一篇文章。
+要多做的一步｜先辨認這一格需要哪一種線索，再選答案。
+### 題型三｜文意選填〔07、08、13〕
+校內可用本課字庫練填空。學測要從選項中找出同時合乎詞性、搭配與段落意思的字。
+要多做的一步｜遇到兩個中文意思都通的選項，再用句構和搭配區分。
+### 題型四｜篇章結構〔14、16〕
+校內可以逐段討論課文，老師往往已示範段落關係。學測要自己判斷缺句放在哪裡。
+要多做的一步｜同時指出插入句怎麼接前文、怎麼帶到後文。
+### 題型五｜閱讀測驗〔09、10、15～18〕
+校內可以預習課文，做題前可能已有背景知識。學測要在限時內讀當場提供的文本，辨認主旨、細節、推論與選項差異。
+要多做的一步｜答案要能指回原文，並核對選項有沒有改變範圍、程度或因果。
+### 題型六｜混合題〔15、17、19〕
+校內讀圖、摘要和簡答可以拆開練，也能和同伴核對。學測在同一題組切換作答方式，還要依各題指令填答。
+要多做的一步｜先圈作答要求，再把找到的資訊轉成指定形式。
+### 題型七｜中譯英〔08、10、11、22〕
+校內常用本課句型練習，已知可能要用哪個結構。學測提供新的中文句子，要自己選擇結構，寫得正確、通順、達意。
+要多做的一步｜先寫主幹，再核對原意、時態和搭配。
+### 題型八｜英文作文〔23～25〕
+校內可以先討論、共寫、交初稿，再依回饋修改。學測要在考場獨立完成，題目交代的任務都要落到文章裡。
+要多做的一步｜動筆前逐項列出要求，寫完能在文中指出每項對應的句子。
+## 校內課程另有三個重要節點
+### 26｜口說與互動〔校內直接練，學測間接用〕
+Pairwork 練開口、回應同伴和即時澄清。學測英文筆試沒有口說作答，可把課堂說過的「觀點＋理由＋例子」轉成作文段落。
+### 28｜求助與訂正〔校內可求助，考場靠自己〕
+上課可以問老師錯在哪，考前則要用新題驗證自己能否獨立找到線索。
+### 29｜AI與工具〔校內可依課程規定輔助，練學測要撤掉提示〕
+課堂可以用AI看修改原因，接著關掉AI，用新題重寫一段，檢查同一錯誤是否減少。
+## 機制層｜校內做得出來，到了學測哪一步容易掉分
+### 看老師拆就懂，自己遇到長句卻卡住
+平時已有主幹提示，考場要自己判斷哪個動詞帶主句。用同句型的新句驗證。
+### 課文熟題會做，文章一換就抓不到重點
+學生可能記得原課文內容。保留同一閱讀技能，換主題、詞彙和例子再測。
+### 知道答案大意，混合題仍失分
+把「找到資訊」和「依指令寫出答案」分兩次檢查，就能看出卡在理解還是輸出。
+### 平常寫作內容好，限時時漏掉一項要求
+把「先拆任務」練成動筆前的固定步驟，再用考場條件驗證。
+## 行動層｜107班每課做一次「校內 → 學測」轉接
+課堂教學｜從本課挑一項能帶走的技能，例如用 however 辨認轉折。
+校內驗收｜學生在原課文找出轉折前後的兩個觀點，說出哪一句改變了文章方向。
+學測驗收｜換一篇沒看過的短文，限時回答「轉折後，作者對這件事的看法是什麼」，並圈出證據。
+Exit Ticket｜我在原課文做到＿＿。換到新文章後，我仍做得到＿＿。下一次我要先找＿＿。
+判讀結果｜原課文與新文章都卡住，就回頭教技能。原課文做得出來、新文章做不出來，就練換情境。不限時會做、限時失分，再練作答順序和時間分配。
+
+@@ 30節點範例解析
+## 使用方式
+每題依「英文題目 → 答案 → 解析 → 下次怎麼做」排列。學生先作答，再往下讀線索。（可開「練習模式」先遮住答案）
+## A｜找弱點 01～04
+### 01｜錯一題，找一類｜全卷診斷
+題目①｜The roads were icy, so the school decided to _____ the trip until Friday. (A) postpone (B) protect (C) provide (D) publish
+題目②｜Find the main subject and verb: The letters that Emma found in the drawer belonged to her grandmother.
+題目③｜At first, Ben disliked group work. However, after his team solved a difficult problem together, he changed his mind. What changed Ben’s opinion?
+答案與解析｜① A。*icy* 交代原因，*until Friday* 指時間往後延。② *The letters / belonged*。*that Emma found…* 是修飾 *letters* 的關係子句。③ *Solving a difficult problem with his team.* *However* 提示態度轉變，*after* 指向轉變前發生的事。
+下次怎麼做｜①錯補字義與搭配，②錯練句子主幹，③錯練前後文線索。
+### 02｜看完分數，看失分｜全卷分析
+題目①｜Please _____ a seat online before you arrive. Only 20 seats are available. (A) reserve (B) repair (C) remove (D) repeat
+題目②｜The library used to close at six. It now stays open until eight on Fridays, but its closing time is unchanged on other weekdays. When can students stay until eight?
+答案與解析｜① A。*reserve a seat* 是「預訂座位」，*only 20 seats* 說明座位有限。② *On Fridays.* *other weekdays* 仍維持原本時間。
+下次怎麼做｜兩題即使各錯一題，也要分開記「搭配」和「時間範圍」。用最近兩張考卷找出反覆失分的那一類。
+### 03｜讀過要能叫得出來｜闔書提取
+今天先讀｜On Tuesdays, Mia takes the bus to the library after school. She goes there to help younger children read.
+闔書題｜When does Mia go to the library? How does she get there? Why does she go?
+答案與解析｜*On Tuesdays. By bus. To help younger children read.* 三問分別找時間、交通方式與目的。*to help…* 交代她去圖書館的目的。
+隔天新題｜Every Thursday, Leo walks to the community center to teach older adults how to use smartphones. When does he go, how does he get there, and why does he go?
+新題答案｜*Every Thursday. On foot. To teach older adults how to use smartphones.*
+下次怎麼做｜今天練闔書回想，隔天換人、換地點，驗證能不能用同一方法抓資訊。
+### 04｜訂正寫錯因｜範圍詞變式題
+原題｜Some students brought lunch from home. Which statement is supported? (A) At least a few students brought lunch. (B) Every student brought lunch.
+答案與解析｜A。*some* 支持「有些」，原文沒有足夠證據支持 *every*。
+新題｜Most visitors arrived before noon. Which statement is supported? (A) Every visitor arrived before noon. (B) More than half of the visitors arrived before noon.
+新題答案與解析｜B。*most* 支持「超過一半」，*every* 把範圍說得更絕對。
+下次怎麼做｜先圈 *some / most / every*，再寫「我選＿＿，漏看原文的＿＿」。
+## B｜認字與用字 05～08
+### 05｜換一句，還認得字義｜詞彙題
+題目｜After walking in the sun for hours, Amy was exhausted. She could barely keep her eyes open. What does *exhausted* most likely mean? (A) Very tired. (B) Very excited. (C) Very hungry. (D) Very confused.
+答案｜A，*very tired*「很疲累」。
+解析｜前句的 *walking in the sun for hours* 提供原因，後句的 *could barely keep her eyes open*「幾乎睜不開眼」提供直接線索。
+下次怎麼做｜把猜到的字義放回原句，再讀前後兩句，確認意思通順。
+### 06｜今天背，隔天叫，第三天再抽｜詞彙複習
+今天記｜*avoid making mistakes* 避免犯錯／*reduce waste* 減少浪費／*depend on the weather* 取決於天氣。
+隔天題｜闔書補字：_____ making mistakes / _____ waste / _____ on the weather。
+第三天題｜(1) We bring our own cups to _____ waste. (2) The picnic will _____ on the weather. (3) Read the instructions carefully to _____ making mistakes.
+答案｜隔天 *avoid / reduce / depend*。第三天 *reduce / depend / avoid*。
+解析｜隔天測能否叫出搭配，第三天測能否在完整語境認出搭配。*own cups* 指向減少浪費，*picnic + weather* 指向取決於天氣，*read carefully* 指向避免犯錯。
+下次怎麼做｜短語想不起來就闔書重測，短語想得起來卻選錯，就加練陌生例句。
+### 07｜一字多義，看它站哪裡｜詞彙題／文意選填
+題目｜What does *light* mean in each sentence? (1) This bag is light enough for a child to carry. (2) Please turn off the light before you leave. (3) We used a match to light the candle.
+答案與解析｜① 形容詞「輕的」，*is light enough* 描述袋子的重量。② 名詞「燈」，*the light* 是 *turn off* 的受詞。③ 動詞「點燃」，*to light* 後接受詞 *the candle*。
+下次怎麼做｜先判這個字在句中負責什麼，再用它前後的搭配決定字義。
+### 08｜單字成對學｜固定搭配
+題目｜We need to _____ a decision before the meeting ends. (A) do (B) make (C) take (D) give
+答案與解析｜B。這裡要表達「做決定」，常用搭配是 *make a decision*。
+轉用題｜Write two sentences with *make a decision*, one about school and one about family.
+參考答案｜*Our class needs to make a decision about the trip.* ／ *My family made a decision about where to spend the weekend.*
+下次怎麼做｜整組記 *make a decision*，換情境時替換決定的內容，並依時間調整時態。
+## C｜拆句與填空 09～13
+### 09｜生字先標，前後讀完｜閱讀測驗
+題目｜Emma wore a thin jacket on the hike. As the wind grew stronger, she began to shiver. Her friend lent her a warm coat. Why did her friend lend her a coat? (A) Emma was cold. (B) Emma lost her jacket. (C) The hike was over. (D) Her friend wanted to carry less.
+答案｜A。
+解析｜先把 *shiver* 留白。*thin jacket*、*wind grew stronger*、*warm coat* 三個線索合起來，足以推知Emma覺得冷。作答後再補記 *shiver*「發抖」。
+下次怎麼做｜生字先畫記號。讀完前後句，確認它是否真會影響選答案。
+### 10｜長句先抓誰做什麼｜閱讀句構
+題目｜The students who joined the program last summer received certificates after completing their final projects. Who received certificates?
+答案｜*The students who joined the program last summer.*
+解析｜*received* 是主句動詞，主幹是 *The students received certificates.* 題目問哪群學生，因此要保留限定身分的 *who joined…*。句尾的 *after completing…* 交代領證時間。
+下次怎麼做｜先抓主幹，再依 *who / when / why* 決定答案要保留哪個修飾語。
+### 11｜看缺什麼，選對形式｜文法判斷
+題目｜(1) She spoke so _____ that everyone could follow her instructions. (clear / clearly) (2) The book _____ on the desk belongs to me. (lying / lies) (3) If it _____ tomorrow, we will stay home. (rains / will rain)
+答案與解析｜① *clearly* 描述 *spoke* 的方式。② *lying on the desk* 修飾 *book*，主句動詞已經有 *belongs*。③ *rains*，在這個未來條件句中，*if* 子句用現在式，主句用 *will stay*。
+下次怎麼做｜先圈主要動詞，再判空格需要副詞、修飾語還是子句動詞。
+### 12｜克漏四看：詞性、搭配、句意、前後｜綜合測驗
+題組｜Many students wanted to join the school clean-up. (1) _____, only ten showed up because it rained. The teacher decided to (2) _____ the event again the following week.
+選項｜① (A) However (B) Therefore (C) For example (D) Similarly。② (A) hold (B) take (C) make (D) break。
+答案與解析｜① A。*many wanted to join* 與 *only ten showed up* 是期待和實際的落差，用 *However*。② A。四個選項都是原形動詞，再看受詞 *the event*，選 *hold an event*「舉辦活動」。
+下次怎麼做｜轉折格往前後看，搭配格先看動詞旁邊的受詞。
+### 13｜文選三關：詞性、搭配、段意｜文意選填
+題組｜Our school used to throw away hundreds of paper cups each week. To (1) _____ waste, teachers encouraged students to bring their own bottles. A month later, the amount of trash had (2) _____.
+字庫｜(A) reduce (B) dropped (C) increase (D) useful
+答案與解析｜① A。*To* 後可放原形動詞，*reduce* 和 *increase* 都過第一關。自帶水瓶的目的決定要選 *reduce waste*。② B。此處的 *had* 後接過去分詞，*had dropped* 也符合垃圾減少的結果。
+下次怎麼做｜遇到兩個字詞性都對，用搭配與段落目標淘汰其中一個。
+## D｜篇章與閱讀 14～19
+### 14｜前面接得住，後面帶得動｜篇章結構
+題目｜Nina wanted to grow vegetables, but she lived in a small apartment without a yard. _____. These pots soon became home to tomatoes and herbs.
+選項｜(A) She bought several pots for her balcony. (B) She stopped cooking at home. (C) Her garden was larger than her neighbor’s.
+答案｜A。
+解析｜前文「沒有院子」需要另一個種菜地點，A提出陽台。後文的 *These pots* 也需要一個前面出現過的對象，A的 *several pots* 正好接上。
+下次怎麼做｜圈 *this / these / they*，往前找指涉對象，再確認句意能接往後文。
+### 15｜題幹找段落，段落找證據｜閱讀細節
+第一段｜The school fair will take place on Saturday in the gym. Visitors can buy snacks and watch student performances.
+第二段｜Volunteers must report to the main office at 8:30 a.m. They will receive their badges there before helping set up the gym.
+題目｜Where should volunteers go first on Saturday?
+答案｜*The main office.*
+解析｜用 *volunteers* 定位第二段，用 *first* 找最早的動作。*report to the main office* 是先報到，*before helping set up the gym* 說明去體育館是後面的事。
+下次怎麼做｜找到地點後，回頭核對題目問的是第一站、活動地點，還是最終目的地。
+### 16｜主旨管全篇，例子服務重點｜閱讀主旨
+第一段｜A school created a garden so students could learn where food comes from.
+第二段｜Science classes used it to study plant growth. Art classes drew the plants, and math classes measured the garden beds.
+第三段｜Teachers found that the garden gave several subjects a shared place for hands-on learning.
+題目｜What is the main idea? (A) The garden helped students learn across several subjects. (B) Art students liked drawing vegetables. (C) Math students measured garden beds. (D) The school mainly grew food to sell.
+答案｜A。
+解析｜三段分別是設園目的、各科使用方式與跨科學習成果。A涵蓋三段，B和C各抓一科，D加入原文未提的販售目的。
+下次怎麼做｜先給各段一個短標籤，再選能連起主要標籤的答案。
+### 17｜推論走一步，證據跟一步｜閱讀推論
+題目｜At 4 p.m., Jo checked the meeting room. The lights were off, the chairs were stacked, and a sign on the door read, “Today’s meeting has moved to Room 302.” What will Jo most likely do if she still wants to attend? (A) Go to Room 302. (B) Turn on the lights and wait. (C) Cancel the meeting. (D) Move the chairs outside.
+答案｜A。
+解析｜告示提供新地點，題目給定「她仍想參加」的條件。兩個線索一起支持前往302室。關燈和收椅子只是輔助線索。
+下次怎麼做｜寫「原文明說＿＿，在題目的＿＿條件下，所以最可能＿＿」。
+### 18｜熟詞出現，再查意思｜閱讀選項陷阱
+題目｜The survey found that some first-year students studied more at the library than at home. Which statement matches the survey? (A) All first-year students studied more at the library. (B) Some first-year students studied more at the library than at home. (C) Students from every grade preferred studying at the library. (D) Studying at the library improved every student’s grades.
+答案｜B。
+解析｜A把 *some* 擴成 *all*。C把一年級擴成所有年級，也將讀書量改成偏好。D把讀書地點的比較改成對成績的因果主張。
+下次怎麼做｜依序核對「誰、多少、比較什麼、有沒有因果」。
+### 19｜圈指令、找資料、照格式｜混合題
+資料｜School Book Drive: Monday — 24 books / Tuesday — 36 books / Wednesday — 30 books.
+短文｜Only books collected after Monday were sent to the community center. Monday’s books were kept for the school library.
+題目①｜Which day had the largest collection? (A) Monday (B) Tuesday (C) Wednesday
+題目②｜How many books were sent to the community center? Write a number only.
+答案與解析｜① B。36是三天最高。② **66**。*after Monday* 只算週二和週三，36＋30＝66。*a number only* 要求只填數字。
+下次怎麼做｜答90查日期範圍，答36查有沒有漏加一天，寫 *66 books* 查作答格式。
+## E｜考場取分 20～21
+### 20｜會的先拿，卡的先標｜限時跳題
+題目①｜The outdoor game was canceled _____ the heavy rain. (A) because (B) because of (C) although (D) unless
+題目②｜Although the plan was _____ at first, the team refined it until everyone understood what to do. (A) vague (B) permanent (C) equal (D) silent
+題目③｜The train leaves at 9:10. Passengers should arrive 20 minutes early. By what time should they arrive? (A) 8:40 (B) 8:50 (C) 9:00 (D) 9:30
+答案與解析｜① B。*the heavy rain* 是名詞片語，用 *because of*。② A。*Although* 提示對比，後來大家都懂，起初的計畫應是 *vague*「不明確」。③ B。從9:10往前20分鐘是8:50。
+下次怎麼做｜整組限時60秒。先答線索最明確的題，卡題先標，回頭再處理。記第一輪答對、回頭拿回與最後留白各幾題。
+### 21｜刪得有理由，改得有證據｜選擇題排除
+題目｜The museum offers free admission to children under 12. Twelve-year-olds and older visitors pay the regular price. Which visitor can enter for free? (A) An 11-year-old. (B) A 12-year-old. (C) A 13-year-old. (D) Any student with an ID.
+答案｜A。
+解析｜*under 12* 是未滿12歲，11歲符合。第二句明寫12歲以上付原價，排除B、C。D自行加上「有學生證」的條件。
+下次怎麼做｜圈出邊界詞，例如 *under / at least / more than*，再確認臨界值是否算進去。
+## F｜翻譯與作文 22～25
+### 22｜先寫主幹，再補原意｜中譯英
+題目｜雖然昨天下大雨，我們還是準時抵達了學校。
+參考答案｜*Although it rained heavily yesterday, we still arrived at school on time.*
+解析｜先寫主幹 *We arrived at school on time.*，再用 *Although…* 加上讓步條件。*yesterday* 提醒用過去式，*heavily* 修飾 *rained*。用了 *Although*，主句可用 *still* 保留「還是」的語氣。
+下次怎麼做｜回看原文逐項核對「雖然、昨天、大雨、仍然、準時、學校」。
+### 23｜先拆任務，寫完逐項勾｜英文作文
+題目｜Your school is considering a phone-free lunch period. Describe one possible benefit and one possible difficulty. Then state whether you support the idea and explain why.
+參考短答｜*A phone-free lunch could give students more chances to talk face to face. However, it might be harder for some students to check urgent messages. I support a two-day-a-week trial because it would encourage conversation while leaving students free to use their phones at lunch on the other days.*
+解析｜第一句寫好處，第二句寫困難，第三句寫有條件的支持及理由。*a two-day-a-week trial* 說清楚支持的是哪種做法。
+下次怎麼做｜在題目旁寫「好處／困難／立場／理由」，寫完替每項指出文中的句子。
+### 24｜用字要準，細節要具體｜英文作文改寫
+題目｜Rewrite this sentence with a clear action and one specific detail: *The club activity was very good, and I learned many things.*
+參考答案｜*During the debate club meeting, I learned to support my opinion with a concrete example instead of repeating the same claim.*
+解析｜*the debate club meeting* 交代場合，*support my opinion with a concrete example* 說清楚學到的技能，最後補出原先只重複主張的做法。
+下次怎麼做｜看到 *good / nice / many things*，問自己「我在哪裡、做了什麼、學會做什麼」，補一個讀者看得見的細節。
+### 25｜段落有功能，材料跟題換｜英文作文組織
+題目A｜Describe a problem students face when working in groups. Then explain one practical solution.
+題目B｜Describe a difficulty you faced when preparing for an exam. Then explain how you responded and what you learned.
+A參考骨架｜*Two group members worked on the same task without realizing it.* → *A shared task list would show who is responsible for each part and when it is due.*
+B參考骨架｜*I knew the Chinese meanings of the words but could not recognize them in new sentences.* → *I began practicing with unfamiliar examples and learned to check which meaning fit each context.*
+解析｜A的解法要能處理分工重複。B要交代困難、應對與學到的事。兩題都能先寫問題再寫回應，B還要補上反思。
+下次怎麼做｜替每段寫一個功能標籤，再回查題目的 *describe / explain / what you learned*。
+## G｜校內所學帶到新題 26～30
+### 26｜先說觀點，再加理由與例子｜Pairwork → 作文
+口說題｜Should students be allowed to choose their own seats in class? Give one reason and one example.
+參考口答｜*I think students should sometimes choose their seats because different tasks require different partners. For example, during pair work, I may sit with someone who can help me practice speaking.*
+解析｜*should sometimes* 表明有條件的支持，*because* 交代理由，*For example* 把「依任務選夥伴」變成口說課的實際情境。
+下次怎麼做｜同伴先重述你的立場和理由。若漏掉「什麼時候可以自己選」，就補明確條件，再把口答轉寫成一段。
+### 27｜一課帶走兩搭配、一句型｜課文轉用
+課文例句｜The class held a meeting to make a decision about the field trip. Although some students disagreed, they listened to one another.
+轉用題｜Use *hold a meeting*, *make a decision*, and *although* to write about a club choosing its next activity.
+參考答案｜*Our club held a meeting to make a decision about its next activity. Although some members wanted to go hiking, we chose an indoor activity because rain was expected.*
+解析｜保留 *hold a meeting* 與 *make a decision*，把人物、待決事項和理由換成社團情境。*Although* 連接「有人想健行」和「最後選室內活動」的落差。
+下次怎麼做｜圈出可重用的搭配與句型，換人物、任務和理由，最後檢查時態。
+### 28｜帶著我的判斷去問｜閱讀訂正
+題目｜Lily planned to cycle to school. However, when she saw dark clouds, she took the bus instead. Why did Lily change her plan? (A) She thought it might rain. (B) Her bicycle was broken.
+答案與解析｜A。*dark clouds* 支持「可能下雨」，答案用 *might* 保留不確定性。原文沒有提到腳踏車故障。
+提問句型｜*I chose A because the text mentions dark clouds. Is that enough evidence to infer that Lily thought it might rain?*
+新題｜Ken planned to eat outside. When he noticed the wet benches, he moved indoors. Why did he most likely move indoors?
+新題答案與解析｜*He wanted a dry place to sit and eat.* *wet benches* 與 *moved indoors* 一起支持這個推論。
+下次怎麼做｜問老師時帶著「我選什麼＋原文線索＋我不確定的那一步」，隔天在新題自己找證據。
+### 29｜AI給回饋，我自己重寫｜文法修正
+原句｜*Many student brings their own lunch.*
+給AI的指令｜*Give me hints about the noun form and subject–verb agreement. Let me correct the sentence myself.*
+修正版與解析｜*Many students bring their own lunch.* *Many* 後的可數名詞用複數 *students*，複數主詞搭配 *bring*。
+隔天關AI｜Correct the subject noun and supply the correct verb: (1) Many volunteer _____ food. (bring) (2) Two teacher _____ the club. (lead) (3) Several bus _____ here. (stop) (4) Some visitor _____ before noon. (arrive) (5) A few student _____ near school. (live)
+答案與解析｜① *volunteers bring* ② *teachers lead* ③ *buses stop* ④ *visitors arrive* ⑤ *students live*。這五句都在說複數的人或物，先改名詞，再用與複數主詞一致的動詞。*bus* 的複數是 *buses*。
+下次怎麼做｜名詞和動詞各記一格，共10格。從實際錯處決定要補複數拼字，還是主詞與動詞一致。
+### 30｜忙時十分鐘，週末測一次｜轉折遷移
+平日題｜Combine these sentences with *however*: *The trip was expensive. Many students signed up.*
+參考答案與解析｜*The trip was expensive. However, many students signed up.* 前句讓人預期報名可能少，後句說報名者仍然很多。
+週末新題｜*The new app was easy to use. However, few students opened it after the first week.* What does the second sentence show? (A) Easy use did not lead to continued use. (B) Most students found the app difficult to use.
+答案與解析｜A。前句是「容易上手」，後句是「一週後繼續用的人少」。B把使用人數少改成「多數人覺得難用」，超出原文資訊。
+下次怎麼做｜圈 *however*，分別說出「前句讓我預期什麼」和「後句實際發生什麼」。
+## 107班｜3分鐘 Exit Ticket
+題型＿＿｜節點＿＿｜我選／寫＿＿｜決定答案的英文線索＿＿｜下一題先做＿＿｜預估對＿＿題／實際對＿＿題。
+範例｜閱讀測驗｜18範圍偷換｜我選A｜原文 *some*、選項 *all*｜下一題先圈範圍詞｜預估對2／3，實際對3／3。
+
+@@ 180題題庫
+## 說明
+每組新增6道原創短題，共180題。每題的答案與解析緊接題目。詞彙、閱讀及寫作都可直接練，診斷與考場策略則用小題或題組驗收。
+## A｜找弱點 01～04
+### 01｜錯一題，找一類｜辨認字彙、句構、篇章卡點
+① The elevator is out of order. What does *out of order* mean?｜答：*Not working.*｜析：整組片語表示「故障」。若不懂這組詞，先補字彙。
+② The keys under the sofa belong to Tina. What is the main verb?｜答：*belong*。｜析：*under the sofa* 說明鑰匙的位置，主幹是 *The keys belong to Tina.*
+③ The coach praised the player who stayed after practice. Who stayed?｜答：*The player.*｜析：*who* 緊接 *the player*，描述留下來的是球員。
+④ It was raining. Nevertheless, the match continued. Did the match stop?｜答：*No.*｜析：*Nevertheless* 表示「儘管如此」，後句交代比賽繼續。
+⑤ Ruby packed an umbrella because the sky looked dark. Why did she pack it?｜答：*Because the sky looked dark.*｜析：題目問原因，直接找 *because* 後的資訊。
+⑥ Answer with one number only: Six students came early, and four arrived on time. How many came early?｜答：**6**。｜析：*early* 限定第一組，*one number only* 限定作答格式。
+### 02｜看完分數，看失分｜替錯題貼原因標籤
+① Please _____ the lights before leaving.〔*turn off / turn up*〕｜答：*turn off*。｜析：離開前要關燈。若選錯，標「片語搭配」。
+② The girl by the windows _____ my sister.〔*is / are*〕｜答：*is*。｜析：主詞是單數 *girl*。若跟著 *windows* 選 *are*，標「找錯主詞」。
+③ The pool is open on weekends only. Can visitors swim there on Monday?｜答：*No.*｜析：*only* 限定週末。若答可以，標「漏看範圍」。
+④ Guests must check in before collecting their room keys. What must happen first?｜答：*Guests must check in.*｜析：*before* 排出先後。若先選領鑰匙，標「順序顛倒」。
+⑤ Write a three-word answer: Ava left her bag under the desk. Where was it?｜答：*Under the desk.*｜析：位置與字數都要對。寫完整句時，標「格式」。
+⑥ Prompt: Describe one benefit and one risk of online learning. Draft: “It saves travel time.” What is missing?｜答：*One risk.*｜析：草稿已寫節省交通時間，尚缺風險。標「作文漏答」。
+### 03｜闔書提取｜先讀一遍，遮住短文再答
+① On Wednesdays, Zoe bikes to the park to feed the ducks. When does she go?｜答：*On Wednesdays.*｜析：回想時間片語，別把地點或目的當答案。
+② Ian reaches school by train and walks home. How does he get to school?｜答：*By train.*｜析：去程和回程各有一種方式，題目只問去程。
+③ Lila visits her uncle to learn how to bake bread. Why does she visit him?｜答：*To learn how to bake bread.*｜析：*to learn* 表目的。
+④ Before opening the shop, Max sweeps the floor and checks the cash register. Name both tasks.｜答：*Sweeping the floor and checking the cash register.*｜析：抓兩個並列動作，不能只記其中一項。
+⑤ The blue box holds pencils. The green box holds rulers. Which box holds rulers?｜答：*The green box.*｜析：回想「顏色＋物品」配對。
+⑥ 隔天新題｜Every Friday, Eli walks to the market to buy flowers. Recall when, how, and why.｜答：*Every Friday / on foot / to buy flowers.*｜析：換文本後仍能抓「時間、方式、目的」，才有轉用證據。
+### 04｜訂正寫錯因｜同一種陷阱換六個情境
+① Some students brought snacks. Can we conclude that all students brought snacks?｜答：*No.*｜析：*some* 支持「有些」，資訊不足以推出 *all*。
+② Most guests left before nine. Is “more than half left before nine” supported?｜答：*Yes.*｜析：*most* 支持「多數」，可推出超過一半。
+③ The class meets only on Fridays. Is a Thursday meeting part of the stated schedule?｜答：*No.*｜析：*only on Fridays* 排除週四。
+④ At least ten teams must register. Is exactly ten enough?｜答：*Yes.*｜析：*at least ten* 的下限包含10。
+⑤ Fewer than ten students came. Could exactly ten students have come?｜答：*No.*｜析：*fewer than ten* 排除10。訂正時寫「我漏看邊界詞」。
+⑥ The rule applies to first-year students. Can we conclude that it applies to every grade?｜答：*No.*｜析：原文的適用對象是一年級，結論擴大了對象。
+## B｜認字與用字 05～08
+### 05｜換一句，還認得字義｜從語境找證據
+① After running ten kilometers, Mina was exhausted and fell asleep on the bus. What does *exhausted* mean?｜答：*Very tired.*｜析：跑長距離後在車上睡著，支持「疲累」。
+② Water was scarce, so each camper received only one small bottle. What does *scarce* mean?｜答：*In short supply.*｜析：每人限一小瓶，指向水量不足。
+③ The glass sculpture was fragile, so we wrapped it carefully before moving it. What does *fragile* mean?｜答：*Easily broken.*｜析：搬運前仔細包裹，支持「易碎」。
+④ The hallway was so narrow that two people could not walk side by side. What does *narrow* mean?｜答：*Not wide.*｜析：無法並肩通過，說的是寬度。
+⑤ Sam was reluctant to speak. Even when invited twice, he hesitated. What does *reluctant* mean?｜答：*Unwilling or hesitant.*｜析：被邀兩次仍猶豫，顯示他不太願意。
+⑥ Nobody could see the instructions because the print was tiny. What does *tiny* mean?｜答：*Very small.*｜析：看不清的是印刷文字，因此這裡描述字體很小。
+### 06｜今天背，隔天叫，第三天再抽｜先闔書，再看新句
+① 今天記 *avoid wasting water*。隔天填：_____ wasting water.｜答：*avoid*。｜析：整組記 *avoid + V-ing*，看到動名詞也能叫出動詞。
+② 今天記 *reduce noise*。隔天填：_____ noise.｜答：*reduce*。｜析：用「降低什麼」回想 *reduce + 名詞*。
+③ 今天記 *depend on the schedule*。隔天填：_____ on the schedule.｜答：*depend*。｜析：*on* 是搭配線索。
+④ 第三天換句：Turn off the tap while brushing your teeth to _____ wasting water.｜答：*avoid*。｜析：關水龍頭用來避免浪費，語意與結構都支持答案。
+⑤ 第三天換句：We closed the windows to _____ noise from the street.｜答：*reduce*。｜析：關窗要降低外面的噪音，使用 *reduce noise*。
+⑥ 第三天換句：Our departure time will _____ on the bus schedule.｜答：*depend*。｜析：出發時間取決於班表。若短語會、新句錯，就補語境辨義。
+### 07｜一字多義｜先判詞性，再看搭配
+① Please book a table for four. What does *book* mean?｜答：動詞「預訂」。｜析：在祈使句作動詞，受詞是座位安排 *a table for four*。
+② She put the book on the shelf. What does *book* mean?｜答：名詞「書」。｜析：*the book* 是 *put* 的受詞，放到書架上。
+③ My brother runs a small café. What does *runs* mean?｜答：「經營」。｜析：後接店家作受詞，意思是管理營運。
+④ My brother runs every morning. What does *runs* mean?｜答：「跑步」。｜析：*every morning* 交代運動頻率，句中沒有店家等受詞。
+⑤ The store charges $20 for delivery. What does *charges* mean?｜答：「收費」。｜析：後面接金額與服務，形成「為某事收多少錢」。
+⑥ I need to charge my phone before leaving. What does *charge* mean?｜答：「充電」。｜析：受詞是 *my phone*，和電子設備的用法相符。
+### 08｜單字成對學｜固定搭配先認再用
+① We need to _____ a decision today.〔*make / do*〕｜答：*make*。｜析：*make a decision* 表示做決定。
+② Please _____ attention to the warning signs.〔*pay / give*〕｜答：*pay*。｜析：*pay attention to* 表示留意，*to* 後接注意對象。
+③ My sister usually _____ her homework before dinner.〔*does / makes*〕｜答：*does*。｜析：*do homework* 是做功課，第三人稱單數用 *does*。
+④ After two hours of work, everyone wanted to _____ a break.〔*take / do*〕｜答：*take*。｜析：*take a break* 表示休息一下。
+⑤ During the discussion, Liam finally _____ his mind.〔*changed / turned*〕｜答：*changed*。｜析：*change one’s mind* 表示改變心意。
+⑥ Use *pay attention to* in a sentence about a bus trip.｜參考答：*Pay attention to the stop names on the bus.*｜析：保留整個搭配，再把注意對象換成新情境的 *stop names*。
+## C｜拆句與填空 09～13
+### 09｜生字先標，前後讀完｜先用熟線索解題
+① The glass slipped and shattered. Pieces covered the floor. What happened?｜答：*The glass broke.*｜析：即使暫時略過 *shattered*，*pieces covered the floor* 也足以判斷玻璃碎了。
+② The stove was scorching. Ben pulled his hand away immediately. Was it hot or cold?｜答：*Hot.*｜析：火爐和立刻縮手兩個已知線索足以作答。
+③ Nora bought an antique lamp. It had belonged to the seller’s great-grandmother. Was it old or new?｜答：*Old.*｜析：曾屬於曾祖母的資訊，先幫你判斷年代。
+④ The path was slippery. Mei fell twice after the rain. What made walking difficult?｜答：*The wet path was hard to walk on safely.*｜析：雨後跌倒兩次支持「路滑」，可以回頭推知 *slippery* 的意思。
+⑤ Omar grabbed a flashlight during the blackout because all the lights went out. Why did he need it?｜答：*He needed light.*｜析：*all the lights went out* 直接回答，即使不認得 *blackout* 也能做。
+⑥ A faded sign hung above the bakery entrance. Where was the sign?｜答：*Above the bakery entrance.*｜析：題目只問位置，*faded* 描述外觀，可先略過。
+### 10｜長句先抓誰做什麼｜主幹與修飾分工
+① The bicycle that Tim repaired yesterday belongs to his sister. What is the main verb?｜答：*belongs*。｜析：*repaired* 在關係子句，*belongs* 才扛主句。
+② The photos taken during the trip were displayed in the hall. What was displayed?｜答：*The photos taken during the trip.*｜析：*taken during the trip* 修飾照片，主幹是 *The photos were displayed.*
+③ After checking every answer, June handed in her test. What did June do?｜答：*She handed in her test.*｜析：句首 *after* 片語交代時間，主要動作是交卷。
+④ The teacher, together with two students, is preparing the display. Who is the main subject?｜答：*The teacher.*｜析：*together with two students* 是附加資訊，主詞仍是單數。
+⑤ The rumor that the game had been canceled surprised the team. What surprised the team?｜答：*The rumor that the game had been canceled.*｜析：*that* 子句交代傳聞內容，主幹動詞是 *surprised*。
+⑥ Although the road was crowded, the bus reached school on time. What is the main clause?｜答：*The bus reached school on time.*｜析：*Although* 引出讓步子句，準時到校才是主句。
+### 11｜看缺什麼，選對形式｜文法辨形
+① The driver stopped _____.〔*sudden / suddenly*〕｜答：*suddenly*。｜析：描述 *stopped* 的方式，用副詞。
+② The soup smelled _____.〔*good / well*〕｜答：*good*。｜析：這裡 *smell* 是連綴動詞，形容詞描述湯的氣味。
+③ The students _____ outside are waiting for the bus.〔*standing / stand*〕｜答：*standing*。｜析：主句已有 *are waiting*，*standing outside* 修飾學生。
+④ If the weather _____ better tomorrow, we will go hiking.〔*gets / will get*〕｜答：*gets*。｜析：這裡表未來條件，*if* 子句用現在式。
+⑤ Two boxes of books _____ on the floor.〔*is / are*〕｜答：*are*。｜析：中心詞是複數 *boxes*，先找主詞再配動詞。
+⑥ The posters _____ by our class are on the wall.〔*designed / designing*〕｜答：*designed*。｜析：海報是「被設計」的，*by our class* 也提示被動關係。
+### 12｜克漏四看｜詞性、搭配、句意、前後
+① The trail was short. _____, it was steep and difficult.〔*However / For example*〕｜答：*However*。｜析：「路短」與「陡又難走」形成落差。
+② Kevin forgot his umbrella. _____, he got wet on the way home.〔*As a result / In contrast*〕｜答：*As a result*。｜析：後句是前句造成的結果。
+③ The teacher decided to _____ a survey about lunch choices.〔*conduct / take*〕｜答：*conduct*。｜析：老師要執行調查，用 *conduct a survey*。
+④ The speaker explained the rules _____. Everyone knew what to do.〔*clear / clearly*〕｜答：*clearly*。｜析：句法需副詞修飾 *explained*，下一句也支持說明清楚。
+⑤ We had planned to eat outside, but rain forced us to move _____.〔*indoors / upstairs*〕｜答：*indoors*。｜析：*outside* 與雨天改到室內相呼應，原文沒提供樓層資訊。
+⑥ Both tea and water are available. You can choose _____.〔*either / neither*〕｜答：*either*。｜析：兩樣都有，可任選其一，關鍵要跨句看。
+### 13｜文選三關｜共用字庫，先詞性再段意
+字庫｜*reduce / useful / increased / share / safely / shortage / avoid / careful*。每字限用一次。
+① Bringing your own bottle can _____ plastic waste.｜答：*reduce*。｜析：*can* 後需原形動詞，*reduce waste* 符合自帶瓶子的目的。
+② The guide lists bus routes and opening hours. It is _____ for first-time visitors.｜答：*useful*。｜析：*is* 後可放形容詞，路線和時間是初訪者能用的資訊。
+③ Attendance had _____ from 20 to 35 by Friday.｜答：*increased*。｜析：*had* 後用過去分詞，20到35是增加。
+④ There are too few textbooks, so you will have to _____ one with your partner.｜答：*share*。｜析：*share one with…* 表示和搭檔共用一本。
+⑤ Follow the signs so that everyone can leave the building _____.｜答：*safely*。｜析：空格描述離開的方式，要用副詞。
+⑥ Because too few buses were available, the town faced a _____ of public transportation.｜答：*shortage*。｜析：*a _____ of* 需要名詞，*too few buses* 支持「短缺」。
+## D｜篇章與閱讀 14～19
+### 14｜接句前接後通｜每空找前後各一條線索
+① Leo wanted to read at night, but his room was dark. _____. The lamp made reading easier.〔A He bought a desk lamp.／B He borrowed a bicycle.〕｜答：A。｜析：燈解決房間太暗，*The lamp* 回指新買的燈。
+② The club needed money for new uniforms. _____. The sale raised enough money.〔A Members organized a bake sale.／B Members canceled practice.〕｜答：A。｜析：義賣能籌款，後句 *The sale* 也需要義賣作指涉。
+③ Lily and May arrived early. _____. Their work was finished before the guests came.〔A They set up the chairs together.／B The hall closed last winter.〕｜答：A。｜析：*They* 接兩人，*Their work* 接排椅子的任務。
+④ The app was popular, but users complained about its tiny text. _____. The larger letters were easier to read.〔A The designers increased the font size.／B The company changed its logo.〕｜答：A。｜析：放大字體回應抱怨，也交代後文較大的字從哪來。
+⑤ The town had no bus service on Sundays. _____. This change made weekend travel easier.〔A It added two Sunday bus routes.／B Many residents work on weekdays.〕｜答：A。｜析：新增週日路線補上前文缺口，*This change* 指向新增服務。
+⑥ I expected the exercise to be easy. _____. By the end, I understood why we needed two days.〔A However, the final task was much harder than I had imagined.／B For example, I finished it in a few minutes.〕｜答：A。｜析：前句預期很簡單，後句理解為何需兩天，中間要交代難度超出預期。
+### 15｜閱讀定位｜題幹找段落，段落找證據
+① Visitors enter through Gate A. Volunteers meet at Gate B. Where do volunteers meet?｜答：*At Gate B.*｜析：題幹對象是 *volunteers*，先定位第二句。
+② The store opens at ten on weekdays and at eleven on Sundays. When does it open on Sunday?｜答：*At eleven.*｜析：找 *on Sundays* 的時間，排除平日的10點。
+③ Art club meets in Room 5. Today only, it moves to Room 8. Where does it meet today?｜答：*In Room 8.*｜析：*today only* 是例外條件，優先於平常安排。
+④ Tickets cost $200 online and $250 at the door. How much is an online ticket?｜答：*$200.*｜析：用 *online* 配對價格。
+⑤ Students submit the form by May 3 and pay by May 10. What is the payment deadline?｜答：*May 10.*｜析：*payment* 對應 *pay*，5月3日是表單期限。
+⑥ The package includes breakfast and Wi-Fi. Parking costs extra. Which service requires an extra payment?｜答：*Parking.*｜析：題幹 *extra payment* 對到 *costs extra*。
+### 16｜閱讀主旨｜選能涵蓋主要句意的答案
+① The library added weekend hours and online reservations. Both changes made it easier to borrow books. Choose the best title: A *Making Library Services Easier to Use*／B *How to Reserve One Book*。｜答：A。｜析：A涵蓋兩項改動與共同目的。
+② A school garden serves science, art, and math classes. Each class uses it for a different task. What is the main idea?｜答：*One garden supports learning in several subjects.*｜析：三科都是例子，共同重點是跨科使用。
+③ Riding to school reduces traffic, saves money, and gives students exercise. What is the text mainly about?｜答：*The benefits of riding to school.*｜析：交通、金錢、運動都屬同一主題。
+④ The new tap saves water. However, the filter is expensive to replace. Choose the main idea: A *A Water-Saving Tap Has a Drawback*／B *Filters Always Save Money*。｜答：A。｜析：要同時保留優點和代價。
+⑤ At first, Mia avoided speaking English. Short daily conversations helped her become more confident. What is the main idea?｜答：*Daily practice helped Mia speak more confidently.*｜析：涵蓋起點、方法與改變。
+⑥ Many people downloaded the app, but few kept using it. The team now studies where users quit. What is the main issue?｜答：*Keeping users active after they download the app.*｜析：下載多是背景，如何留住使用者才是後續重點。
+### 17｜閱讀推論｜原文走一步，答案走一步
+① Jeff saw “Cash only” at the counter. He had no cash and left without a sandwich. Why did he most likely leave?｜答：*He could not pay with the method the shop accepted.*｜析：只收現金、他沒有現金，足以解釋沒買。
+② The benches were wet, so Tina carried her lunch indoors. What did she likely want?｜答：*A dry place to eat.*｜析：濕椅與移到室內共同支持這個目的。
+③ Only one ticket remained. Dana refreshed the website and saw “Sold out.” Could she still buy a ticket on that page at that moment?｜答：*No.*｜析：*at that moment* 限定當下，*Sold out* 支持該頁當時買不到。
+④ Ben wore headphones and did not respond until Nora tapped his shoulder. What likely happened?｜答：*He did not hear her at first.*｜析：耳機與觸碰後才反應支持這個推論，沒有足夠線索判斷他故意不理。
+⑤ The outdoor concert moved to the gym after a storm warning. Why was it probably moved?｜答：*To avoid holding it outdoors in unsafe weather.*｜析：警報與移到室內指向天候考量，沒說活動取消。
+⑥ Eva checked the map twice before placing her pin. What can we reasonably infer?｜答：*She wanted to be sure of the location.*｜析：反覆核對支持想確認位置，無法斷定她曾經迷路。
+### 18｜選項陷阱｜指出哪個意思被改掉
+① Original: Some students ride to school. Claim: All students ride to school. What changed?｜答：*Some → all.*｜析：把部分擴成全部，屬範圍偷換。
+② Original: The club may meet on Friday. Claim: The club must meet on Friday. What changed?｜答：*May → must.*｜析：「可能」被改成「必須」，確定程度變了。
+③ Original: The teacher thanked the student. Claim: The student thanked the teacher. What changed?｜答：*The doer and receiver switched.*｜析：動作相同，但施事與受事互換。
+④ Original: Scores rose after the schedule changed. Claim: The schedule change caused the rise. What changed?｜答：*Sequence became causation.*｜析：事件先後本身不足以證明是哪個因素造成成績上升。
+⑤ Original: The library opens later on Mondays. Claim: The library closes later on Mondays. What changed?｜答：*Opens → closes.*｜析：星期相同，動作由開門改成關門。
+⑥ Original: This year’s group collected more books than last year’s. Claim: This year’s group collected the most books in school history. What changed?｜答：*A two-year comparison became an all-time record.*｜析：只比兩年，無法推及全校歷史。
+### 19｜混合題｜圈指令、找資料、照格式
+資料｜School Fair Sales: Friday — 18 lunches, 24 drinks. Saturday — 30 lunches, 32 drinks. Sunday — 12 lunches, 20 drinks. Only Saturday and Sunday lunch sales funded the art club.
+① On which day were the most drinks sold?〔A Friday／B Saturday／C Sunday〕｜答：B。｜析：只比飲料欄，24、32、20中32最高。
+② How many lunches funded the art club? Write a number only.｜答：**42**。｜析：只加週六30與週日12，週五排除，答案只寫數字。
+③ Which sold more on Friday, lunches or drinks? Answer in one word.｜答：*Drinks.*｜析：24大於18，一字作答即可。
+④ How many more lunches were sold on Saturday than on Sunday? Write a number only.｜答：**18**。｜析：*how many more … than* 問差值，用30－12。
+⑤ Which day is excluded from lunch sales that funded the art club? Copy the day from the record.｜答：*Friday.*｜析：補助只含週六與週日，照資料抄出排除的日期。
+⑥ How many drinks were sold over the three days? Write a number only.｜答：**76**。｜析：*over the three days* 要加飲料欄24＋32＋20，藝術社的限制只適用午餐。
+## E｜考場取分 20～21
+### 20｜限時跳題｜6題一組，用90秒試作答順序
+做法｜第一輪先答看得到線索的題。卡住就標記，第二輪回頭。時間到後記第一輪答對、回頭補對、最後未答各幾題。
+① The bus leaves at 7:40. Arrive ten minutes early. When should you arrive?｜答：*By 7:30.*｜析：看到 *early* 就往前減。
+② The event was delayed _____ a power cut.〔*because / because of*〕｜答：*because of*。｜析：後面是名詞片語，可快速判斷。
+③ The woman whose bike was stolen filed a report. Who filed a report?｜答：*The woman whose bike was stolen.*｜析：先找主句動詞 *filed*，再帶回限定主詞的資訊。
+④ The lights remained on _____ nobody was in the office.〔*although / because*〕｜答：*although*。｜析：沒人在辦公室，燈卻還開著，前後是讓步關係。
+⑤ Registration opens Wednesday for members and Friday for everyone else. When can nonmembers register?｜答：*On Friday.*｜析：把 *nonmembers* 對應到 *everyone else*。
+⑥ The first proposal was rejected, but a revised one was approved. Which proposal was accepted?｜答：*The revised proposal.*｜析：*but* 後才有核准資訊，*approved* 對應 *accepted*。
+### 21｜選擇題排除｜刪得有理由，改得有證據
+① Entry is free for children under 10. Who qualifies?〔A age 9／B age 10／C age 11〕｜答：A。｜析：*under 10* 排除10與以上。
+② The contest requires at least 200 words. Which meets the minimum?〔A 180／B 199／C 200〕｜答：C。｜析：*at least* 包含最低值。
+③ Only members may borrow equipment. Who qualifies?〔A a member／B a visitor／C a member’s friend who has not joined〕｜答：A。｜析：資格看本人是否是會員，朋友身分無法代替。
+④ Applications close before noon. Which is on time?〔A 11:59／B 12:00／C 12:01〕｜答：A。｜析：*before noon* 排除正午與之後。
+⑤ Tickets can be exchanged but not refunded. What is allowed?〔A exchanging a ticket／B getting the money back／C receiving a cash refund〕｜答：A。｜析：*but not refunded* 排除兩種退款表述。
+⑥ Both forms must be signed. Which submission meets the rule?〔A neither signed／B one signed／C both signed〕｜答：C。｜析：*both* 要求兩張都簽，簽一張不夠。
+## F｜翻譯與作文 22～25
+### 22｜中譯英｜先寫主幹，再補原意
+① 昨天我在公車站遇見了我的英文老師。｜參考答：*I met my English teacher at the bus stop yesterday.*｜析：主幹是 *I met my English teacher*，再補地點與過去時間。
+② 雖然題目很難，她還是試著回答。｜參考答：*Although the question was difficult, she still tried to answer it.*｜析：用 *although* 表讓步，*try to answer* 保留「試著回答」。
+③ 如果明天下雨，我們會改在室內練習。｜參考答：*If it rains tomorrow, we will practice indoors instead.*｜析：*if* 子句用 *rains*，主句表未來安排，*instead* 留住「改成」。
+④ 這是我上週借的那本書。｜參考答：*This is the book I borrowed last week.*｜析：主幹 *This is the book*，後面補是哪一本書。
+⑤ 她為了省時間，決定搭火車。｜參考答：*She decided to take the train to save time.*｜析：先交代決定與方式，*to save time* 補目的。
+⑥ 自從搬到這裡，我已經交了幾個新朋友。｜參考答：*I have made several new friends since I moved here.*｜析：*since I moved here* 表起點，現在完成式呈現搬來之後累積的結果。
+### 23｜作文切題｜每個題幹動詞都有對應內容
+① *Describe one benefit and one problem of group work.*｜參考重點：*We can share ideas, but some members may do more work than others.*｜析：需分別寫好處和問題，兩者缺一就漏答。
+② *State whether you support a shorter school day and give one reason.*｜參考重點：*I support a shorter school day because students would have more time for sleep and exercise.*｜析：*I support* 表立場，*because* 後才完成理由。
+③ *Describe a mistake you made and explain what you changed afterward.*｜參考重點：*I missed a deadline because I forgot to check the calendar. After that, I set a reminder two days before each deadline.*｜析：要交代自己的錯誤和後續改變。
+④ *Compare studying alone and studying with friends. State which you prefer.*｜參考重點：*Studying alone helps me focus, while studying with friends lets me ask questions. I prefer studying alone before a test.*｜析：要寫兩者差異，也要明說偏好。
+⑤ *Suggest one way to reduce food waste at school and explain how it would work.*｜參考重點：*Let students choose smaller portions. Those who need more can ask for a second serving.*｜析：方案要有操作步驟，讀者才知道如何減少浪費。
+⑥ *Describe a time you helped someone and explain what you learned.*｜參考重點：*I showed a new student how to find his classroom. I learned that giving clear directions can make someone feel less nervous.*｜析：第一句是事件，第二句才完成心得要求。
+### 24｜作文表達｜把空泛句換成可看見的動作
+① *Make this more specific: “The trip was fun.”*｜參考答：*On the trip, my classmates and I built a small raft and tested it in a pool.*｜析：補具體活動，讀者能看見有趣在哪。
+② *Rewrite: “My teacher helped me a lot.”*｜參考答：*My teacher drew a timeline to help me choose the correct verb tense.*｜析：寫出老師用了什麼方法，以及幫你解了哪個問題。
+③ *Rewrite: “The library is a good place.”*｜參考答：*The library has quiet desks where I can finish my homework before taking the bus home.*｜析：補場所特點與實際用途。
+④ *Rewrite: “I improved my English.”*｜參考答：*After a month of practice, I could describe a picture in three complete English sentences.*｜析：把「進步」換成讀者能檢查的成果。
+⑤ *Rewrite: “The team had many problems.”*｜參考答：*Two members edited different copies of the same file, so we had to combine their changes before the deadline.*｜析：交代具體問題與它造成的額外工作。
+⑥ *Rewrite: “The new rule was bad.”*｜參考答：*The new rule gave students only five minutes to move between buildings, so several arrived late for class.*｜析：把評價落到可說明的限制與結果。
+### 25｜作文組織｜讀題後，先定兩段功能
+① *Describe a school problem and propose one solution.*｜參考骨架：P1 *Describe long lunch lines.* P2 *Explain how staggered lunch times would help.*｜析：第二段的解法要正面回應排隊問題。
+② *Describe a challenge and explain what you learned from it.*｜參考骨架：P1 *Describe getting lost during a trip.* P2 *Explain how asking for directions taught you to seek help earlier.*｜析：第二段要從事件帶出學到的做法。
+③ *Compare two study habits and recommend one for exam week.*｜參考骨架：P1 *Compare rereading with self-testing.* P2 *Recommend one and explain how to use it during exam week.*｜析：比較完成後，還要回到指定情境做建議。
+④ *Describe a change in your town and explain its effects.*｜參考骨架：P1 *Describe the new bike lanes.* P2 *Explain the effects on students and drivers.*｜析：第一段說改了什麼，第二段說誰受到什麼影響。
+⑤ *State your opinion on school uniforms and address one opposing view.*｜參考骨架：P1 *State and explain your position.* P2 *Present one objection and respond to it.*｜析：要寫出反方意見，並讓自己的回應能對上它。
+⑥ *Describe a photo of volunteers cleaning a beach. Then explain how students could join a similar activity.*｜參考骨架：P1 *Describe what the volunteers are doing.* P2 *Explain where to sign up and what students should bring.*｜析：先描述圖中所見，再轉到可執行的參與方式。
+## G｜校內所學帶到新題 26～30
+### 26｜Pairwork → 作文｜先講觀點，再加理由與例子
+① *Should students choose their own seats?*｜參考答：*Sometimes, because different tasks need different partners. For a speaking task, I could sit with someone who wants to practice conversation.*｜析：*sometimes* 限定立場，例子說明什麼時候適合。
+② *Should schools provide more quiet study spaces?*｜參考答：*Yes, because some students need a quiet place to focus. For example, an empty classroom could open before school.*｜析：先說需求，再提供一個具體場地方案。
+③ *Should classes start later?*｜參考答：*Yes, because students with long commutes may get more sleep. For example, a student who takes two buses might have more time to rest.*｜析：理由與例子都聚焦通勤學生。
+④ *Should club members rotate leadership roles?*｜參考答：*Yes, because more people would get practice leading. For example, a different member could run each meeting.*｜析：例子說清楚如何輪流。
+⑤ *Is studying with a partner useful before an exam?*｜參考答：*It can be, because partners can spot each other’s mistakes. For example, my partner can ask me to explain why an option is wrong.*｜析：把「互相幫忙」落到一個可做的學習動作。
+⑥ *Should students be allowed to revise a graded essay?*｜參考答：*Yes, because revision lets students use feedback. For example, they could add a specific detail after a teacher marks a sentence as vague.*｜析：同伴先重述立場、理由與例子，再把口答寫成一段。
+### 27｜課文轉用｜保留詞塊或句型，換人物、任務與理由
+① 用 *make a decision about* 寫社團活動。｜參考答：*Our club needs to make a decision about its next project.*｜析：保留 *about* 帶決定事項，情境換成社團。
+② 用 *hold a meeting* 寫運動隊。｜參考答：*The team held a meeting before the match.*｜析：搭配不變，過去時間用 *held*。
+③ 用 *pay attention to* 寫旅行提醒。｜參考答：*Pay attention to the last bus time.*｜析：*to* 後接需要留意的資訊。
+④ 用 *although* 寫讀書情境。｜參考答：*Although the room was noisy, I finished reading the passage.*｜析：保留讓步句型，換成「環境不利、仍完成」。
+⑤ 用 *not only … but also …* 寫圖書館。｜參考答：*The library not only lends books but also offers study rooms.*｜析：兩邊用平行動詞 *lends / offers*。
+⑥ 用 *make a decision*、*hold a meeting* 和 *although* 寫一次班級活動。｜參考答：*We held a meeting to make a decision about the class party. Although we preferred an outdoor event, we chose the gym because rain was expected.*｜析：兩組搭配交代行動，讓步句補偏好與決定的落差。
+### 28｜帶著我的判斷去問｜每題先提出答案，再說證據
+提問句型｜*I chose ___ because the text says ___. Is that enough evidence?*
+① The ground was wet, and several people carried umbrellas. Did it definitely rain in the last five minutes?｜答：*We cannot tell.*｜析：濕地與雨傘提供線索，無法確定「最近五分鐘」。
+② Mina left the café after seeing the long line. Why did she probably leave?｜答：*She did not want to wait that long.*｜析：長隊和離開的順序支持合理推論，題目也用 *probably*。
+③ The sign said “No bicycles inside.” Jo left her bike by the entrance. Why?｜答：*Bicycles were not allowed inside.*｜析：告示已明示理由，可直接引用原文。
+④ The teacher asked for the report by Friday. Leo submitted it on Thursday. Was he late?｜答：*No.*｜析：*by Friday* 是最晚週五，週四符合期限。
+⑤ Hana read the instructions twice before answering. Can we conclude that she got every answer right?｜答：*No.*｜析：重讀只證明她有核對，題幹沒有提供答題結果。
+⑥ The lockers were full, so Mina kept her bag with her. Did Mina prefer carrying it?｜答：*The text does not tell us.*｜析：*so* 給的是當下原因，不能據此確定個人偏好。
+### 29｜AI給提示，關掉AI自己改｜六題混合驗收
+做法｜先請AI只指出錯誤類型，自己改完。隔天關掉AI重做以下題目，用錯誤類型記錄成效。
+① Correct: *Many student walk to school.*｜答：*Many students walk to school.*｜析：*many* 後可數名詞用複數，*walk* 已經對。
+② Correct: *A few students brings lunch.*｜答：*A few students bring lunch.*｜析：複數主詞 *students* 搭配 *bring*。
+③ Correct: *Each student have a locker.*｜答：*Each student has a locker.*｜析：*each student* 在這句是單數主詞。
+④ Correct: *She explained the rule clear.*｜答：*She explained the rule clearly.*｜析：用副詞描述 *explained* 的方式。
+⑤ Correct: *Although it rained, but the game continued.*｜答：*Although it rained, the game continued.*｜析：保留 *although* 引出讓步子句，主句前刪去重複連接的 *but*。
+⑥ Correct: *If it will rain tomorrow, we will stay home.*｜答：*If it rains tomorrow, we will stay home.*｜析：這個未來條件句中，*if* 子句用現在式。
+### 30｜平日十分鐘，週末換題｜三組同考點驗收
+① 平日｜Join with *however*: *The room was small. It held fifty people.*｜答：*The room was small. However, it held fifty people.*｜析：「空間小」讓人預期容納少，後句交代實際能容納50人。
+② 週末｜*The app was easy to use. However, few students kept using it.* Did ease of use guarantee continued use?｜答：*No.*｜析：前後落差在「好上手」與「少人繼續用」，能否讀出落差是驗收重點。
+③ 平日｜What is the main clause? *The book that I borrowed yesterday was easy to read.*｜答：*The book was easy to read.*｜析：先取出修飾 *book* 的關係子句。
+④ 週末｜Find the main clause: *The messages that arrived after midnight were deleted.*｜答：*The messages were deleted.*｜析：同樣排除 *that* 子句，但主句換成被動語態。
+⑤ 平日｜*Some students forgot their pencils.* Does the sentence say that all students forgot them?｜答：*No.*｜析：觀察 *some* 和 *all* 的範圍差異。
+⑥ 週末｜*Most shops close before nine.* Which is supported?〔A Every shop closes before nine.／B More than half close before nine.〕｜答：B。｜析：範圍線索換成 *most*，仍須核對選項有沒有擴大原文。
+## 107班 Exit Ticket｜做完一組，留下一條可用的判斷
+節點＿＿｜我原本選＿＿｜真正線索＿＿｜下一題先做＿＿｜新題預估對＿＿題／實際對＿＿題。
+</script>
+
+<script>
+const $=s=>document.querySelector(s);
+const L="A-Za-z\\u00C0-\\u017F";
+const EN=new RegExp(`[${L}$*][${L}0-9'’\\-.:%$*…]*(?:[\\s,;:?!()"“”/&–—_+=.*…→-]+[${L}0-9$*][${L}0-9'’\\-.:%$*…]*)*[.?!)"”*…]*`,'g');
+const ANS_LABEL=/^(答案|答案與解析|解析|新題答案|新題答案與解析|參考答案|參考答案與解析|參考短答|參考口答|修正版與解析|A參考骨架|B參考骨架)$/;
+const ANS_PART=/^(答|析|參考答|參考重點|參考骨架)：/;
+
+function md(p){
+  let h=p.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  h=h.replace(EN,m=>/[a-z]{2,}/.test(m)?`<span class="en">${m}</span>`:m);
+  return h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*([^*]+?)\*/g,'<i>$1</i>');
+}
+function renderLine(l){
+  const parts=l.split('｜');let h='',tip=false;
+  for(let i=0;i<parts.length;i++){
+    const p=parts[i],last=i===parts.length-1;
+    if(ANS_PART.test(p)){h+=`<div class="ans">${md(p)}</div>`;continue;}
+    if(!last&&p.length<=14&&!/[「①-⑩*]/.test(p[0])&&!/「/.test(p)){
+      h+=`<span class="chip">${md(p)}</span>`;
+      if(p==='下次怎麼做')tip=true;
+      if(ANS_LABEL.test(p)){h+=`<div class="ans">${md(parts.slice(i+1).join('｜'))}</div>`;break;}
+      continue;
+    }
+    h+=`<span>${md(p)}</span>${last?'':' '}`;
+  }
+  return `<div class="ln${tip?' tip':''}">${h}</div>`;
+}
+const SKIPN=/[分班題個秒字歲位人年天次句格張本件]/;
+function nodesOf(it){
+  const s=new Set();const t=it.title||'';
+  let m=t.match(/^(\d{2})｜/);
+  if(m){s.add(+m[1]);return s;}
+  if(!t&&(m=it.lines[0].match(/^(\d{2})｜/))){s.add(+m[1]);return s;}
+  const txt=t+' '+it.lines.join(' ');
+  const re=/(?<!\d)(\d{2})(?:～(\d{2}))?(?=[一-鿿、〕])/g;
+  while((m=re.exec(txt))){
+    const a=+m[1],b=m[2]?+m[2]:a,nx=txt[m.index+m[0].length];
+    if(!m[2]&&SKIPN.test(nx))continue;
+    if(b-a>8||a<1||b>30)continue;
+    for(let k=a;k<=b;k++)s.add(k);
+  }
+  return s;
+}
+
+// parse
+const tabs=[];let tab,sec,card;
+$('#src').textContent.split('\n').forEach(r=>{
+  const l=r.trim();if(!l)return;
+  if(l.startsWith('@@ ')){tab={title:l.slice(3),secs:[]};tabs.push(tab);return;}
+  if(l.startsWith('## ')){sec={title:l.slice(3),items:[]};tab.secs.push(sec);card=null;return;}
+  if(l.startsWith('### ')){card={title:l.slice(4),lines:[]};sec.items.push(card);return;}
+  if(card)card.lines.push(l);else sec.items.push({title:null,lines:[l]});
+});
+
+// render
+const app=$('#app');
+tabs.forEach((t,ti)=>{
+  t.el=document.createElement('div');t.el.className='tab';
+  t.el.innerHTML=`<h2>${t.title}</h2>`;
+  t.secs.forEach(s=>{
+    s.el=document.createElement('div');s.el.className='sec';
+    s.el.innerHTML=`<h3>${md(s.title)}</h3>`;
+    s.items.forEach(it=>{
+      const d=document.createElement('div');d.className='item'+(it.title?' card':'');
+      d.innerHTML=(it.title?`<h4>${md(it.title)}</h4>`:'')+it.lines.map(renderLine).join('');
+      if(d.querySelector('.en'))d.insertAdjacentHTML('afterbegin','<button class="spk" title="朗讀英文">🔊</button>');
+      it.el=d;it.text=((it.title||'')+' '+it.lines.join(' ')+' '+s.title).toLowerCase().replace(/\*/g,'');
+      it.nodes=nodesOf(it);
+      s.el.appendChild(d);
+    });
+    t.el.appendChild(s.el);
+  });
+  app.appendChild(t.el);
+  const b=document.createElement('button');b.textContent=t.title;b.onclick=()=>{cur=ti;$('#q').value='';$('#node').value='';apply();scrollTo(0,0);};
+  t.btn=b;$('#tabs').appendChild(b);
+});
+app.insertAdjacentHTML('beforeend','<div class="empty" id="empty" hidden>找不到符合的內容</div>');
+
+// node options
+const names={};
+tabs[0].secs[1].items.forEach(it=>{const m=it.lines[0].match(/^(\d{2})｜([^｜]+)/);if(m)names[+m[1]]=m[2];});
+for(let i=1;i<=30;i++){const o=document.createElement('option');o.value=i;o.textContent=String(i).padStart(2,'0')+' '+(names[i]||'');$('#node').appendChild(o);}
+
+let cur=0;
+function apply(){
+  const q=$('#q').value.trim().toLowerCase(),n=+$('#node').value||0,act=!!(q||n);let total=0;
+  tabs.forEach((t,ti)=>{
+    let tc=0;
+    t.secs.forEach(s=>{
+      let c=0;
+      s.items.forEach(it=>{const ok=(!q||q.split(/\s+/).every(w=>it.text.includes(w)))&&(!n||it.nodes.has(n));it.el.hidden=!ok;if(ok)c++;});
+      s.el.hidden=c===0;tc+=c;
+    });
+    t.el.hidden=act?tc===0:ti!==cur;
+    t.btn.className=!act&&ti===cur?'on':'';
+    if(act)total+=tc;
+  });
+  $('#info').innerHTML=act?`符合 <b>${total}</b> 項（跨全部分頁）`:'點任何<span class="en">blue English text</span>即可發音；🔊 朗讀整張卡的英文。';
+  $('#empty').hidden=!(act&&total===0);
+}
+$('#q').addEventListener('input',apply);
+$('#node').addEventListener('change',apply);
+
+// answers
+function setHide(on){document.querySelectorAll('.ans').forEach(a=>a.classList.toggle('hid',on));localStorage.e107hide=on?1:'';}
+$('#hide').onchange=e=>setHide(e.target.checked);
+if(localStorage.e107hide){$('#hide').checked=true;setHide(true);}
+
+// speech
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){
+  if(!synth)return;
+  voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));
+  const sel=$('#voice');sel.innerHTML='';
+  voices.forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name.replace(/Microsoft |Google /,'')+' ('+v.lang+')';sel.appendChild(o);});
+  const saved=localStorage.e107voice;
+  const pick=voices.find(v=>v.name===saved)||voices.find(v=>v.lang==='en-US'&&/Natural|Aria|Jenny|Google/.test(v.name))||voices.find(v=>v.lang==='en-US')||voices[0];
+  if(pick)sel.value=pick.name;
+}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices;}else{$('#voice').innerHTML='<option>此瀏覽器不支援</option>';}
+$('#voice').onchange=e=>localStorage.e107voice=e.target.value;
+const rate=$('#rate');rate.value=localStorage.e107rate||0.9;$('#rv').textContent=rate.value;
+rate.oninput=()=>{$('#rv').textContent=rate.value;localStorage.e107rate=rate.value;};
+let speakingEl=null;
+function say(text,el){
+  if(!synth)return alert('此瀏覽器不支援語音朗讀，請改用 Chrome 或 Edge。');
+  synth.cancel();if(speakingEl)speakingEl.classList.remove('say');
+  text=text.replace(/_{2,}/g,' blank ').replace(/[\/／]/g,', ').replace(/→/g,', ').replace(/…/g,'...').trim();
+  if(!text)return;
+  const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=+rate.value;
+  const v=voices.find(v=>v.name===$('#voice').value);if(v)u.voice=v;
+  if(el){speakingEl=el;el.classList.add('say');u.onend=u.onerror=()=>el.classList.remove('say');}
+  synth.speak(u);
+}
+$('#stop').onclick=()=>{synth&&synth.cancel();if(speakingEl)speakingEl.classList.remove('say');};
+document.addEventListener('click',e=>{
+  const h=e.target.closest('.ans.hid');
+  if(h){h.classList.remove('hid');return;}
+  const en=e.target.closest('.en');
+  if(en){say(en.textContent,en);return;}
+  const b=e.target.closest('.spk');
+  if(b){
+    const item=b.parentElement;
+    const segs=[...item.querySelectorAll('.en')].filter(s=>!s.closest('.hid')).map(s=>{const t=s.textContent.trim();return /[.?!"”]$/.test(t)?t:t+'.';});
+    say(segs.join(' '),item);
+  }
+});
+apply();
+</script>
+</body>
+</html>

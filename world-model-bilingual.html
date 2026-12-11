@@ -1,0 +1,1392 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>世界模型思維｜雙語學習APP</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#22252b;--mut:#6b7078;--line:#e4e0d6;--old:#b4533e;--oldbg:#fbeee9;--new:#1f7a5c;--newbg:#e6f4ee;--en:#2f4f8f}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{position:sticky;top:0;z-index:5;background:rgba(246,244,239,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 14px 0}
+.top,.ctrl,nav{max-width:960px;margin:0 auto}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.app{font-size:18px;margin:0;white-space:nowrap}
+.app small{font-size:12px;color:var(--mut);font-weight:500;margin-left:6px}
+#q{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:5px 11px;cursor:pointer;font-size:14px}
+.seg button.on{background:var(--ink);color:#fff}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 11px;cursor:pointer;font-size:14px}
+select{border:1px solid var(--line);border-radius:8px;padding:4px;font-size:14px;background:#fff}
+#info{color:var(--mut);font-size:13px}
+nav{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:9px}
+nav button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:14px;cursor:pointer;line-height:1.25}
+nav button small{display:block;font-size:10.5px;color:var(--mut)}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+nav button.on small{color:#cfd3da}
+nav.dim button{opacity:.45}
+main{max-width:960px;margin:0 auto;padding:6px 14px 60px}
+.mt{font-size:21px;margin:20px 0 4px}
+.mt small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:#faf8f3;border-bottom:1px solid var(--line)}
+.gh h2{font-size:16px;margin:0}
+.gh h2 small{display:block;font-weight:500;color:var(--mut);font-size:12.5px}
+.playg{flex:none}
+.item{position:relative;padding:10px 52px 10px 14px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item.playing{background:#fff6d6}
+.zh{margin:0;font-size:15.5px}
+.en{margin:2px 0 0;font-size:14.5px;color:var(--en)}
+.row{display:flex;gap:9px;align-items:flex-start;padding:3px 0}
+.tag{flex:none;font-size:12px;font-weight:700;border-radius:6px;padding:2px 5px;min-width:52px;text-align:center;line-height:1.3}
+.tag i{display:block;font-style:normal;font-weight:500;font-size:10px}
+.t0{background:var(--oldbg);color:var(--old)}
+.t1{background:var(--newbg);color:var(--new)}
+.t2{background:#eef0fb;color:#3a4fa8}
+.t3{background:#fdf3dc;color:#9a6a00}
+.row.a .zh{color:#7a5148}
+.row.b .zh{font-weight:600}
+.spk{position:absolute;right:9px;top:10px;border:0;background:#e9eefa;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:16px}
+.spk:hover{background:#d6e0f7}
+.L-zh .en{display:none}
+.L-en .zh{display:none}
+.quiz .row.b .txt{filter:blur(7px);cursor:pointer;user-select:none}
+.quiz .row.b.show .txt{filter:none}
+mark{background:#ffe58a;border-radius:3px;padding:0 1px}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+@media(max-width:560px){.app small{display:none}.zh{font-size:15px}.en{font-size:14px}}
+</style>
+</head>
+<body class="L-both">
+<header>
+  <div class="top">
+    <h1 class="app">世界模型思維<small>World Model Thinking · 雙語</small></h1>
+    <input id="q" type="search" placeholder="搜尋中文或英文 Search…" autocomplete="off">
+  </div>
+  <div class="ctrl">
+    <div class="seg" id="lang"><button data-v="both">中英</button><button data-v="zh">中</button><button data-v="en">EN</button></div>
+    <label>語速 <select id="rate"><option value="0.7">0.7 慢</option><option value="0.85">0.85</option><option value="1">1.0</option><option value="1.15">1.15 快</option></select></label>
+    <label><input type="checkbox" id="quiz"> 遮住新模型（自我測驗）</label>
+    <button class="btn" id="playall">▶ 播放此頁</button>
+    <button class="btn" id="stop">■ 停止</button>
+    <span id="info"></span>
+  </div>
+  <nav id="tabs"></nav>
+</header>
+<main id="main"></main>
+<script>const DATA=[];</script>
+
+<script>DATA.push({zh:'百條思維升級',en:'100 Mindset Upgrades',a:['舊','Old'],b:['新','New'],text:`
+## 新舊預測模型｜核心定義 | Old vs New Prediction Models: Core Definition
+舊模型：用過去的經驗、情緒與習慣，直接判定未來。 | Old model: judge the future directly from past experience, emotions and habits.
+新模型：根據現實資訊、關鍵變數與行動回饋，持續更新未來的預測。 | New model: keep updating predictions of the future based on real information, key variables and feedback from action.
+舊模型：過去如此→未來也會如此。 | Old model: it was so in the past → it will be so in the future.
+新模型：改變條件→預測結果→實際驗證→更新模型。 | New model: change conditions → predict results → test in reality → update the model.
+## 01｜考試模型：提高學習力 | 01 Exam Model: Boost Learning Power
+01 我英文不好，考試一定差。⟶找出失分弱點，改變方法就有進步空間。 | My English is bad, so I'll definitely do badly on the test.⟶Find where I lose points; changing methods leaves room to improve.
+02 我數學沒有天分。⟶更新理解方式，透過練習提升能力。 | I have no talent for math.⟶Update how I understand it and build skill through practice.
+03 上次不及格，下次也不會過。⟶修正失分原因，用新題目驗證進步。 | I failed last time, so I'll fail next time too.⟶Fix the causes of lost points and test progress with new questions.
+04 讀書時間越長，成績越好。⟶有效的學習方法，才能提高時間報酬率。 | The longer I study, the better my grades.⟶Effective methods are what raise the return on study time.
+05 看懂答案就是學會了。⟶能獨立解答新題目，才是真正掌握。 | Understanding the answer means I've learned it.⟶Only solving new problems on my own shows real mastery.
+06 單字背過就不會忘。⟶透過間隔複習與主動回憶強化記憶。 | Once I memorize a word, I won't forget it.⟶Strengthen memory with spaced review and active recall.
+07 考試成績靠運氣。⟶有效訓練可以提高答對機率。 | Test scores depend on luck.⟶Effective training raises the chance of correct answers.
+08 題目太難，只能放棄。⟶拆解難題，找出可以突破的部分。 | The question is too hard, so I give up.⟶Break the problem down and find the part I can crack.
+09 考前熬夜可以多拿分。⟶充足睡眠有助維持記憶與作答能力。 | Staying up late before a test earns more points.⟶Enough sleep helps keep memory and test performance strong.
+10 分數決定我的價值。⟶分數是檢驗學習模型的回饋資訊。 | My score decides my worth.⟶A score is feedback that tests my learning model.
+## 02｜身體模型：提高生命能量 | 02 Body Model: Boost Life Energy
+11 年輕人熬夜沒關係。⟶睡眠不足可能累積健康成本。 | Staying up late is fine when you're young.⟶Lack of sleep may build up health costs.
+12 累了喝咖啡就好。⟶找出疲勞背後的真正原因。 | When tired, just drink coffee.⟶Find the real cause behind the fatigue.
+13 不吃早餐可以節省時間。⟶觀察飲食如何影響精神與專注力。 | Skipping breakfast saves time.⟶Observe how eating affects energy and focus.
+14 運動會浪費讀書時間。⟶適量運動有助維持體能與學習效率。 | Exercise wastes study time.⟶Moderate exercise helps maintain fitness and learning efficiency.
+15 身體不舒服，忍一下就好。⟶辨識身體警訊，必要時尋求醫療協助。 | If I feel unwell, I'll just put up with it.⟶Recognize warning signs and seek medical help when needed.
+16 心情不好就吃零食。⟶建立運動、書寫、談話等情緒出口。 | When I'm upset, I eat snacks.⟶Build emotional outlets like exercise, writing and talking.
+17 睡得越少，能做的事情越多。⟶睡眠不足可能降低整體執行效率。 | The less I sleep, the more I can get done.⟶Lack of sleep may lower overall efficiency.
+18 現在沒有生病就是健康。⟶健康需要透過日常習慣持續維護。 | Not being sick now means I'm healthy.⟶Health needs ongoing care through daily habits.
+19 疲勞代表自己不夠努力。⟶疲勞可能是身體需要恢復的訊號。 | Being tired means I'm not trying hard enough.⟶Fatigue may be a signal that the body needs to recover.
+20 身體可以無限消耗。⟶能量需要補充、恢復與管理。 | My body can be used up without limit.⟶Energy needs refueling, recovery and management.
+## 03｜時間模型：提高執行力 | 03 Time Model: Boost Execution
+21 明天再做也來得及。⟶今天先完成一部分，降低明天的壓力。 | There's still time to do it tomorrow.⟶Finish part of it today to lower tomorrow's pressure.
+22 玩一下不會影響進度。⟶先計算娛樂的時間與機會成本。 | Playing a bit won't affect my progress.⟶First count the time and opportunity cost of fun.
+23 作業十分鐘就能完成。⟶記錄實際時間，修正估算模型。 | Homework will only take ten minutes.⟶Record the actual time and correct my estimation model.
+24 時間不夠只能熬夜。⟶提前拆解任務，調整優先順序。 | Not enough time means staying up late.⟶Break tasks down early and adjust priorities.
+25 有空再讀書。⟶主動安排固定的學習時間。 | I'll study when I'm free.⟶Actively schedule fixed study time.
+26 每件事情都很重要。⟶優先處理對目標影響最大的事情。 | Everything is important.⟶Handle what affects my goal most first.
+27 行程排滿才叫充實。⟶保留休息與意外事件的緩衝時間。 | A packed schedule means a full life.⟶Keep buffer time for rest and the unexpected.
+28 等有動力再開始。⟶先完成最小行動，逐步建立動力。 | I'll start when I feel motivated.⟶Do the smallest action first and build motivation step by step.
+29 今天浪費時間沒關係。⟶每天的時間分配會形成長期差距。 | Wasting time today doesn't matter.⟶How I spend each day creates long-term gaps.
+30 時間表制定後就不能改。⟶根據實際進度持續更新計畫。 | A schedule can't change once it's made.⟶Keep updating the plan based on actual progress.
+## 04｜空間模型：降低混亂成本 | 04 Space Model: Lower the Cost of Clutter
+31 東西隨便放，找得到就好。⟶物品固定位置，降低尋找成本。 | Put things anywhere, as long as I can find them.⟶Give items fixed places to cut search costs.
+32 書桌混亂不影響讀書。⟶減少環境干擾，提高專注機率。 | A messy desk doesn't affect studying.⟶Reduce distractions to raise the chance of focus.
+33 東西用完以後再整理。⟶隨手歸位，避免混亂持續累積。 | I'll tidy up after I finish using things.⟶Put things back right away so mess doesn't pile up.
+34 書包塞得下就好。⟶分類收納，提高物品使用效率。 | As long as it fits in my bag, it's fine.⟶Sort and store items to use them more efficiently.
+35 教室髒亂是別人的問題。⟶共同空間的品質會影響每個人。 | A dirty classroom is someone else's problem.⟶The quality of shared spaces affects everyone.
+36 東西不見再買就好。⟶建立收納系統，減少重複支出。 | If I lose something, I'll just buy another.⟶Build a storage system to avoid paying twice.
+37 手機放在旁邊也能專心。⟶移除刺激源，降低分心機率。 | I can focus with my phone beside me.⟶Remove the trigger to lower the chance of distraction.
+38 環境不好只能接受。⟶主動重新設計可以改變的環境。 | A bad environment just has to be accepted.⟶Actively redesign the parts of the environment I can change.
+39 東西越多越方便。⟶保留必要物品，降低管理成本。 | The more stuff, the more convenient.⟶Keep only what's needed to lower management costs.
+40 等到很亂再一次整理。⟶每天維護秩序，避免混亂堆積。 | I'll clean everything once it gets really messy.⟶Keep order daily so clutter doesn't build up.
+## 05｜掃地模型：提高環境品質 | 05 Cleaning Model: Improve Environment Quality
+41 掃地只是為了應付老師。⟶掃地是為了改善共同生活品質。 | Sweeping is just to satisfy the teacher.⟶Sweeping improves the quality of our shared life.
+42 今天偷懶一次沒有差別。⟶重複偷懶會增加其他人的負擔。 | Slacking off once today makes no difference.⟶Repeated slacking adds to everyone else's burden.
+43 看起來乾淨就可以了。⟶檢查死角，確認實際清潔成果。 | If it looks clean, that's enough.⟶Check the corners and confirm the real result.
+44 垃圾滿了再處理。⟶建立固定清理時間，避免垃圾堆積。 | I'll deal with the trash when it's full.⟶Set a fixed cleaning time so trash doesn't pile up.
+45 掃不乾淨就多掃幾次。⟶改善清潔工具與操作流程。 | If it isn't clean, just sweep a few more times.⟶Improve the cleaning tools and process.
+46 別人亂丟垃圾，我也可以。⟶不複製混亂，主動建立秩序。 | Others litter, so I can too.⟶Don't copy the mess; build order actively.
+47 老師沒看到就不用掃。⟶自主管理不依賴外部監督。 | If the teacher isn't watching, no need to sweep.⟶Self-management doesn't depend on outside supervision.
+48 大家隨便掃一掃就好。⟶明確劃分責任區，避免重複與遺漏。 | Everyone can just sweep a bit anywhere.⟶Assign clear zones to avoid overlaps and gaps.
+49 掃完地就不關我的事。⟶持續維護環境，降低下次清潔成本。 | After sweeping, it's none of my business.⟶Keep maintaining the space to lower the next cleaning cost.
+50 教室髒了就增加掃地時間。⟶從源頭減少垃圾與髒污的產生。 | If the classroom is dirty, sweep longer.⟶Reduce trash and dirt at the source.
+## 06｜班務模型：提高責任與合作 | 06 Class Duty Model: Boost Responsibility and Teamwork
+51 老師沒有交代就不用做。⟶主動觀察班級需要解決的問題。 | If the teacher didn't ask, I don't need to do it.⟶Actively notice problems the class needs to solve.
+52 班務都是幹部的責任。⟶班級運作需要每個人的合理分工。 | Class duties are the class officers' job.⟶Running a class needs fair roles for everyone.
+53 答應了就代表完成了。⟶確認實際成果，建立責任閉環。 | Saying yes means it's done.⟶Confirm the actual result to close the responsibility loop.
+54 忘記任務只是偶然。⟶建立提醒機制與任務清單。 | Forgetting a task is just an accident.⟶Set up reminders and a task list.
+55 同學不配合就是不乖。⟶檢查規則、分工與溝通是否有效。 | Classmates who don't cooperate are just being bad.⟶Check whether the rules, roles and communication work.
+56 活動當天再開始準備。⟶提前規劃與演練，降低失誤機率。 | We'll start preparing on the day of the event.⟶Plan and rehearse early to lower the chance of mistakes.
+57 能力強的人就應該多做。⟶公平分配責任，才能維持長期合作。 | Capable people should just do more.⟶Fairly shared duties keep teamwork going long-term.
+58 有人犯錯就應該責罵。⟶找出錯誤原因，改善運作流程。 | Whoever makes a mistake should be scolded.⟶Find the cause of the mistake and improve the process.
+59 班級秩序只能依靠老師。⟶建立學生自主負責的管理系統。 | Class order depends only on the teacher.⟶Build a system where students manage themselves.
+60 做好自己的事情就夠了。⟶也能主動改善共同環境，創造共同價值。 | Doing my own work is enough.⟶I can also improve our shared space and create shared value.
+## 07｜上癮模型：掌控注意力 | 07 Addiction Model: Master Your Attention
+61 再滑五分鐘就會停止。⟶設定明確停止時間，避免無限延長。 | I'll stop after five more minutes of scrolling.⟶Set a clear stop time to avoid endless extensions.
+62 我想停止就一定能停止。⟶檢查實際使用紀錄，驗證自控能力。 | I can stop whenever I want.⟶Check the actual usage log to test self-control.
+63 玩遊戲只是單純放鬆。⟶觀察遊戲是否影響睡眠與學業。 | Gaming is just relaxing.⟶Watch whether games affect sleep and schoolwork.
+64 無聊就一定要滑手機。⟶建立閱讀、運動等替代活動。 | When bored, I must scroll my phone.⟶Build alternatives like reading and exercise.
+65 心情不好就一直看短影片。⟶辨識真正的情緒需求並適當處理。 | When upset, I watch short videos nonstop.⟶Identify the real emotional need and handle it well.
+66 手機通知一定要馬上看。⟶主動決定注意力應該放在哪裡。 | I must check every notification right away.⟶Decide for myself where my attention goes.
+67 上癮只是意志力太差。⟶檢查獎勵機制、情緒需求與環境刺激。 | Addiction is just weak willpower.⟶Examine reward loops, emotional needs and environmental triggers.
+68 每天發誓不玩就有效。⟶增加使用門檻，降低誘惑來源。 | Swearing every day not to play will work.⟶Add friction to use and reduce sources of temptation.
+69 演算法推薦什麼就看什麼。⟶主動選擇能增加能力的資訊。 | I watch whatever the algorithm recommends.⟶Actively choose information that builds my abilities.
+70 自由就是想玩多久就玩多久。⟶自由是想停止時，真的有能力停止。 | Freedom is playing as long as I want.⟶Freedom is truly being able to stop when I want to.
+## 08｜情緒模型：保留選擇權 | 08 Emotion Model: Keep Your Power to Choose
+71 我很焦慮，所以一定會失敗。⟶焦慮是一種感受，不是未來的預言。 | I'm anxious, so I'll surely fail.⟶Anxiety is a feeling, not a prophecy of the future.
+72 我很生氣，所以一定是他錯。⟶區分情緒、事實與自己的解讀。 | I'm angry, so he must be wrong.⟶Separate emotions, facts and my own interpretation.
+73 我不開心，今天就完了。⟶情緒會改變，行動仍然可以選擇。 | I'm unhappy, so today is ruined.⟶Emotions change, and I can still choose my actions.
+74 被批評就是被否定。⟶辨識哪些回饋值得吸收與修正。 | Being criticized means being rejected.⟶Identify which feedback is worth taking in and acting on.
+75 我很害怕，所以不能做。⟶從低風險的小行動開始累積經驗。 | I'm scared, so I can't do it.⟶Start with small, low-risk actions to build experience.
+76 情緒來了就必須發洩。⟶選擇不傷害自己與他人的表達方式。 | When emotions come, I must let them out.⟶Choose ways of expression that hurt neither me nor others.
+77 遇到困難只能逃避。⟶拆解問題，尋找資源與支持。 | When things get hard, I can only run away.⟶Break down the problem and look for resources and support.
+78 一次失敗代表我不行。⟶一次結果不足以定義全部能力。 | One failure means I'm no good.⟶One result can't define all my abilities.
+79 我的個性永遠不會改變。⟶透過練習逐步更新反應模式。 | My personality will never change.⟶Update my reaction patterns step by step through practice.
+80 必須心情好才能開始行動。⟶適當的小行動也可能改善情緒。 | I must feel good before I can act.⟶A small, suitable action may also lift my mood.
+## 09｜關係模型：累積信任資產 | 09 Relationship Model: Build Trust Assets
+81 他沒有回訊息就是討厭我。⟶保留其他可能性，不急著下結論。 | He didn't reply, so he must hate me.⟶Keep other possibilities open; don't jump to conclusions.
+82 同學不同意就是故意針對我。⟶觀點不同不代表彼此敵對。 | A classmate disagreeing means they're targeting me.⟶Different views don't make us enemies.
+83 聲音越大就越有道理。⟶用事實、證據與邏輯支持觀點。 | The louder voice is the more right one.⟶Support views with facts, evidence and logic.
+84 大家都這樣做，我也要做。⟶根據自己的目標獨立判斷。 | Everyone does it, so I should too.⟶Judge independently based on my own goals.
+85 拒絕別人就會失去朋友。⟶健康的關係能夠尊重彼此界線。 | Saying no will cost me friends.⟶Healthy relationships respect each other's boundaries.
+86 幫助別人就是自己吃虧。⟶合理合作可以創造共同利益。 | Helping others means I lose out.⟶Fair cooperation can create shared benefits.
+87 犯錯不能承認，否則很丟臉。⟶承認錯誤並修正，有助累積信任。 | I can't admit mistakes, or I'll lose face.⟶Admitting and fixing mistakes helps build trust.
+88 關係不好只能繼續忍耐。⟶透過溝通、調整界線或求助改善關係。 | In a bad relationship, I can only keep enduring.⟶Improve it by communicating, adjusting boundaries or seeking help.
+89 朋友越多代表自己越成功。⟶關係品質比關係數量更重要。 | More friends means more success.⟶The quality of relationships matters more than the number.
+90 別人應該知道我的需求。⟶主動清楚表達，降低彼此誤解。 | Others should know what I need.⟶Express myself clearly to reduce misunderstandings.
+## 10｜人生模型：創造未來可能 | 10 Life Model: Create Future Possibilities
+91 家庭背景決定我的一生。⟶家庭背景是初始條件，不是最終結果。 | My family background decides my whole life.⟶Family background is a starting condition, not the final result.
+92 現在的成績決定未來。⟶能力與選擇可以持續更新。 | My current grades decide my future.⟶Abilities and choices can keep being updated.
+93 沒有天分就不需要努力。⟶有效訓練可以逐步增加能力。 | Without talent, there's no point trying.⟶Effective training can gradually build ability.
+94 畢業後再開始培養能力。⟶現在就能累積未來需要的資產。 | I'll build skills after graduation.⟶I can start building the assets I'll need right now.
+95 AI會讓我失去工作。⟶學習與AI合作，增加解決問題的能力。 | AI will take my job.⟶Learn to work with AI and grow my problem-solving power.
+96 讀書只是為了應付考試。⟶學習是為了增加未來的人生選擇權。 | Studying is just for passing tests.⟶Learning expands my future life choices.
+97 賺錢就是找到一份工作。⟶培養解決需求與創造價值的能力。 | Making money just means finding a job.⟶Build the ability to meet needs and create value.
+98 失敗代表自己走錯人生。⟶失敗可以提供重新調整方向的資訊。 | Failure means I've taken the wrong path in life.⟶Failure gives information for adjusting direction.
+99 未來只能被動等待。⟶透過今天的選擇逐步塑造未來。 | I can only wait passively for the future.⟶Shape the future step by step through today's choices.
+100 我只能被動適應世界。⟶我也能主動改善環境與世界。 | I can only passively adapt to the world.⟶I can also actively improve my environment and the world.
+## 新舊預測模型｜十大核心差異 | Ten Core Differences
+① 過去決定未來⟶改變條件，更新未來。 | The past decides the future⟶Change conditions, update the future.
+② 情緒決定判斷⟶證據修正判斷。 | Emotions decide judgment⟶Evidence corrects judgment.
+③ 結果定義自己⟶結果檢驗方法。 | Results define me⟶Results test my methods.
+④ 失敗證明無能⟶失敗提供資訊。 | Failure proves incompetence⟶Failure provides information.
+⑤ 習慣控制行動⟶主動設計習慣。 | Habits control actions⟶Actively design habits.
+⑥ 環境控制自己⟶主動改善環境。 | The environment controls me⟶Actively improve the environment.
+⑦ 事後處理問題⟶事前預測風險。 | Handle problems afterward⟶Predict risks beforehand.
+⑧ 追求眼前利益⟶推演長期影響。 | Chase short-term gains⟶Think through long-term effects.
+⑨ 相信固定答案⟶持續驗證模型。 | Believe in fixed answers⟶Keep testing the model.
+⑩ 等待別人改變⟶改變可控變數。 | Wait for others to change⟶Change the variables I control.
+## 107班｜每日六步更新法 | Class 107: Daily Six-Step Update
+① 觀察：現在發生什麼？ | Observe: What is happening now?
+② 建模：為什麼會發生？ | Model: Why is it happening?
+③ 預測：繼續下去會怎樣？ | Predict: What happens if this continues?
+④ 推演：換個方法會怎樣？ | Simulate: What if I try another way?
+⑤ 行動：今天可以改變什麼？ | Act: What can I change today?
+⑥ 更新：結果與預測差多少？ | Update: How far was the result from the prediction?
+## 高中生｜四層人生能力 | Four Levels of Life Ability
+第一層｜被動者：別人提醒才行動。 | Level 1, the Passive: acts only when reminded.
+第二層｜解決者：發現問題就處理。 | Level 2, the Solver: handles problems when found.
+第三層｜預測者：提前預測與預防。 | Level 3, the Predictor: foresees and prevents in advance.
+第四層｜設計者：改善問題生成的結構。 | Level 4, the Designer: improves the structures that create problems.
+## 人生操作系統｜核心金句 | Life OS: Core Sayings
+知識是原料。 | Knowledge is the raw material.
+模型是地圖。 | Models are maps.
+預測是導航。 | Prediction is navigation.
+行動是實驗。 | Action is an experiment.
+錯誤是回饋。 | Mistakes are feedback.
+更新是成長。 | Updating is growth.
+自律是保護未來的選擇權。 | Self-discipline protects your future choices.
+自由是不被過去的模型綁架。 | Freedom is not being held hostage by past models.
+智慧是降低重複犯錯的機率。 | Wisdom lowers the chance of repeating mistakes.
+成長是提高預測精度與解決問題的能力。 | Growth is raising prediction accuracy and problem-solving ability.
+成熟是不需要別人反覆提醒，也能主動管理自己。 | Maturity is managing yourself without needing repeated reminders.
+強者不是永遠不犯錯，而是不斷更新產生錯誤的模型。 | The strong aren't those who never make mistakes, but those who keep updating the models that cause them.
+真正的學習，不只是增加知識，而是升級人生操作系統。 | True learning isn't just adding knowledge, but upgrading your life operating system.
+真正的高維利他，是改善共同系統，讓自己與他人一起變得更好。 | True higher-level altruism improves shared systems so you and others grow better together.
+## 高中生｜四層預測模型升級 | Four-Layer Prediction Model Upgrade
+本體層｜重新定義自己：我就是這樣的人。⟶我的能力與行為模式可以更新。 | Identity, redefine yourself: "That's just who I am."⟶My abilities and behavior patterns can be updated.
+結構層｜重新設計環境：靠意志力對抗所有誘惑。⟶建立支持學習與健康的環境。 | Structure, redesign your environment: fight every temptation with willpower.⟶Build an environment that supports learning and health.
+機制層｜重新理解因果：結果不好，就是我不夠好。⟶找出造成結果的變數與互動機制。 | Mechanism, rethink cause and effect: a bad result means I'm not good enough.⟶Find the variables and interactions that caused the result.
+行動層｜重新建立回饋：重複努力，期待不同結果。⟶改變方法、測量結果、修正誤差。 | Action, rebuild feedback: repeat the same effort and expect different results.⟶Change methods, measure results, correct errors.
+## 107班｜每日預測模型訓練（實例） | Class 107: Daily Prediction Training (Example)
+① 觀察現況：英文單字測驗只對10題 | Observe: only 10 right on the English vocabulary quiz.
+② 找出變數：複習次數不足 | Find variables: not enough review sessions.
+③ 建立假設：間隔複習可能有效 | Form a hypothesis: spaced review may work.
+④ 預測結果：下次20題預計答對16題 | Predict: expect 16 out of 20 right next time.
+⑤ 採取行動：每天閉卷複習10分鐘 | Act: ten minutes of closed-book review every day.
+⑥ 實際驗證：新測驗答對14題 | Verify: 14 right on the new quiz.
+⑦ 計算誤差：比預測少答對2題 | Measure the error: 2 fewer than predicted.
+⑧ 更新模型：分析錯題，調整複習間隔 | Update the model: analyze wrong answers and adjust review intervals.
+## 高中生每日八問 | Eight Daily Questions
+① 我現在的判斷，有事實支持嗎？ | Is my current judgment backed by facts?
+② 我是不是用過去的經驗直接判定未來？ | Am I judging the future directly from past experience?
+③ 如果繼續現在的行為，三個月後會怎樣？ | If I keep doing this, what happens in three months?
+④ 哪些變數是我可以主動改變的？ | Which variables can I actively change?
+⑤ 改變這些變數，可能產生什麼新結果？ | What new results might changing them bring?
+⑥ 我可以用什麼小行動驗證自己的預測？ | What small action can test my prediction?
+⑦ 實際結果與預測有什麼差異？ | How does the actual result differ from the prediction?
+⑧ 我需要更新哪一個思維模型？ | Which thinking model do I need to update?
+## 高中生預測智慧｜十大核心金句 | Ten Core Sayings on Prediction
+01 不要用昨天的失敗，預測明天必然失敗。 | Don't use yesterday's failure to predict certain failure tomorrow.
+02 不要用現在的能力，限制未來的可能性。 | Don't let today's abilities limit tomorrow's possibilities.
+03 不要把自己的感覺，誤認為世界的事實。 | Don't mistake your feelings for facts about the world.
+04 不要等問題發生，才開始思考後果。 | Don't wait for problems to happen before thinking about consequences.
+05 不要重複相同的方法，期待不同的結果。 | Don't repeat the same method and expect different results.
+06 改變關鍵變數，就可能改變未來的發展路徑。 | Change a key variable, and you may change the path of the future.
+07 每一次預測錯誤，都是更新大腦的機會。 | Every wrong prediction is a chance to update your brain.
+08 真正的自律，是能預測短期誘惑的長期代價。 | True self-discipline is foreseeing the long-term cost of short-term temptation.
+09 真正的成長，是預測精度與解決問題能力的提升。 | True growth is better prediction accuracy and problem-solving ability.
+10 真正的自由，是不被過去形成的預測模型綁架。 | True freedom is not being trapped by prediction models formed in the past.
+## 最高人生操作公式 | The Ultimate Life Operating Formula
+舊模型：刺激→情緒→慣性反應→重複結果。⟶新模型：刺激→觀察→因果分析→未來推演→自主選擇→結果驗證→模型更新。 | Old model: stimulus → emotion → habitual reaction → repeated result.⟶New model: stimulus → observe → analyze causes → simulate the future → choose freely → verify results → update the model.
+被動者：等待世界改變自己。 | The passive wait for the world to change them.
+主動者：改變自己可以控制的變數。 | The proactive change the variables they can control.
+預測者：提前看見不同選擇的可能後果。 | Predictors see the possible outcomes of different choices in advance.
+設計者：重新建構環境、規則與行動機制。 | Designers rebuild environments, rules and ways of acting.
+高維利他者：改善共同系統，讓自己與他人一起成長。 | Higher-level altruists improve shared systems so they and others grow together.
+預測不是預言，而是可以被現實驗證與修正的假設。 | A prediction isn't a prophecy, but a hypothesis that reality can test and correct.
+人生最大的能力，不是永遠預測正確，而是發現自己預測錯誤時，有能力重新建模。 | Life's greatest ability isn't always predicting right, but being able to rebuild the model when you find you were wrong.
+`});</script>
+
+<script>DATA.push({zh:'世界模型',en:'World Models',a:['舊','Old'],b:['新','New'],text:`
+## 世界模型｜真正的智慧，是行動之前就能推演未來 | World Models: True Wisdom Is Simulating the Future Before You Act
+## 一、本體層｜什麼是世界模型？ | 1. Ontology: What Is a World Model?
+世界模型，就是在大腦裡建立一個可以模擬現實世界的操作系統。 | A world model is an operating system in your brain that can simulate the real world.
+一般人遇到問題，先行動，再承受結果。 | Most people act first when facing a problem, then bear the results.
+擁有良好世界模型的人，先在腦中推演不同結果，再選擇行動。 | People with good world models first simulate different outcomes in their minds, then choose how to act.
+就像下棋高手，不只看眼前的棋子，還能推演接下來的多種棋局。 | Like a chess master who sees not just the pieces in front, but many possible games ahead.
+真正的智慧，不只是知道世界現在怎麼運作，更是知道改變某個條件後，世界可能如何變化。 | True wisdom isn't only knowing how the world works now, but knowing how it might change when a condition changes.
+## 二、結構層｜世界模型的六大模組 | 2. Structure: Six Modules of a World Model
+① 感知系統：現在發生了什麼？ | Perception system: What is happening now?
+② 表徵系統：有哪些重要人物、資源與變數？ | Representation system: What key people, resources and variables are there?
+③ 因果系統：這些變數如何互相影響？ | Causal system: How do these variables affect each other?
+④ 預測系統：如果我不改變，接下來會怎樣？ | Prediction system: If I change nothing, what happens next?
+⑤ 模擬系統：如果我採取不同策略，結果會有什麼差異？ | Simulation system: How would results differ if I used a different strategy?
+⑥ 更新系統：實際結果與預測不同時，如何修正模型？ | Update system: When results differ from predictions, how do I fix the model?
+## 三、機制層｜世界模型如何運作？ | 3. Mechanism: How Does a World Model Work?
+觀察現實→找出關鍵變數→建立內部模型→模擬不同選擇→比較可能結果→選擇行動策略→接收現實回饋→找出預測誤差→更新世界模型→進入下一輪決策 | Observe reality → find key variables → build an inner model → simulate different choices → compare possible outcomes → choose a strategy → receive real feedback → find prediction errors → update the world model → enter the next round of decisions.
+真正的智能，不是永遠預測正確，而是能夠持續修正預測錯誤。 | True intelligence isn't always predicting right, but continually correcting wrong predictions.
+## 四、四大核心技術｜國小白話版 | 4. Four Core Techniques: Plain Version
+① 內部世界表徵：在腦中建立一個小型世界。 | Inner world representation: build a small world in your head.
+就像開車時，腦中同時掌握道路、車輛、行人、距離與速度。 | Like driving, when your mind tracks roads, cars, pedestrians, distance and speed all at once.
+② 反事實推演：在腦中測試不同選擇。 | Counterfactual simulation: test different choices in your head.
+如果我加速會怎樣？如果我減速會怎樣？如果我換一條路會怎樣？ | What if I speed up? What if I slow down? What if I take another road?
+③ 行動決策：比較不同選擇的風險與收益，再採取行動。 | Decision making: compare the risks and rewards of each choice, then act.
+④ 誤差修正：如果事情沒有按照預測發展，就找出自己漏掉了什麼。 | Error correction: when things don't go as predicted, find what you missed.
+## 五、舊模式與新模式｜20個差異 | 5. Old Mode vs New Mode: 20 Differences
+01 看見表象⟶理解內部結構。 | See the surface⟶Understand the inner structure.
+02 記住知識⟶建立因果模型。 | Memorize knowledge⟶Build causal models.
+03 等待事情發生⟶提前預測變化。 | Wait for things to happen⟶Predict changes in advance.
+04 遇到問題才思考⟶行動之前先推演。 | Think only when problems arise⟶Simulate before acting.
+05 現實中大量試錯⟶先在模型中模擬。 | Lots of trial and error in reality⟶Simulate in the model first.
+06 只看眼前結果⟶預測長期影響。 | Look only at immediate results⟶Predict long-term effects.
+07 只想一種方法⟶模擬多種方案。 | Think of only one method⟶Simulate many options.
+08 依靠過去經驗⟶根據新資訊更新。 | Rely on past experience⟶Update with new information.
+09 憑感覺做決定⟶比較證據與風險。 | Decide by feeling⟶Compare evidence and risks.
+10 只看單一變數⟶觀察多個變數的互動。 | Look at one variable⟶Observe how many variables interact.
+11 只問發生什麼⟶追問為什麼發生。 | Ask only what happened⟶Ask why it happened.
+12 只問為什麼⟶進一步問改變後會怎樣。 | Ask only why⟶Go further and ask what happens if something changes.
+13 努力處理結果⟶提前調整生成條件。 | Work hard on results⟶Adjust the conditions that create them in advance.
+14 被動接受環境⟶主動設計環境。 | Passively accept the environment⟶Actively design the environment.
+15 追求答案正確⟶追求模型有效。 | Chase correct answers⟶Chase effective models.
+16 害怕預測錯誤⟶利用誤差更新模型。 | Fear wrong predictions⟶Use errors to update the model.
+17 重複舊經驗⟶建立新策略。 | Repeat old experience⟶Build new strategies.
+18 消耗現實資源⟶降低現實試錯成本。 | Burn real resources⟶Lower the cost of real-world trial and error.
+19 依賴固定規則⟶根據回饋動態調整。 | Rely on fixed rules⟶Adjust dynamically based on feedback.
+20 被世界推著走⟶主動規劃自己的行動。 | Get pushed along by the world⟶Actively plan your own actions.
+## 六、人工智慧的六大應用 | 6. Six Applications in AI
+① 自動駕駛：預測前方車輛與行人可能如何移動。 | Self-driving: predict how cars and pedestrians ahead may move.
+② 機器人：拿起物品之前，先推演重量、角度與碰撞風險。 | Robots: before picking something up, simulate its weight, angle and collision risk.
+③ 遊戲智能體：先模擬不同走法，再選擇策略。 | Game agents: simulate different moves first, then choose a strategy.
+④ 科學研究：先模擬不同條件下可能出現的結果。 | Science: simulate likely results under different conditions first.
+⑤ 工業製造：先預測機器故障與生產瓶頸。 | Manufacturing: predict machine failures and production bottlenecks in advance.
+⑥ 智能助理：預測不同任務安排可能產生的結果。 | Smart assistants: predict the outcomes of different task arrangements.
+世界模型的價值，是把部分昂貴的現實試錯，轉化為成本較低的模擬試錯。 | The value of a world model is turning some costly real-world trial and error into cheaper simulated trial and error.
+## 七、對應真實人生｜十大世界模型 | 7. Real Life: Ten World Models
+① 健康世界模型：預測睡眠、飲食、運動與壓力如何影響身體。 | Health: predict how sleep, diet, exercise and stress affect the body.
+② 學習世界模型：預測不同讀書方法如何影響記憶與考試成績。 | Learning: predict how study methods affect memory and test scores.
+③ 財務世界模型：預測收入、支出、投資與時間如何改變資產。 | Finance: predict how income, spending, investing and time change your assets.
+④ 關係世界模型：預測不同溝通方式如何影響彼此的信任與合作。 | Relationships: predict how communication styles affect trust and cooperation.
+⑤ 家庭世界模型：預測金錢、責任與利益分配如何影響家庭運作。 | Family: predict how money, responsibility and sharing of benefits affect how a family runs.
+⑥ 商業世界模型：預測需求、信任、價格與產品如何影響購買行為。 | Business: predict how demand, trust, price and product affect buying behavior.
+⑦ 教育世界模型：預測規則、環境、激勵與回饋如何影響學生。 | Education: predict how rules, environment, incentives and feedback affect students.
+⑧ 醫療世界模型：根據證據推演疾病機制、治療選項與風險。 | Medicine: reason from evidence about disease mechanisms, treatment options and risks.
+⑨ 投資世界模型：推演人口、科技、政策與資金如何影響產業。 | Investment: simulate how population, technology, policy and capital affect industries.
+⑩ 人生世界模型：推演今天的習慣與選擇，如何塑造未來的可能性。 | Life: simulate how today's habits and choices shape future possibilities.
+## 八、對應兒女｜學習世界模型 | 8. For Children: The Learning World Model
+考差了→焦慮→增加讀書時間→再次考試。⟶考差了→分析失分→建立假設→更換方法→小量測驗→驗證成效。 | Bad score → anxiety → study longer → take the test again.⟶Bad score → analyze lost points → form a hypothesis → change methods → small quiz → verify the effect.
+如果是記不住，就訓練主動回憶。 | If you can't remember, train active recall.
+如果是看不懂，就重新理解底層機制。 | If you don't understand, relearn the underlying mechanism.
+如果是容易混淆，就建立比較表格。 | If you mix things up, build comparison tables.
+如果是知識零散，就建立心智圖。 | If your knowledge is scattered, build mind maps.
+如果是題目不會變通，就練習不同情境的應用題。 | If you can't adapt to new questions, practice applied problems in different situations.
+如果是時間不夠，就訓練限時作答。 | If you run out of time, practice timed answering.
+如果是注意力不足，就調整睡眠與學習環境。 | If your attention is weak, adjust your sleep and study environment.
+真正的高分能力，是知道哪一種學習問題，需要哪一種解決策略。 | True high-scoring ability is knowing which learning problem needs which strategy.
+## 九、對應家庭照護｜財務世界模型 | 9. For Family Care: The Financial World Model
+假設有100萬元存款，不計利息、額外收入與突發支出。 | Suppose there is one million dollars in savings, ignoring interest, extra income and sudden expenses.
+每月支出2萬元→約可維持50個月。 | Spending 20,000 a month → it lasts about 50 months.
+每月支出3萬元→約可維持33個月。 | Spending 30,000 a month → it lasts about 33 months.
+每月支出4萬元→約可維持25個月。 | Spending 40,000 a month → it lasts about 25 months.
+每月支出5萬元→約可維持20個月。 | Spending 50,000 a month → it lasts about 20 months.
+每月支出6萬元→約可維持17個月。 | Spending 60,000 a month → it lasts about 17 months.
+世界模型讓我們在存款耗盡之前，就能看見不同支出策略的未來結果。 | A world model lets us see the future results of different spending strategies before the savings run out.
+提前建立預算、長照補助、責任分工與緊急預備金，就是利用模型改變未來。 | Setting up a budget, long-term care subsidies, shared duties and an emergency fund early is using a model to change the future.
+## 十、對應團購事業｜商業世界模型 | 10. For a Group-Buying Business: The Business World Model
+銷售不好→增加促銷→增加贈品→繼續等待。⟶銷售不好→分析購買障礙→提出假設→測試文案→觀察轉換率→更新策略。 | Poor sales → more promotions → more free gifts → keep waiting.⟶Poor sales → analyze buying barriers → form hypotheses → test the copy → watch the conversion rate → update the strategy.
+如果顧客不理解產品，就增加白話教育。 | If customers don't understand the product, add plain-language education.
+如果顧客不知道如何選擇，就建立需求分類。 | If customers don't know how to choose, sort products by need.
+如果顧客缺乏信任，就提供可靠的成分與品質資訊。 | If customers lack trust, provide reliable ingredient and quality information.
+如果顧客忘記回購，就建立適當的提醒機制。 | If customers forget to buy again, set up suitable reminders.
+如果下單流程太複雜，就減少操作步驟。 | If ordering is too complicated, cut the number of steps.
+如果會員成長停滯，就檢查會員能否持續獲得價值。 | If membership growth stalls, check whether members keep getting value.
+真正的商業能力，是建立可以持續驗證與更新的價值交換模型。 | True business ability is building a value-exchange model that can keep being tested and updated.
+## 十一、每天訓練世界模型的十個問題 | 11. Ten Daily Questions to Train Your World Model
+01 現在的真實狀態是什麼？ | What is the real situation now?
+02 有哪些關鍵變數？ | What are the key variables?
+03 這些變數如何互相影響？ | How do these variables affect each other?
+04 什麼因素正在加速問題？ | What is speeding up the problem?
+05 如果什麼都不改變，半年後可能怎樣？ | If nothing changes, what might happen in six months?
+06 如果改變一個關鍵變數，結果可能怎樣？ | If one key variable changes, what might the result be?
+07 還有哪些不同的行動方案？ | What other action plans are there?
+08 哪個方案的預期收益較高、風險較低？ | Which plan has a higher expected reward and lower risk?
+09 實際結果與我的預測差在哪裡？ | Where did the actual result differ from my prediction?
+10 下一輪應該如何更新模型？ | How should I update the model for the next round?
+## 十二、世界模型｜20句高維智慧 | 12. Twenty Higher-Level Wisdoms
+01 知識告訴你世界是什麼，模型幫助你理解世界如何變化。 | Knowledge tells you what the world is; models help you understand how it changes.
+02 智慧是理解變數之間的關係。 | Wisdom is understanding the relationships between variables.
+03 預測力來自對生成機制的理解。 | Predictive power comes from understanding how things are produced.
+04 行動之前先推演，可以降低試錯成本。 | Simulating before acting lowers the cost of trial and error.
+05 每一個選擇，都可能開啟不同的未來路徑。 | Every choice may open a different path to the future.
+06 改變關鍵變數，就可能改變系統的發展方向。 | Changing a key variable may change the direction of the whole system.
+07 看懂結構，才能找到值得投入力量的位置。 | Understand the structure to find where your effort is worth investing.
+08 錯誤是世界提供的模型修正資訊。 | Mistakes are information the world gives you to correct your model.
+09 成長是讓預測越來越接近現實。 | Growth is bringing your predictions ever closer to reality.
+10 自由是保有更新模型與重新選擇的能力。 | Freedom is keeping the ability to update your model and choose again.
+11 真正的高手，會同時準備多種未來方案。 | True masters prepare several plans for the future at the same time.
+12 真正的努力，是提高每一次行動的有效性。 | True effort is making every action more effective.
+13 真正的學習，是建立可以跨情境使用的模型。 | True learning builds models that work across situations.
+14 真正的自律，是理解今天的選擇如何影響明天。 | True self-discipline is understanding how today's choices affect tomorrow.
+15 真正的管理，是提前辨識系統可能失控的地方。 | True management spots in advance where a system might go out of control.
+16 真正的教育，是培養學生理解、預測與修正的能力。 | True education develops students' ability to understand, predict and correct.
+17 真正的投資，是在不確定性中尋找具有優勢的選擇。 | True investing is finding advantageous choices amid uncertainty.
+18 真正的創造，是重新組合變數，產生新的可能性。 | True creation recombines variables to produce new possibilities.
+19 真正的人工智慧價值，是協助人類擴大推演與驗證能力。 | The true value of AI is helping people expand their ability to simulate and verify.
+20 真正的人生智慧，是持續讓內部模型與外部現實校準。 | True life wisdom is continually calibrating your inner model with outer reality.
+## 十三、世界模型的最高操作公式 | 13. The Ultimate Operating Formula
+感知世界→理解結構→建立模型→模擬未來→選擇行動→驗證結果→修正誤差→持續進化。 | Perceive the world → understand the structure → build a model → simulate the future → choose an action → verify results → correct errors → keep evolving.
+知識是原料。 | Knowledge is the raw material.
+因果是骨架。 | Cause and effect is the skeleton.
+模型是地圖。 | Models are maps.
+預測是導航。 | Prediction is navigation.
+行動是實驗。 | Action is an experiment.
+錯誤是回饋。 | Mistakes are feedback.
+更新是成長。 | Updating is growth.
+自由是選擇權。 | Freedom is the power to choose.
+## 重要觀念 | Key Notes
+世界模型不是預言機，而是可以持續修正的現實地圖。 | A world model isn't a fortune-telling machine, but a map of reality that can keep being corrected.
+大型語言模型與世界模型並非完全對立，語言模型也可能學到部分世界規律。 | Large language models and world models aren't total opposites; language models may also learn some patterns of the world.
+模型中的模擬不等於真實世界，仍需要現實驗證。 | A simulation in a model isn't the real world; it still needs real-world testing.
+人工智慧可以幫助我們推演未來，但不能保證未來必然按照推演發生。 | AI can help us simulate the future, but it can't guarantee the future will happen as simulated.
+最值得培養的能力，不是相信自己的模型永遠正確，而是永遠保有更新模型的能力。 | The ability most worth building isn't believing your model is always right, but always keeping the ability to update it.
+`});</script>
+
+<script>DATA.push({zh:'20組思維轉換',en:'20 Mindset Shifts',a:['舊','Old'],b:['新','New'],text:`
+## 107班｜高中生世界模型：從被動反應者，升級為主動設計者 | Class 107 World Model: From Passive Reactor to Active Designer
+從被動反應者，升級為主動設計者。 | Upgrade from a passive reactor to an active designer.
+從問題發生後才補救，升級為問題發生前就能預測。 | Upgrade from fixing problems afterward to predicting them before they happen.
+## 01｜看見表象→理解結構 | 01 See the Surface → Understand Structure
+考試：英文很爛⟶找出單字、文法、閱讀弱點 | Exams: my English is terrible⟶Find weak spots in vocabulary, grammar and reading.
+身體：每天很累⟶檢查睡眠、飲食、壓力 | Body: tired every day⟶Check sleep, diet and stress.
+掃地：教室很髒⟶檢查分工、工具、流程 | Cleaning: the classroom is dirty⟶Check roles, tools and process.
+班務：同學不配合⟶檢查規則與責任 | Class duty: classmates don't cooperate⟶Check rules and responsibilities.
+上癮：一直想滑手機⟶找出背後的心理需求 | Addiction: always wanting to scroll⟶Find the psychological need behind it.
+## 02｜記住知識→建立因果 | 02 Memorize Knowledge → Build Cause and Effect
+考試：死背文法⟶理解文法使用原理 | Exams: rote-learning grammar⟶Understand why grammar is used that way.
+身體：知道熬夜不好⟶理解睡眠與記憶的關係 | Body: knowing late nights are bad⟶Understand how sleep relates to memory.
+掃地：背誦清潔規定⟶理解髒污形成原因 | Cleaning: memorizing cleaning rules⟶Understand how dirt forms.
+時間：知道不能拖延⟶理解拖延的累積成本 | Time: knowing not to procrastinate⟶Understand the build-up cost of delay.
+上癮：知道不能沉迷⟶理解即時獎勵機制 | Addiction: knowing not to get hooked⟶Understand instant reward loops.
+## 03｜被動等待→提前預測 | 03 Wait Passively → Predict Ahead
+考試：考差才努力⟶考前測驗找弱點 | Exams: working hard only after a bad score⟶Quiz before the test to find weak spots.
+身體：生病才休息⟶提前辨識疲勞訊號 | Body: resting only when sick⟶Spot signs of fatigue early.
+班務：老師催才做⟶提前確認任務 | Class duty: acting only when the teacher pushes⟶Confirm tasks in advance.
+掃地：垃圾滿了才倒⟶固定時間清理 | Cleaning: emptying trash only when full⟶Clean at fixed times.
+時間：來不及才著急⟶提前估算完成時間 | Time: panicking only when running late⟶Estimate finishing time early.
+## 04｜事後思考→事前推演 | 04 Think Afterward → Simulate Beforehand
+考試：考場才分配時間⟶考前限時演練 | Exams: planning time only in the exam room⟶Do timed practice beforehand.
+身體：想熬夜就熬夜⟶預測明天精神狀態 | Body: staying up whenever I want⟶Predict tomorrow's energy level.
+班務：當天才分工⟶提前模擬活動流程 | Class duty: assigning roles on the day⟶Rehearse the event flow in advance.
+空間：東西隨手放⟶預先規劃收納位置 | Space: dropping things anywhere⟶Plan storage spots in advance.
+人際：生氣就罵人⟶預測語言造成的後果 | People: yelling when angry⟶Predict the consequences of words.
+## 05｜現實試錯→模擬試錯 | 05 Real Trial and Error → Simulated Trial and Error
+考試：正式考試才知弱點⟶先做模擬測驗 | Exams: finding weak spots only in the real exam⟶Take mock tests first.
+時間：盲目安排任務⟶先估算所需時間 | Time: scheduling tasks blindly⟶Estimate the time needed first.
+班務：失敗才檢討⟶事前模擬風險 | Class duty: reviewing only after failure⟶Simulate risks beforehand.
+金錢：喜歡就買⟶先計算剩餘預算 | Money: buying whatever I like⟶Calculate the remaining budget first.
+人際：衝動傳訊息⟶先推演對方反應 | People: sending messages on impulse⟶Imagine the other person's reaction first.
+## 06｜眼前結果→長期影響 | 06 Immediate Results → Long-Term Effects
+考試：少讀半小時沒差⟶看見長期累積差距 | Exams: half an hour less study is no big deal⟶See the long-term gap it builds.
+身體：熬夜很快樂⟶看見長期健康成本 | Body: staying up is fun⟶See the long-term health cost.
+掃地：偷懶一次沒差⟶看見同學增加的負擔 | Cleaning: slacking once doesn't matter⟶See the extra burden on classmates.
+上癮：再玩一場遊戲⟶看見睡眠與學業代價 | Addiction: just one more game⟶See the cost to sleep and schoolwork.
+人際：占便宜很划算⟶看見長期信任損失 | People: taking advantage pays off⟶See the long-term loss of trust.
+## 07｜單一方法→多元方案 | 07 One Method → Many Options
+考試：反覆看課本⟶測驗、錯題本、心智圖 | Exams: rereading the textbook⟶Quizzes, an error notebook, mind maps.
+身體：累了喝提神飲料⟶調整睡眠、補水、休息 | Body: energy drinks when tired⟶Adjust sleep, drink water, rest.
+掃地：一直掃不乾淨⟶更換工具與清潔流程 | Cleaning: it never gets clean⟶Change the tools and cleaning process.
+時間：只能熬夜趕工⟶提早開始、拆解任務 | Time: only all-nighters work⟶Start early and break tasks down.
+人際：意見不同就吵架⟶溝通、協商、求助 | People: arguing when opinions differ⟶Communicate, negotiate, ask for help.
+## 08｜依賴經驗→更新模型 | 08 Rely on Experience → Update the Model
+考試：國中都這樣讀⟶升級高中學習方法 | Exams: this is how I studied in junior high⟶Upgrade to high school study methods.
+身體：以前熬夜都沒事⟶根據身體回饋調整 | Body: late nights never hurt before⟶Adjust based on the body's feedback.
+班務：以前都這樣做⟶檢查流程是否有效 | Class duty: we've always done it this way⟶Check whether the process works.
+空間：東西一直放這裡⟶重新設計最佳位置 | Space: it's always been kept here⟶Redesign the best spot.
+人際：他以前對我不好⟶根據現在行為判斷 | People: he treated me badly before⟶Judge by his current behavior.
+## 09｜依靠感覺→驗證數據 | 09 Go by Feeling → Verify with Data
+考試：我覺得都會了⟶閉卷測驗確認 | Exams: I feel I know it all⟶Confirm with a closed-book quiz.
+身體：睡五小時就夠⟶檢查精神與專注力 | Body: five hours of sleep is enough⟶Check energy and focus.
+時間：十分鐘就能做完⟶記錄實際完成時間 | Time: it'll only take ten minutes⟶Record the actual time taken.
+上癮：我沒有玩很久⟶查看手機使用紀錄 | Addiction: I didn't play that long⟶Check the phone's usage log.
+人際：我覺得他討厭我⟶區分事實與猜測 | People: I feel he hates me⟶Separate facts from guesses.
+## 10｜單一原因→系統分析 | 10 Single Cause → System Analysis
+考試：考差就是不努力⟶檢查基礎、方法、睡眠 | Exams: a bad score means laziness⟶Check basics, methods and sleep.
+身體：疲勞就是體力差⟶檢查營養、壓力、健康 | Body: fatigue means poor stamina⟶Check nutrition, stress and health.
+班務：混亂就是學生不乖⟶檢查規則、分工、回饋 | Class duty: chaos means bad students⟶Check rules, roles and feedback.
+掃地：髒就是值日生偷懶⟶檢查垃圾來源與工具 | Cleaning: dirt means the cleaners were lazy⟶Check trash sources and tools.
+上癮：沉迷就是意志力差⟶檢查情緒、刺激、環境 | Addiction: being hooked means weak willpower⟶Check emotions, triggers and environment.
+## 11｜描述問題→追查原因 | 11 Describe the Problem → Trace the Cause
+考試：我只考40分⟶哪些原因造成失分？ | Exams: I only got 40⟶What caused the lost points?
+身體：上課一直睡覺⟶為什麼精神不足？ | Body: I keep falling asleep in class⟶Why is my energy low?
+班務：沒人完成任務⟶為什麼責任未落實？ | Class duty: no one finished the task⟶Why wasn't the responsibility carried out?
+掃地：今天又被扣分⟶哪個環節沒有做好？ | Cleaning: points deducted again today⟶Which step wasn't done well?
+時間：今天又遲到了⟶哪個時間安排出錯？ | Time: late again today⟶Which part of my schedule went wrong?
+## 12｜理解原因→推演改變 | 12 Understand the Cause → Simulate Change
+考試：單字量不足⟶每天複習20個會怎樣？ | Exams: a small vocabulary⟶What if I review 20 words a day?
+身體：晚上睡太晚⟶提早一小時睡會怎樣？ | Body: going to bed too late⟶What if I sleep an hour earlier?
+掃地：分工不明確⟶固定責任區會怎樣？ | Cleaning: unclear roles⟶What if each person has a fixed zone?
+時間：作業總是拖延⟶先做重要任務會怎樣？ | Time: always putting off homework⟶What if I do the important task first?
+上癮：手機一直干擾⟶手機遠離書桌會怎樣？ | Addiction: the phone keeps distracting me⟶What if the phone stays away from my desk?
+## 13｜處理結果→改善源頭 | 13 Handle Results → Fix the Source
+考試：考差才補救⟶每日修正錯題 | Exams: fixing things only after bad scores⟶Correct mistakes every day.
+身體：疲勞才補眠⟶建立規律睡眠 | Body: catching up on sleep only when exhausted⟶Build a regular sleep routine.
+班務：違規才處理⟶提前建立清楚規則 | Class duty: acting only after rules are broken⟶Set clear rules in advance.
+掃地：垃圾多才掃⟶從源頭減少髒亂 | Cleaning: sweeping only when trash piles up⟶Reduce mess at the source.
+上癮：玩過頭才後悔⟶提前設定使用限制 | Addiction: regretting only after overplaying⟶Set usage limits in advance.
+## 14｜接受環境→設計環境 | 14 Accept the Environment → Design It
+考試：太吵不能讀書⟶尋找專注空間 | Exams: too noisy to study⟶Find a space for focus.
+身體：桌上都是零食⟶準備健康食物 | Body: snacks all over the desk⟶Prepare healthy food.
+掃地：掃具總是找不到⟶設定固定收納位置 | Cleaning: can never find the cleaning tools⟶Set a fixed storage spot.
+空間：書桌亂到不能讀書⟶只留下必要物品 | Space: the desk is too messy to study⟶Keep only what's needed.
+上癮：手機一直在旁邊⟶關閉通知、移除誘因 | Addiction: the phone is always nearby⟶Turn off notifications and remove temptations.
+## 15｜答案正確→模型有效 | 15 Correct Answer → Effective Model
+考試：這題答對就好⟶同類新題也能答對 | Exams: getting this one right is enough⟶Get new questions of the same type right too.
+身體：今天精神很好⟶找出可持續的習慣 | Body: I feel great today⟶Find the habits worth keeping.
+班務：這次活動成功⟶建立可重複使用的流程 | Class duty: this event went well⟶Build a reusable process.
+掃地：今天掃乾淨就好⟶建立長期整潔機制 | Cleaning: clean today is enough⟶Build a long-term tidiness system.
+時間：今天剛好做完⟶建立穩定完成的方法 | Time: I just barely finished today⟶Build a method that finishes reliably.
+## 16｜害怕錯誤→善用誤差 | 16 Fear Mistakes → Use Errors Well
+考試：答錯很丟臉⟶錯題是升級資訊 | Exams: wrong answers are embarrassing⟶Wrong answers are upgrade information.
+身體：早睡還是很累⟶檢查其他可能原因 | Body: still tired after sleeping early⟶Check other possible causes.
+班務：活動計畫失敗⟶找出遺漏的變數 | Class duty: the event plan failed⟶Find the missing variables.
+時間：30分鐘變60分鐘⟶修正時間估算 | Time: 30 minutes became 60⟶Correct the time estimate.
+上癮：手機限制又失敗⟶找出誘因、更新策略 | Addiction: phone limits failed again⟶Find the triggers and update the strategy.
+## 17｜重複舊方法→建立新策略 | 17 Repeat Old Methods → Build New Strategies
+考試：背了又忘，繼續背⟶間隔複習、主動回憶 | Exams: forgetting and just memorizing again⟶Spaced review and active recall.
+身體：每天疲勞，繼續撐⟶調整作息、必要時求醫 | Body: tired every day but pushing on⟶Adjust routines and see a doctor if needed.
+班務：一直提醒沒改善⟶建立清單與確認機制 | Class duty: constant reminders don't help⟶Build checklists and confirmation steps.
+掃地：每次都漏掃角落⟶建立固定清潔順序 | Cleaning: always missing the corners⟶Set a fixed cleaning order.
+上癮：每天發誓不玩⟶減少誘因、建立替代活動 | Addiction: swearing off games every day⟶Reduce triggers and build alternative activities.
+## 18｜高成本試錯→低成本驗證 | 18 Costly Trial and Error → Cheap Verification
+考試：段考才發現不會⟶每日小測驗 | Exams: finding gaps only at midterms⟶Daily mini-quizzes.
+身體：健康受損才改變⟶提前建立健康習慣 | Body: changing only after health suffers⟶Build healthy habits early.
+班務：活動當天才出錯⟶提前小規模演練 | Class duty: mistakes show up on the event day⟶Do small rehearsals in advance.
+金錢：買錯才後悔⟶購買前比較需求 | Money: regretting after buying the wrong thing⟶Compare needs before buying.
+人際：關係破裂才反省⟶平時溝通與修正 | People: reflecting only after a relationship breaks⟶Communicate and repair regularly.
+## 19｜固定規則→動態調整 | 19 Fixed Rules → Dynamic Adjustment
+考試：每科都讀一小時⟶根據弱點分配時間 | Exams: one hour for every subject⟶Allocate time by weak spots.
+身體：每天固定運動量⟶根據恢復狀況調整 | Body: the same exercise every day⟶Adjust to how well I recover.
+班務：永遠相同分工⟶根據工作量公平調整 | Class duty: always the same roles⟶Adjust fairly by workload.
+掃地：所有區域同樣掃⟶根據髒污選擇方法 | Cleaning: cleaning every area the same way⟶Choose methods by how dirty it is.
+時間：效率低仍照表操課⟶根據進度更新計畫 | Time: sticking to the schedule even when inefficient⟶Update the plan based on progress.
+## 20｜被動反應→主動創造 | 20 React Passively → Create Actively
+考試：老師叫我讀才讀⟶主動設定學習目標 | Exams: studying only when told⟶Set my own learning goals.
+身體：父母提醒才睡覺⟶主動管理健康 | Body: sleeping only when parents remind me⟶Manage my own health.
+班務：老師催促才行動⟶主動發現班級需求 | Class duty: acting only when pushed⟶Spot class needs on my own.
+掃地：有人監督才認真⟶主動維護共同空間 | Cleaning: working hard only when watched⟶Maintain shared spaces on my own.
+上癮：演算法決定看什麼⟶自己掌控注意力 | Addiction: the algorithm decides what I watch⟶Take control of my own attention.
+## 高中生十大問題｜世界模型操作公式 | Ten Student Problems: World Model Formulas
+01 考試管理模型：失分→分類原因→更換方法→重新測驗→提高答對率。 | Exam management: lost points → sort the causes → change methods → retest → raise accuracy.
+02 身體管理模型：身體訊號→找出可能原因→調整生活→觀察變化→必要時求助。 | Body management: body signal → find possible causes → adjust your lifestyle → observe changes → seek help if needed.
+03 班務管理模型：發現需求→明確分工→完成任務→確認結果→優化流程。 | Class duty management: find needs → assign clear roles → finish tasks → confirm results → improve the process.
+04 掃地管理模型：辨識髒污→選擇工具→依序清潔→檢查死角→維持整潔。 | Cleaning management: spot dirt → choose tools → clean in order → check corners → keep it tidy.
+05 時間管理模型：列出任務→估算時間→排列優先順序→實際執行→修正估算。 | Time management: list tasks → estimate time → set priorities → carry out → correct estimates.
+06 空間管理模型：辨識物品→分類用途→固定位置→用完歸位→減少尋找成本。 | Space management: identify items → sort by use → fix their places → put back after use → cut search costs.
+07 上癮管理模型：辨識觸發因素→減少刺激→增加使用門檻→建立替代活動→追蹤改善。 | Addiction management: identify triggers → reduce stimuli → add friction → build alternatives → track progress.
+08 情緒管理模型：察覺情緒→辨識觸發因素→區分事實與想像→選擇回應→觀察結果。 | Emotion management: notice feelings → identify triggers → separate fact from imagination → choose a response → observe results.
+09 人際管理模型：理解需求→建立界線→清楚溝通→尋找共識→累積信任。 | Relationship management: understand needs → set boundaries → communicate clearly → find common ground → build trust.
+10 金錢管理模型：辨識需求→比較價值→預測支出→理性消費→保留未來選擇。 | Money management: identify needs → compare value → predict spending → spend rationally → keep future options.
+## 107班｜每日世界模型訓練六問 | Class 107: Six Daily World Model Questions
+① 感知：現在發生了什麼問題？ | Perceive: What problem is happening now?
+② 建模：哪些因素造成這個問題？ | Model: What factors caused this problem?
+③ 預測：如果繼續這樣做，未來會怎樣？ | Predict: If this continues, what will happen?
+④ 推演：如果換一種方法，可能會怎樣？ | Simulate: What might happen with a different method?
+⑤ 行動：現在最值得做的一件事是什麼？ | Act: What is the one thing most worth doing now?
+⑥ 更新：實際結果與預測有何差異？ | Update: How does the actual result differ from the prediction?
+## 高中生自主行動力｜20句核心金句 | Self-Driven Action: 20 Core Sayings
+01 考試不是評判你的價值，而是檢測你的學習模型。 | Exams don't judge your worth; they test your learning model.
+02 錯題不是垃圾，而是升級大腦的資訊。 | Wrong answers aren't trash; they're information to upgrade your brain.
+03 分數停滯，就要檢查方法是否停滯。 | When scores stall, check whether your methods have stalled.
+04 不要只增加讀書時間，更要提高學習效率。 | Don't just add study time; raise your learning efficiency.
+05 睡眠不是浪費時間，而是維護學習能力。 | Sleep isn't wasted time; it maintains your ability to learn.
+06 健康是所有人生目標的基礎資產。 | Health is the base asset for every life goal.
+07 掃地不是應付老師，而是維護共同生活的環境。 | Sweeping isn't for the teacher; it maintains the space we live in together.
+08 班務不是額外負擔，而是訓練合作與責任的機會。 | Class duties aren't an extra burden; they're a chance to train teamwork and responsibility.
+09 管理空間，就是降低生活中的混亂與消耗。 | Managing space lowers chaos and drain in your life.
+10 物品有固定位置，注意力才不必浪費在尋找上。 | When things have fixed places, attention isn't wasted on searching.
+11 時間管理的本質，是管理選擇與優先順序。 | The essence of time management is managing choices and priorities.
+12 注意力放在哪裡，能力就容易在哪裡累積。 | Wherever your attention goes, your abilities tend to grow.
+13 不要讓手機替你決定今天的人生。 | Don't let your phone decide your life today.
+14 自律不是壓抑欲望，而是保護長期目標。 | Self-discipline isn't suppressing desire; it's protecting long-term goals.
+15 不要等別人提醒，主動發現自己能做的事。 | Don't wait for reminders; find what you can do on your own.
+16 真正的成熟，是行動之前能預測可能的後果。 | True maturity is foreseeing likely consequences before you act.
+17 真正的智慧，是用較低成本找到更好的方法。 | True wisdom is finding better methods at lower cost.
+18 真正的成長，是讓自己的預測越來越準確。 | True growth is making your predictions more and more accurate.
+19 真正的自由，是不被舊習慣與即時刺激控制。 | True freedom is not being controlled by old habits and instant stimulation.
+20 真正的強大，是能夠管理自己、改善環境、成就他人。 | True strength is managing yourself, improving your environment and helping others succeed.
+## 高中生人生操作系統｜四層升級 | Student Life OS: Four-Layer Upgrade
+本體層：我是自己人生的主動設計者。 | Identity layer: I am the active designer of my own life.
+結構層：建立學習、健康、時間、空間與關係管理系統。 | Structure layer: build systems for managing learning, health, time, space and relationships.
+機制層：觀察→預測→行動→回饋→修正。 | Mechanism layer: observe → predict → act → feedback → correct.
+行動層：每天解決一個問題、更新一個方法、增加一項能力。 | Action layer: each day solve one problem, update one method, add one ability.
+## 最高境界 | The Highest Level
+低階能力：別人提醒，才知道要做什麼。 | Basic ability: knowing what to do only when reminded.
+中階能力：問題發生，知道如何解決。 | Intermediate ability: knowing how to solve problems when they happen.
+高階能力：問題發生之前，就能預測與預防。 | Advanced ability: predicting and preventing problems before they happen.
+頂級能力：重新設計系統，降低問題反覆發生的機率。 | Top ability: redesigning systems to lower the chance of problems recurring.
+自主行動力：不只管理自己，更能主動改善共同環境，讓自己與他人一起變好。 | Self-driven action: not only managing yourself, but actively improving shared environments so you and others get better together.
+## 高中生四層能力升級 | Four Levels of Student Ability
+第一層：被動者｜別人提醒才行動 | Level 1, the Passive: acts only when reminded.
+第二層：解決者｜發現問題就處理 | Level 2, the Solver: handles problems when found.
+第三層：預測者｜提前預測與預防 | Level 3, the Predictor: foresees and prevents in advance.
+第四層：設計者｜改變問題生成的結構 | Level 4, the Designer: changes the structures that create problems.
+## 每日六步世界模型與每日六問 | Daily Six Steps and Six Questions
+觀察→建模→預測→行動→驗證→更新。 | Observe → model → predict → act → verify → update.
+① 現在發生什麼問題？ | What problem is happening now?
+② 問題是如何形成的？ | How did the problem form?
+③ 繼續下去會有什麼結果？ | What will happen if it continues?
+④ 改變什麼變數最有效？ | Which variable is most effective to change?
+⑤ 今天可以採取什麼行動？ | What action can I take today?
+⑥ 如何根據結果更新方法？ | How will I update my method based on the results?
+## 107班核心精神 | Class 107 Core Spirit
+管理學習，提高能力。 | Manage learning, raise ability.
+管理身體，累積能量。 | Manage your body, build energy.
+管理時間，創造價值。 | Manage time, create value.
+管理空間，降低混亂。 | Manage space, reduce chaos.
+管理欲望，保護自由。 | Manage desires, protect freedom.
+管理情緒，保留選擇。 | Manage emotions, keep your choices.
+管理班務，訓練責任。 | Manage class duties, train responsibility.
+改善環境，成就彼此。 | Improve the environment, help each other succeed.
+真正的成長，是從被動接受世界，走向主動設計世界。 | True growth is moving from passively accepting the world to actively designing it.
+`});</script>
+
+<script>DATA.push({zh:'十大世界模型',en:'10 Life World Models',a:['變數','Factor'],b:['推演','Outlook'],text:`
+## 高中生十大世界模型｜100個人生推演實例 | Ten World Models: 100 Life Simulations
+世界模型的核心能力：看懂現在、推演未來、選擇行動、驗證結果、更新方法。 | Core abilities of a world model: understand the present, simulate the future, choose actions, verify results, update methods.
+不要等事情發生才後悔，而要在行動之前，就能思考不同選擇可能帶來的結果。 | Don't wait to regret after things happen; think about what different choices may bring before you act.
+## 01｜健康世界模型：管理身體與能量 | 01 Health World Model: Manage Body and Energy
+核心能力：理解生活習慣如何影響身體、情緒與學習效率。 | Core ability: understand how daily habits affect your body, mood and learning efficiency.
+01 每天凌晨才睡⟶注意力與記憶力可能下降→提早睡覺 | Going to bed after midnight every day⟶Attention and memory may drop → go to sleep earlier.
+02 經常不吃早餐⟶可能飢餓、精神不集中→準備均衡早餐 | Often skipping breakfast⟶Possible hunger and poor focus → prepare a balanced breakfast.
+03 每天喝含糖飲料⟶增加蛀牙與代謝負擔→改喝白開水 | Sugary drinks every day⟶More cavities and metabolic load → switch to plain water.
+04 長時間坐著不動⟶體能下降、肌肉僵硬→定時起身活動 | Sitting still for long periods⟶Lower fitness and stiff muscles → get up and move regularly.
+05 睡前一直滑手機⟶延後入睡時間→睡前減少手機使用 | Scrolling before bed⟶Falling asleep later → use the phone less before bed.
+06 長期壓抑情緒⟶壓力可能累積→建立情緒出口 | Bottling up emotions for a long time⟶Stress may build up → create emotional outlets.
+07 飲食缺乏蛋白質⟶可能影響生長與組織修復→均衡飲食 | A diet low in protein⟶May affect growth and tissue repair → eat a balanced diet.
+08 考前連續熬夜⟶記憶與判斷力可能下降→提前複習 | Several late nights before exams⟶Memory and judgment may drop → review earlier.
+09 每天規律運動⟶有助體能、睡眠與情緒→建立運動習慣 | Regular daily exercise⟶Helps fitness, sleep and mood → build an exercise habit.
+10 身體不舒服仍硬撐⟶可能延誤處理→休息、觀察、必要時就醫 | Pushing through when unwell⟶May delay treatment → rest, observe, and see a doctor if needed.
+模型驗證：記錄睡眠時間、精神狀態、運動量與專注力。 | Model check: record sleep time, energy level, exercise and focus.
+核心智慧：身體不是消耗品，而是所有人生目標的基礎資產。 | Core wisdom: your body isn't something to use up; it's the base asset for every life goal.
+## 02｜學習世界模型：管理知識與考試成績 | 02 Learning World Model: Manage Knowledge and Grades
+核心能力：預測不同學習方法會產生什麼結果。 | Core ability: predict what different study methods will produce.
+01 單字只背一次⟶容易遺忘→安排間隔複習 | Memorizing words only once⟶Easily forgotten → schedule spaced review.
+02 只看課本不測驗⟶容易產生會了的錯覺→閉卷回憶 | Only reading, never testing⟶The illusion of knowing → closed-book recall.
+03 錯題只抄答案⟶下次可能繼續錯→分析失分原因 | Only copying answers for wrong questions⟶May get it wrong again → analyze why points were lost.
+04 文法只背公式⟶題目變化就不會→理解句型結構 | Only memorizing grammar formulas⟶Lost when questions change → understand sentence structure.
+05 閱讀逐字翻譯⟶作答速度可能太慢→訓練抓主旨 | Translating word by word when reading⟶Answering may be too slow → practice finding the main idea.
+06 每科平均分配時間⟶弱科可能持續落後→優先突破瓶頸 | Equal time for every subject⟶Weak subjects may keep lagging → tackle the bottleneck first.
+07 考前才開始讀書⟶知識容易零散→每天累積 | Studying only right before exams⟶Knowledge stays scattered → build it up daily.
+08 讀書時一直看手機⟶注意力反覆中斷→隔離干擾 | Checking the phone while studying⟶Attention keeps breaking → isolate distractions.
+09 能把知識教給同學⟶更容易發現理解漏洞→練習白話解釋 | Being able to teach classmates⟶Easier to find gaps in understanding → practice plain explanations.
+10 每天測驗與訂正⟶持續發現弱點→用新題驗證改善 | Daily quizzes and corrections⟶Keep finding weak spots → verify progress with new questions.
+模型驗證：預測答對率→實際測驗→分析誤差→更新讀法。 | Model check: predict your accuracy → take a real test → analyze the error → update how you study.
+核心智慧：真正的學習，不是讀過多少，而是能提取、理解與運用多少。 | Core wisdom: true learning isn't how much you've read, but how much you can recall, understand and use.
+## 03｜財務世界模型：管理金錢與資源 | 03 Financial World Model: Manage Money and Resources
+核心能力：理解今天的消費如何影響未來的選擇權。 | Core ability: understand how today's spending affects your future choices.
+01 每天多花50元⟶一年多支出18,250元→管理小額消費 | Spending 50 dollars extra every day⟶18,250 dollars more a year → manage small spending.
+02 每月存下1,000元⟶一年累積12,000元→固定儲蓄 | Saving 1,000 dollars a month⟶12,000 dollars in a year → save regularly.
+03 看到特價就購買⟶可能買進不需要的物品→先確認需求 | Buying whatever is on sale⟶May buy things you don't need → confirm the need first.
+04 為了面子買名牌⟶金錢換取短期認同→建立獨立價值觀 | Buying brand names to look good⟶Money traded for short-term approval → build independent values.
+05 零用錢一次花完⟶遇到需求時缺乏資源→分配預算 | Spending all your pocket money at once⟶No resources when needs come up → make a budget.
+06 遊戲持續儲值⟶娛樂支出可能失控→設定消費上限 | Constantly topping up game credit⟶Entertainment spending may get out of control → set a spending cap.
+07 購物前比較價格⟶相同預算可能買到更高價值→理性比較 | Comparing prices before buying⟶More value for the same budget → compare rationally.
+08 經常遺失文具⟶重複購買增加支出→固定收納 | Often losing stationery⟶Buying again adds cost → keep things in fixed places.
+09 投入英文與專業學習⟶可能增加未來工作選擇→投資能力 | Investing in English and professional skills⟶May widen future job options → invest in ability.
+10 每月記錄收入支出⟶看見金錢流向→修正消費習慣 | Recording income and spending every month⟶See where money goes → correct spending habits.
+模型驗證：每月預算→實際支出→比較差距→更新分配。 | Model check: monthly budget → actual spending → compare the gap → update the allocation.
+核心智慧：金錢管理的本質，是管理現在與未來的選擇。 | Core wisdom: managing money is really managing present and future choices.
+## 04｜關係世界模型：管理信任與合作 | 04 Relationship World Model: Manage Trust and Cooperation
+核心能力：預測自己的語言與行為如何影響他人。 | Core ability: predict how your words and actions affect others.
+01 經常答應卻不做到⟶信任逐漸下降→遵守承諾 | Often promising but not delivering⟶Trust gradually falls → keep your promises.
+02 生氣就辱罵同學⟶衝突可能擴大→先整理情緒 | Insulting classmates when angry⟶Conflict may grow → calm your emotions first.
+03 經常嘲笑別人⟶他人可能不願接近→尊重差異 | Often mocking others⟶People may keep their distance → respect differences.
+04 只要求別人配合⟶合作意願可能下降→理解彼此需求 | Only demanding others go along⟶Willingness to cooperate may fall → understand each other's needs.
+05 主動幫助同學⟶有助建立互信→創造共同價值 | Helping classmates on your own⟶Helps build mutual trust → create shared value.
+06 到處傳播別人秘密⟶容易失去信任→尊重隱私 | Spreading other people's secrets⟶Easily loses trust → respect privacy.
+07 意見不同就翻臉⟶合作空間縮小→練習理性討論 | Turning hostile over disagreements⟶Less room for cooperation → practice rational discussion.
+08 為了合群放棄原則⟶容易失去自主性→建立界線 | Giving up principles to fit in⟶Easily losing independence → set boundaries.
+09 犯錯就推卸責任⟶他人可能不願合作→承擔並修正 | Shifting blame after mistakes⟶Others may not want to work with you → take responsibility and fix it.
+10 願意聆聽不同觀點⟶增加理解與合作機會→保持開放 | Willing to listen to different views⟶More understanding and cooperation → stay open.
+模型驗證：預測對方反應→觀察實際反應→修正溝通方式。 | Model check: predict their reaction → observe the real reaction → adjust how you communicate.
+核心智慧：高品質的關係，是彼此增加能力，而非彼此消耗能量。 | Core wisdom: high-quality relationships build each other up instead of draining each other's energy.
+## 05｜家庭世界模型：管理責任與共同資源 | 05 Family World Model: Manage Responsibility and Shared Resources
+核心能力：理解自己的行為如何影響整個家庭。 | Core ability: understand how your behavior affects the whole family.
+01 所有家事都讓父母做⟶父母負擔增加→主動分擔 | Leaving all the chores to parents⟶Parents' burden grows → share the work.
+02 房間長期不整理⟶尋找物品耗費時間→建立收納系統 | Never tidying your room⟶Time wasted looking for things → build a storage system.
+03 每天需要父母叫起床⟶自主管理能力難以提升→設定鬧鐘 | Needing parents to wake you every day⟶Self-management doesn't improve → set an alarm.
+04 只要求父母買東西⟶家庭財務壓力可能增加→理解預算 | Only asking parents to buy things⟶Family finances may be strained → understand the budget.
+05 經常忘記關燈⟶浪費能源與金錢→離開前檢查 | Often forgetting to turn off the lights⟶Wastes energy and money → check before leaving.
+06 遇到問題只會抱怨⟶家庭衝突可能增加→提出解決方案 | Only complaining when problems come up⟶Family conflict may increase → propose solutions.
+07 使用公共空間不整理⟶增加家人負擔→用完恢復原狀 | Leaving shared spaces messy⟶Adds to the family's burden → restore it after use.
+08 不告知行程與返家時間⟶家人可能擔心→主動提供必要資訊 | Not sharing plans or when you'll be home⟶Family may worry → share the necessary information.
+09 只關心自己的需求⟶家庭合作容易失衡→理解他人處境 | Caring only about your own needs⟶Family cooperation becomes unbalanced → understand others' situations.
+10 主動管理自己的生活⟶減少家庭管理成本→建立獨立能力 | Managing your own life⟶Lowers the family's management load → build independence.
+模型驗證：觀察自己的行為，是增加還是減少家人的負擔。 | Model check: observe whether your behavior adds to or lightens your family's load.
+核心智慧：成熟，是有能力照顧自己，也願意承擔合理的共同責任。 | Core wisdom: maturity is being able to take care of yourself and being willing to share fair responsibilities.
+## 06｜商業世界模型：管理需求與價值創造 | 06 Business World Model: Manage Needs and Value Creation
+核心能力：理解別人為什麼願意用金錢交換你的產品或服務。 | Core ability: understand why people are willing to pay for your product or service.
+01 賣自己喜歡的東西⟶別人不一定需要→先調查需求 | Selling what you like⟶Others may not need it → research demand first.
+02 園遊會只考慮售價⟶可能忽略成本→計算真正利潤 | Only thinking about price at a school fair⟶May ignore costs → calculate the real profit.
+03 飲料價格太高⟶顧客可能選擇其他攤位→比較市場 | Drinks priced too high⟶Customers may choose other stalls → compare the market.
+04 商品品質不穩定⟶回購意願可能下降→改善品質 | Inconsistent product quality⟶Fewer repeat buyers → improve quality.
+05 只會宣傳商品⟶不一定能促成購買→說明解決什麼問題 | Only promoting the product⟶May not lead to purchases → explain what problem it solves.
+06 排隊流程太複雜⟶顧客可能離開→簡化購買流程 | A complicated queue process⟶Customers may leave → simplify the buying process.
+07 製作大量商品卻沒人買⟶產生庫存損失→先少量測試 | Making lots of products nobody buys⟶Inventory losses → test in small batches first.
+08 同學不懂英文文法⟶存在學習需求→製作白話教材 | Classmates don't understand English grammar⟶A learning need exists → make plain-language materials.
+09 發現同學整理筆記很慢⟶存在效率需求→設計筆記工具 | Noticing classmates are slow at organizing notes⟶An efficiency need exists → design a note-taking tool.
+10 收到顧客負面回饋⟶找到產品改善方向→更新服務 | Getting negative customer feedback⟶Find how to improve the product → update the service.
+模型驗證：發現需求→提出方案→小量測試→觀察購買→改善產品。 | Model check: find a need → propose a solution → test small → watch purchases → improve the product.
+核心智慧：商業不是把東西賣出去，而是有效解決別人的問題。 | Core wisdom: business isn't just selling things; it's effectively solving other people's problems.
+## 07｜教育世界模型：管理環境、班務與成長 | 07 Education World Model: Manage Environment, Class Duties and Growth
+核心能力：理解規則、環境、分工與回饋如何影響班級運作。 | Core ability: understand how rules, environment, roles and feedback affect how a class runs.
+01 上課一直聊天⟶影響自己與同學學習→管理發言時機 | Chatting all through class⟶Hurts your own and others' learning → choose when to speak.
+02 手機放在桌面⟶容易分散注意力→集中收納 | Phone on the desk⟶Easily distracted → store phones together.
+03 掃地沒有固定分工⟶容易重複或漏掃→劃分責任區 | No fixed cleaning roles⟶Overlaps or missed spots → assign responsibility zones.
+04 掃具沒有固定位置⟶浪費尋找時間→建立收納規則 | No fixed place for cleaning tools⟶Time wasted searching → set storage rules.
+05 垃圾隨手亂丟⟶增加值日生負擔→減少髒污源頭 | Littering casually⟶More work for the cleaners → reduce mess at the source.
+06 班務只靠老師催促⟶老師管理成本增加→建立任務清單 | Class duties rely on the teacher pushing⟶The teacher's management load grows → build a task list.
+07 小組報告沒有分工⟶少數人可能承擔全部工作→明確責任 | No roles in a group report⟶A few people may do all the work → make responsibilities clear.
+08 午休持續吵鬧⟶影響同學恢復精神→尊重共同空間 | Constant noise during nap time⟶Others can't recharge → respect the shared space.
+09 每天沒有學習回饋⟶老師難以掌握理解程度→完成課末回饋 | No daily learning feedback⟶The teacher can't gauge understanding → complete end-of-class feedback.
+10 同學互相教學⟶有助知識流動與共同進步→建立合作學習 | Classmates teaching each other⟶Knowledge flows and everyone improves → build cooperative learning.
+模型驗證：設計規則→執行→觀察班級變化→公平調整。 | Model check: design rules → carry them out → observe changes in the class → adjust fairly.
+核心智慧：真正優秀的班級，不需要老師不斷提醒，也能逐步建立自主管理能力。 | Core wisdom: a truly excellent class gradually builds self-management without the teacher's constant reminders.
+## 08｜醫療世界模型：理解疾病、證據與風險 | 08 Medical World Model: Understand Illness, Evidence and Risk
+核心能力：理解身體訊號背後可能存在多種原因，不自行武斷診斷。 | Core ability: understand that body signals may have many causes, and don't diagnose yourself rashly.
+01 經常頭痛⟶可能涉及睡眠、壓力或其他原因→記錄症狀 | Frequent headaches⟶May involve sleep, stress or other causes → record your symptoms.
+02 感冒就想吃抗生素⟶病毒感染通常不需抗生素→由醫師判斷 | Wanting antibiotics for a cold⟶Viral infections usually don't need antibiotics → let a doctor decide.
+03 長期胃痛卻不處理⟶可能延誤診斷→尋求醫療評估 | Ignoring long-term stomach pain⟶May delay diagnosis → get a medical evaluation.
+04 同學吃某種藥有效⟶不代表自己適用→不共用藥物 | A medicine worked for a classmate⟶Doesn't mean it suits you → don't share medicine.
+05 看到網路偏方就嘗試⟶可能缺乏證據或存在風險→查證來源 | Trying home remedies seen online⟶May lack evidence or carry risks → check the source.
+06 運動受傷仍繼續訓練⟶可能加重傷勢→停止並適當評估 | Training on with a sports injury⟶May make it worse → stop and get it properly assessed.
+07 長期疲勞只喝咖啡⟶可能掩蓋問題→檢查疲勞原因 | Only drinking coffee for long-term fatigue⟶May hide the problem → check the cause of the fatigue.
+08 經常不刷牙⟶增加蛀牙與牙周問題風險→做好口腔清潔 | Often not brushing your teeth⟶Higher risk of cavities and gum problems → keep up good oral hygiene.
+09 長期焦慮影響生活⟶可能需要專業支持→向可信任成人求助 | Long-term anxiety affecting daily life⟶May need professional support → ask a trusted adult for help.
+10 症狀改善就自行停藥⟶部分疾病可能復發或控制不佳→遵循醫囑 | Stopping medicine once you feel better⟶Some illnesses may return or be poorly controlled → follow medical advice.
+模型驗證：觀察症狀→提出可能原因→專業評估→追蹤變化。 | Model check: observe symptoms → consider possible causes → get a professional evaluation → track changes.
+核心智慧：醫療不是憑感覺猜答案，而是根據證據逐步降低不確定性。 | Core wisdom: medicine isn't guessing by feeling; it reduces uncertainty step by step with evidence.
+## 09｜投資世界模型：理解趨勢與未來價值 | 09 Investment World Model: Understand Trends and Future Value
+核心能力：預測科技、人口、政策與需求變化可能帶來的機會與風險。 | Core ability: predict the opportunities and risks that changes in technology, population, policy and demand may bring.
+01 人工智慧快速發展⟶部分工作模式改變→學習人工智慧工具 | AI is developing fast⟶Some ways of working will change → learn to use AI tools.
+02 自動駕駛技術進步⟶可能增加感測與運算需求→理解相關科技 | Self-driving technology is improving⟶Demand for sensing and computing may rise → understand the related technology.
+03 機器人逐漸普及⟶自動化需求可能增加→學習程式與工程 | Robots are becoming common⟶Demand for automation may rise → learn coding and engineering.
+04 人口高齡化⟶照護與醫療需求可能增加→理解健康產業 | The population is aging⟶Demand for care and medicine may rise → understand the health industry.
+05 出生率持續下降⟶傳統教育市場可能縮小→發展個人化教育 | The birth rate keeps falling⟶The traditional education market may shrink → develop personalized education.
+06 能源需求增加⟶電力與儲能技術可能更重要→理解能源系統 | Energy demand is rising⟶Power and energy storage may matter more → understand energy systems.
+07 氣候風險增加⟶防災與調適需求可能增加→培養環境知識 | Climate risks are rising⟶Demand for disaster prevention and adaptation may grow → build environmental knowledge.
+08 網路詐騙技術升級⟶資訊安全需求可能增加→訓練查證能力 | Online scams are getting smarter⟶Demand for information security may grow → train your fact-checking skills.
+09 全球產業競爭加劇⟶跨國合作能力更重要→提升英文能力 | Global industry competition is intensifying⟶International teamwork matters more → improve your English.
+10 科技與知識持續更新⟶部分舊技能價值下降→建立終身學習能力 | Technology and knowledge keep changing⟶Some old skills lose value → build lifelong learning ability.
+模型驗證：觀察趨勢→提出假設→追蹤數據→修正未來預測。 | Model check: observe trends → form hypotheses → track the data → revise your predictions.
+核心智慧：高中生最重要的投資，是累積未來世界可能需要的能力。 | Core wisdom: a high schooler's most important investment is building the abilities the future world may need.
+產業需求增加不代表股票一定上漲，投資仍須考慮價格、競爭與風險。 | Rising industry demand doesn't mean stocks will surely rise; investing still requires weighing price, competition and risk.
+## 10｜人生世界模型：管理習慣與未來選擇 | 10 Life World Model: Manage Habits and Future Choices
+核心能力：推演今天的行為如何累積成明天的能力與人生條件。 | Core ability: simulate how today's behavior adds up to tomorrow's abilities and life conditions.
+01 每天滑手機3小時⟶一年累積1,095小時→重新分配注意力 | Three hours on the phone every day⟶1,095 hours in a year → reallocate your attention.
+02 每天學英文30分鐘⟶一年累積約183小時→建立語言能力 | Thirty minutes of English every day⟶About 183 hours in a year → build language ability.
+03 每天閱讀10頁⟶一年閱讀3,650頁→擴大知識系統 | Reading ten pages every day⟶3,650 pages in a year → expand your knowledge system.
+04 每天逃避困難⟶解決問題的能力難以提升→從小挑戰開始 | Avoiding difficulty every day⟶Problem-solving ability won't improve → start with small challenges.
+05 每天整理生活空間⟶減少混亂與尋找成本→建立秩序 | Tidying your living space every day⟶Less chaos and less searching → build order.
+06 每天完成重要任務⟶逐步累積執行力→建立行動閉環 | Finishing an important task every day⟶Gradually builds execution → close the action loop.
+07 每次失敗都找藉口⟶錯誤模式容易重複→分析並修正 | Making excuses for every failure⟶Mistake patterns tend to repeat → analyze and correct them.
+08 經常與成長型朋友合作⟶增加學習與合作機會→建立優質環境 | Often working with growth-minded friends⟶More chances to learn and cooperate → build a quality environment.
+09 每天創造一項小成果⟶逐步累積作品與能力→建立個人資產 | Creating one small result every day⟶Gradually builds work and ability → build personal assets.
+10 每週檢查自己的方法⟶減少重複錯誤→建立自我更新系統 | Reviewing your methods every week⟶Fewer repeated mistakes → build a self-updating system.
+模型驗證：設定未來目標→記錄每日行為→檢查能力變化→更新策略。 | Model check: set future goals → record daily behavior → check changes in ability → update your strategy.
+核心智慧：未來不是由單一事件決定，而是由長期選擇、環境與機會共同塑造。 | Core wisdom: the future isn't decided by one event, but shaped together by long-term choices, environment and opportunity.
+## 高中生十大世界模型｜一頁速背表 | Ten World Models: One-Page Quick Review
+01 健康：管理身體與能量 | Health: manage body and energy.
+02 學習：管理知識與成績 | Learning: manage knowledge and grades.
+03 財務：管理金錢與資源 | Finance: manage money and resources.
+04 關係：管理信任與合作 | Relationships: manage trust and cooperation.
+05 家庭：管理責任與分工 | Family: manage responsibility and roles.
+06 商業：管理需求與價值 | Business: manage needs and value.
+07 教育：管理環境與成長 | Education: manage environment and growth.
+08 醫療：管理健康風險與證據 | Medicine: manage health risks and evidence.
+09 投資：管理趨勢與機會 | Investment: manage trends and opportunities.
+10 人生：管理選擇與未來 | Life: manage choices and the future.
+## 高中生世界模型｜四層人生操作系統 | Four-Layer Life Operating System
+本體層｜我是誰？我是自己人生的主動設計者，而非被動接受者。 | Identity: Who am I? I am the active designer of my own life, not a passive receiver.
+結構層｜我要管理什麼？身體、知識、金錢、時間、空間、情緒、欲望、關係、責任與未來。 | Structure: What do I manage? Body, knowledge, money, time, space, emotions, desires, relationships, responsibilities and the future.
+機制層｜如何持續進步？觀察現實→建立模型→推演未來→選擇行動→驗證結果→修正誤差。 | Mechanism: How do I keep improving? Observe reality → build a model → simulate the future → choose an action → verify results → correct errors.
+行動層｜今天要做什麼？每天解決一個問題、修正一個錯誤、增加一項能力、改善一處環境、創造一份價值。 | Action: What do I do today? Each day solve one problem, fix one mistake, add one ability, improve one place and create one piece of value.
+## 107班｜每日世界模型訓練表 | Class 107: Daily World Model Training
+① 現在發生什麼？｜感知力 | What is happening now? Perception.
+② 為什麼會發生？｜因果力 | Why is it happening? Causal reasoning.
+③ 繼續下去會怎樣？｜預測力 | What happens if it continues? Prediction.
+④ 換個方法會怎樣？｜推演力 | What if I try another way? Simulation.
+⑤ 哪個方法最值得做？｜決策力 | Which method is most worth doing? Decision-making.
+⑥ 現在可以做什麼？｜行動力 | What can I do now? Action.
+⑦ 結果與預測差多少？｜驗證力 | How far is the result from the prediction? Verification.
+⑧ 下次如何做得更好？｜更新力 | How can I do better next time? Updating.
+## 十句人生升維智慧 | Ten Life-Elevating Wisdoms
+01 健康，是維持人生系統的能量。 | Health is the energy that keeps your life system running.
+02 學習，是持續更新大腦的模型。 | Learning is continually updating your brain's models.
+03 財務，是保護未來的選擇權。 | Finance protects your future choices.
+04 關係，是建立彼此成長的合作系統。 | Relationships are cooperative systems where people grow together.
+05 家庭，是學習責任與資源管理的第一個場域。 | Family is the first place to learn responsibility and resource management.
+06 商業，是透過解決需求創造價值。 | Business creates value by solving needs.
+07 教育，是培養自主學習與自我修正的能力。 | Education builds the ability to learn independently and correct yourself.
+08 醫療，是用證據降低健康風險與不確定性。 | Medicine uses evidence to reduce health risks and uncertainty.
+09 投資，是將現在的資源配置到具有未來價值的方向。 | Investing puts today's resources toward directions with future value.
+10 人生，是持續更新自己與改善世界的過程。 | Life is the process of continually updating yourself and improving the world.
+## 最高智慧 | The Highest Wisdom
+知識：知道世界是什麼。 | Knowledge: knowing what the world is.
+理解：知道世界如何運作。 | Understanding: knowing how the world works.
+預測：知道繼續下去可能發生什麼。 | Prediction: knowing what may happen if things continue.
+推演：知道改變條件可能產生什麼結果。 | Simulation: knowing what changing the conditions may produce.
+決策：知道哪一種行動更值得選擇。 | Decision: knowing which action is more worth choosing.
+更新：知道自己的模型錯在哪裡。 | Updating: knowing where your model is wrong.
+創造：有能力重新設計環境與行動方式。 | Creation: being able to redesign environments and ways of acting.
+自主行動力：不等待別人解決問題，而是主動增加自己與他人解決問題的能力。 | Self-driven action: not waiting for others to solve problems, but actively growing your own and others' ability to solve them.
+真正的成長，是預測精度與解決問題能力的持續提升。 | True growth is the steady rise of prediction accuracy and problem-solving ability.
+真正的自由，是不被舊習慣、舊信念、即時刺激與過時模型綁架。 | True freedom is not being held hostage by old habits, old beliefs, instant stimulation and outdated models.
+真正的高維利他，是透過改善共同環境，讓自己與他人一起變得更好。 | True higher-level altruism is improving shared environments so you and others get better together.
+`});</script>
+
+<script>DATA.push({zh:'模型思維OS',en:'Model Thinking OS',a:['舊','Old'],b:['新','New'],text:`
+## 模型思維人生OS｜白話解析×自己創造思維模型×High Agency | Model Thinking Life OS: Plain Explanations, Creating Your Own Models, High Agency
+核心：知識是別人告訴你的答案，模型是你遇到新問題時，也能自己找到答案的方法。 | Core: knowledge is answers others give you; a model is a way to find answers yourself when you face new problems.
+真正的學習，是把一次經驗整理成一套可以反覆使用、驗證與更新的方法。 | True learning turns a single experience into a method you can reuse, test and update.
+## 一｜本體層：模型到底是什麼？ | 1. Ontology: What Exactly Is a Model?
+模型就是大腦裡的一張簡化地圖。 | A model is a simplified map in your brain.
+地圖不等於真正的世界，但能幫助我們找到方向。 | A map isn't the real world, but it helps us find our way.
+食譜是做菜的模型。 | A recipe is a model for cooking.
+導航是找路的模型。 | Navigation is a model for finding the way.
+錯題本是改善學習的模型。 | An error notebook is a model for improving learning.
+掃地檢查表是完成責任的模型。 | A cleaning checklist is a model for fulfilling duties.
+預算表是管理金錢的模型。 | A budget sheet is a model for managing money.
+思維模型則是幫助我們理解問題、預測結果與選擇行動的工具。 | Thinking models are tools that help us understand problems, predict results and choose actions.
+白話例子：學生英文考30分，只說「我很笨」，這是貼標籤。 | Plain example: a student scores 30 in English and only says "I'm stupid". That's labeling.
+改成「單字不會、句子看不懂、時間不夠」，就是開始建立模型。 | Changing it to "I don't know the words, can't understand the sentences, and run out of time" is starting to build a model.
+再測試不同方法，找到有效的練習方式，就是模型更新。 | Then testing different methods to find effective practice is updating the model.
+## 二｜結構層：知識、經驗、模型、智慧的差異 | 2. Structure: Knowledge, Experience, Model and Wisdom
+知識｜知道什麼｜知道背單字很重要。 | Knowledge, knowing what: knowing that memorizing words matters.
+經驗｜做過什麼｜曾經背了100個單字。 | Experience, what you have done: once memorized 100 words.
+模型｜知道怎麼做｜用主動回想與間隔複習提高記憶保持率。 | Model, knowing how: use active recall and spaced review to improve retention.
+智慧｜知道何時調整｜根據測驗結果改變複習間隔與練習難度。 | Wisdom, knowing when to adjust: change review intervals and practice difficulty based on test results.
+核心流程：資訊→理解→實作→觀察結果→萃取規律→建立模型→反覆驗證。 | Core process: information → understanding → practice → observe results → extract patterns → build a model → test repeatedly.
+重要提醒：模型越多不一定越好，模型的適用範圍、證據品質與更新能力更重要。 | Important: more models isn't always better; a model's scope, quality of evidence and ability to update matter more.
+## 三｜模型思維的五大價值 | 3. Five Values of Model Thinking
+①抽象簡化｜把複雜問題變成幾個重要因素。 | Abstraction: turn a complex problem into a few key factors.
+例：英文成績拆成單字、文法、閱讀、寫作與時間管理。 | Example: break an English score into vocabulary, grammar, reading, writing and time management.
+②聚焦問題｜找出最需要優先改善的瓶頸。 | Focus: find the bottleneck that most needs improving first.
+例：閱讀錯很多，先檢查是否因為看不懂長句。 | Example: many reading mistakes? First check whether it's because of long sentences.
+③預測預防｜提前判斷可能發生的問題。 | Prediction and prevention: judge likely problems in advance.
+例：考前才背單字，容易沒有足夠時間複習。 | Example: memorizing words only before the test leaves too little time to review.
+④有效溝通｜讓不同的人使用相同的判斷標準。 | Effective communication: let different people use the same standards.
+例：掃地合格標準寫清楚，減少互相爭論。 | Example: clearly written cleaning standards reduce arguments.
+⑤迭代優化｜根據實際結果不斷修正。 | Iteration: keep improving based on actual results.
+例：一週後重新測驗，檢查新的背誦方法是否有效。 | Example: retest after a week to check whether the new memorizing method works.
+## 四之①｜知識提煉能力：把一大堆資訊壓成重點 | 4-1. Distilling Knowledge: Compress Lots of Information into Key Points
+建構自己的思維模型，需要三大能力：知識提煉、結構化思考、經驗萃取。 | Building your own thinking models takes three abilities: distilling knowledge, structured thinking and extracting lessons from experience.
+白話：讀完很多內容，能說出最重要的三件事。 | Plainly: after reading a lot, you can name the three most important things.
+抄滿整本筆記，卻不知道重點。⟶找到關鍵概念、因果關係與使用條件。 | Filling a whole notebook but missing the point.⟶Find key concepts, cause and effect, and conditions of use.
+操作第一步｜找出問題：這段知識要解決什麼？ | Step 1, find the problem: What does this knowledge solve?
+操作第二步｜找出變數：哪三個因素最重要？ | Step 2, find the variables: Which three factors matter most?
+操作第三步｜找出規律：什麼條件下，通常會產生什麼結果？ | Step 3, find the pattern: Under what conditions does what result usually follow?
+操作第四步｜濃縮一句話：用國小生也聽得懂的語言說明。 | Step 4, compress it into one sentence: explain it so even a primary-school child understands.
+英文例子｜閱讀理解需要詞彙、句子理解、篇章推論與作答策略共同配合。 | English example: reading comprehension needs vocabulary, sentence understanding, passage inference and answering strategy working together.
+濃縮模型｜先看懂句子，再理解文章，最後用證據選答案。 | Compressed model: understand the sentences, then the passage, and finally choose answers with evidence.
+掃地例子｜清潔品質取決於分工、工具、執行與檢查。 | Cleaning example: cleaning quality depends on roles, tools, execution and inspection.
+濃縮模型｜先分工、再清潔、最後驗收。 | Compressed model: assign roles, clean, then inspect.
+High Agency能力｜我能從大量資訊中找出真正重要的事。 | High Agency: I can find what really matters in a flood of information.
+## 四之②｜結構化思考能力：把零散重點排成清楚的系統 | 4-2. Structured Thinking: Arrange Scattered Points into a Clear System
+白話：把一堆散亂的積木，組成可以使用的房子。 | Plainly: turn a pile of scattered building blocks into a house you can use.
+想到什麼就做什麼。⟶先找目標，再排順序，最後檢查結果。 | Doing whatever comes to mind.⟶Find the goal, order the steps, then check the results.
+操作第一步｜設定目標：我要達成什麼？ | Step 1, set the goal: What do I want to achieve?
+操作第二步｜拆解模組：需要哪幾個部分？ | Step 2, break it into modules: What parts are needed?
+操作第三步｜建立關係：哪些因素互相影響？ | Step 3, build relationships: Which factors affect each other?
+操作第四步｜設定順序：先做什麼、後做什麼？ | Step 4, set the order: What comes first and what comes next?
+操作第五步｜建立回饋：如何知道自己做對了？ | Step 5, build feedback: How do I know I did it right?
+英文例子｜目標：提升閱讀成績。 | English example. Goal: improve reading scores.
+結構｜單字→句子→段落→全文→題目→錯題分析。 | Structure: words → sentences → paragraphs → full text → questions → error analysis.
+提醒｜這是練習順序，實際閱讀理解還需要上下文與背景知識的交互作用。 | Note: this is a practice order; real reading comprehension also depends on context and background knowledge working together.
+班級例子｜目標：掃地確實。 | Class example. Goal: thorough cleaning.
+結構｜分配區域→準備工具→完成清潔→檢查成果→修正遺漏。 | Structure: assign areas → prepare tools → finish cleaning → check results → fix what was missed.
+High Agency能力｜我能把複雜問題整理成清楚、可執行的步驟。 | High Agency: I can turn complex problems into clear, doable steps.
+## 四之③｜經驗萃取能力：把做過的事情變成下次能用的方法 | 4-3. Extracting Experience: Turn What You've Done into a Method for Next Time
+白話：不只是做過，而是知道成功或失敗的原因。 | Plainly: not just having done it, but knowing why it succeeded or failed.
+這次失敗，下次再努力。⟶這次失敗，我找出原因並改變方法。 | I failed this time, so I'll just try harder next time.⟶I failed this time, so I'll find the cause and change my method.
+操作第一步｜記錄情境：當時發生什麼？ | Step 1, record the situation: What happened?
+操作第二步｜記錄行動：我做了什麼？ | Step 2, record your actions: What did I do?
+操作第三步｜記錄結果：最後發生什麼？ | Step 3, record the result: What happened in the end?
+操作第四步｜提出假設：哪些因素可能造成結果？ | Step 4, form a hypothesis: What factors may have caused the result?
+操作第五步｜再次驗證：換個情境，方法還有效嗎？ | Step 5, verify again: Does the method still work in another situation?
+操作第六步｜萃取規律：什麼條件下適合使用？ | Step 6, extract the pattern: Under what conditions should it be used?
+英文例子｜上週每天重看單字，測驗仍忘記很多。 | English example: last week I reread my words every day but still forgot many on the quiz.
+更新方法｜改成遮住答案主動回想，並安排間隔複習。 | Updated method: cover the answers to recall actively, and schedule spaced review.
+驗證方法｜比較新舊方法下，一週後的記憶保持率。 | How to verify: compare one-week retention under the old and new methods.
+萃取模型｜需要長期記住的內容，應加入主動回想與適當間隔的複習。 | Extracted model: for content you need to remember long-term, add active recall and well-spaced review.
+High Agency能力｜我能把一次經驗轉化成下一次的優勢。 | High Agency: I can turn one experience into an advantage next time.
+## 五之①｜口訣模型：把複雜流程變成容易記住的短句 | 5-1. Mnemonic Models: Turn Complex Processes into Short, Memorable Phrases
+白話：把一整套方法壓縮成幾個字。 | Plainly: compress a whole method into a few words.
+原文例子｜7S管理。 | Original example: 7S management.
+7S常用於工作場所管理，包含整理、整頓、清掃、清潔、素養、安全、節約；不同版本的項目可能不同。 | 7S is common in workplace management: sort, set in order, shine, standardize, sustain, safety and saving. Versions may differ.
+高中生模型｜英文閱讀四步驟：看題、找線索、判斷、驗證。 | Student model, four steps of English reading: read the question, find clues, judge, verify.
+班級責任模型｜掃地四步驟：分工、動手、檢查、完成。 | Class duty model, four steps of cleaning: assign, do it, check, finish.
+High Agency模型｜四大神級思維：找原因、改方法、每天做、先預防。 | High Agency model, four master mindsets: find the cause, change the method, do it daily, prevent first.
+適合用途｜考前速記、班級管理、APP每日提醒。 | Best for: quick review before tests, class management, daily app reminders.
+優點｜好記、容易傳播、能快速啟動行動。 | Pros: easy to remember, easy to spread, quick to start action.
+限制｜口訣方便記憶，但不能取代對原理的理解。 | Limits: mnemonics help memory, but can't replace understanding the principles.
+## 五之②｜公式模型：把重要因素與關係寫成公式 | 5-2. Formula Models: Write Key Factors and Relationships as a Formula
+白話：把成功需要的條件放進同一張圖。 | Plainly: put all the conditions for success into one picture.
+原文的「成功＝」沒有提供完整公式，因此以下是重新設計的教學模型。 | The original "Success =" gave no complete formula, so the following is a redesigned teaching model.
+學習成果≈有效練習量×練習品質×記憶保持程度。 | Learning results roughly equal the amount of effective practice, times practice quality, times memory retention.
+這是概念公式，不是經過驗證的精確數學定律。 | This is a conceptual formula, not a verified, precise mathematical law.
+公式提醒｜其中一個因素長期不足，整體成果就可能受限。 | Formula note: if one factor stays low for a long time, the overall result may be limited.
+英文例子｜每天讀兩小時，若只是反覆看答案，未必比一小時的有效練習更好。 | English example: two hours a day of just rereading answers may not beat one hour of effective practice.
+High Agency公式｜自主成長＝主動行動＋回饋修正＋長期累積＋責任承擔。 | High Agency formula: self-driven growth equals proactive action, plus feedback and correction, plus long-term accumulation, plus taking responsibility.
+班級合作模型｜共同成果受個人責任、協調效率與檢查品質影響。 | Class teamwork model: shared results depend on individual responsibility, coordination efficiency and inspection quality.
+適合用途｜分析瓶頸、設定指標、比較改善前後。 | Best for: analyzing bottlenecks, setting metrics, comparing before and after.
+優點｜容易找出重要變數。 | Pros: makes key variables easy to find.
+限制｜真實世界往往存在非線性、交互作用與外部因素。 | Limits: the real world often involves nonlinearity, interactions and outside factors.
+## 五之③｜擬物模型：用熟悉的東西理解抽象概念 | 5-3. Analogy Models: Understand Abstract Ideas Through Familiar Things
+白話：把看不見的思考系統，比喻成看得見的物品。 | Plainly: compare an invisible thinking system to a visible object.
+原文例子｜陀螺模型，但未提供陀螺各部分的完整定義。 | Original example: the spinning-top model, though it didn't fully define each part of the top.
+以下建立一個High Agency陀螺模型。 | Here is a High Agency spinning-top model.
+陀螺的中心軸｜人生目標與核心價值。 | The top's central axis: life goals and core values.
+陀螺的旋轉力量｜每天持續的行動。 | The top's spinning force: consistent daily action.
+陀螺的平衡能力｜時間管理、情緒調節與責任感。 | The top's balance: time management, emotional regulation and a sense of responsibility.
+陀螺的外部干擾｜手機、遊戲、同儕壓力與環境變化。 | Outside disturbances: phones, games, peer pressure and changes in surroundings.
+陀螺的調整動作｜發現偏差後修正方法。 | The top's adjustments: correcting methods after noticing a drift.
+白話理解｜方向清楚、行動持續、懂得調整，才比較容易維持穩定。 | In plain terms: clear direction, steady action and knowing how to adjust make stability easier.
+另一個模型｜大腦像導航系統。 | Another model: the brain is like a navigation system.
+目標是目的地。 | The goal is the destination.
+思維模型是路線規劃。 | Thinking models are route planning.
+行動是實際移動。 | Action is actually moving.
+錯誤是偏離路線的訊號。 | Mistakes are signals that you've gone off route.
+回饋更新是重新導航。 | Feedback and updating are rerouting.
+High Agency金句｜我能發現自己走偏了，也能重新找到方向。 | High Agency saying: I can notice when I've gone off track, and I can find my way again.
+適合用途｜故事教學、心智圖、班級教育與課程設計。 | Best for: story-based teaching, mind maps, class education and course design.
+限制｜比喻能幫助理解，但不能當成科學證明。 | Limits: analogies help understanding, but they aren't scientific proof.
+## 五之④｜邏輯模型：把原因、過程與結果連成圖 | 5-4. Logic Models: Connect Causes, Process and Results in a Diagram
+白話：畫出一件事情是怎麼一步步發生的。 | Plainly: draw how something happens step by step.
+英文進步模型｜發現弱點→選擇方法→每天練習→測驗回饋→修正方法→能力提升。 | English improvement model: find weak spots → choose a method → practice daily → get test feedback → revise the method → ability rises.
+英文退步模型｜基礎不足→考試挫折→逃避練習→能力落後→更多挫折。 | English decline model: weak basics → test frustration → avoiding practice → falling behind → more frustration.
+班級改善模型｜責任明確→行動完成→即時回饋→累積信任→合作改善。 | Class improvement model: clear responsibility → tasks completed → instant feedback → trust builds → teamwork improves.
+班級惡性循環｜規範模糊→互相推託→清潔品質下降→更多人敷衍。 | Class vicious cycle: vague rules → passing the buck → cleaning quality drops → more people slack off.
+重要觀念｜箭頭代表需要驗證的因果假設，不是每個人都一定按照同樣路徑發展。 | Key idea: arrows are cause-and-effect hypotheses that need testing; not everyone follows the same path.
+適合用途｜問題診斷、班級管理、APP流程與決策分析。 | Best for: diagnosing problems, class management, app workflows and decision analysis.
+優點｜能看見流程、回饋、瓶頸與改善位置。 | Pros: lets you see the process, feedback, bottlenecks and where to improve.
+## 六｜四種模型如何解決同一個問題？ | 6. How Four Models Solve the Same Problem
+問題｜107班部分學生不願意讀英文。 | Problem: some students in Class 107 don't want to study English.
+口訣模型｜找卡點、換方法、每天練、測結果。 | Mnemonic model: find the sticking point, change the method, practice daily, test the results.
+公式模型｜學習成果受練習量、品質與記憶保持影響。 | Formula model: learning results depend on amount of practice, quality and retention.
+擬物模型｜英文學習像導航，錯題是重新規劃路線的訊號。 | Analogy model: learning English is like navigation; wrong answers are signals to reroute.
+邏輯模型｜找出不會的地方→練習→測驗→訂正→再次測驗。 | Logic model: find what you don't know → practice → test → correct → test again.
+四種模型不是互相競爭，而是用不同方式幫助理解與行動。 | The four models don't compete; they help understanding and action in different ways.
+## 七｜真正的模型高手：從套用模型到創造模型 | 7. True Model Masters: From Using Models to Creating Them
+第一級｜知道模型名稱。 | Level 1: know the model's name.
+第二級｜理解模型的基本原理。 | Level 2: understand the model's basic principle.
+第三級｜能用模型解決生活問題。 | Level 3: use models to solve problems in life.
+第四級｜能比較不同模型的適用情境。 | Level 4: compare which situations suit which models.
+第五級｜能從自己的經驗萃取新模型。 | Level 5: extract new models from your own experience.
+第六級｜能根據新證據修正模型。 | Level 6: revise models based on new evidence.
+第七級｜能把模型變成可教、可測、可重複使用的系統。 | Level 7: turn models into systems that can be taught, tested and reused.
+真正的High Agency，不只是會使用別人的方法，更能建立適合自己的方法。 | True High Agency isn't just using other people's methods, but building methods that suit you.
+## 八｜自創思維模型的七步驟 | 8. Seven Steps to Create Your Own Thinking Model
+01 選問題：我要解決什麼？ | Choose a problem: What do I want to solve?
+02 收資料：有哪些事實與經驗？ | Collect data: What facts and experience are there?
+03 找變數：哪些因素最重要？ | Find variables: Which factors matter most?
+04 畫結構：它們如何互相影響？ | Draw the structure: How do they affect each other?
+05 做壓縮：能否整理成口訣、公式、比喻或邏輯圖？ | Compress: Can it become a mnemonic, a formula, an analogy or a logic diagram?
+06 小規模測試：方法是否真的有效？ | Test on a small scale: Does the method really work?
+07 持續更新：什麼證據會讓我修改模型？ | Keep updating: What evidence would make me change the model?
+## 九｜高中生實作：自己創造一個學習模型 | 9. Student Practice: Create Your Own Learning Model
+問題｜我常常背了單字又忘記。 | Problem: I often forget words after memorizing them.
+知識提煉｜記憶需要提取練習與適當的複習安排。 | Distilled knowledge: memory needs retrieval practice and a well-planned review schedule.
+結構化思考｜學習→回想→檢查→間隔複習→再次測驗。 | Structured thinking: learn → recall → check → spaced review → test again.
+經驗萃取｜比較不同複習方式的記憶保持率。 | Extracted experience: compare retention across different review methods.
+口訣模型｜背、想、測、隔、再測。 | Mnemonic model: learn, recall, test, space it out, test again.
+公式模型｜學習效果受練習品質、回想次數與複習安排影響。 | Formula model: learning results depend on practice quality, number of recalls and the review schedule.
+擬物模型｜記憶像一條路，適當重走能讓路線更熟悉。 | Analogy model: memory is like a path; walking it again at the right times makes it more familiar.
+邏輯模型｜學新字→遮答案回想→檢查錯誤→安排複習→測驗保持率。 | Logic model: learn new words → cover the answers and recall → check errors → schedule review → test retention.
+模型驗證｜記錄七天後能正確回想多少單字。 | Model check: record how many words you can recall correctly after seven days.
+模型更新｜根據忘記的程度調整複習時間。 | Model update: adjust review timing based on how much you forget.
+## 十｜老師、學生、APP如何共用同一套模型？ | 10. How Teachers, Students and Apps Share One Model
+學生端｜每天找一個問題，選一個方法，完成一個任務。 | Students: each day find one problem, choose one method and finish one task.
+教師端｜觀察共同卡點，調整教學與回饋設計。 | Teachers: observe common sticking points and adjust teaching and feedback design.
+APP端｜記錄錯題、練習、進步與需要重新複習的內容。 | App: record wrong answers, practice, progress and content that needs review.
+班級端｜建立共同口訣、責任標準與每週改善機制。 | Class: build shared mnemonics, duty standards and a weekly improvement routine.
+課程端｜把成功經驗整理成可重複教學的模組。 | Curriculum: turn successful experience into reusable teaching modules.
+知識資產端｜將驗證過的模型整理成題庫、任務卡、教學模板與APP規則。 | Knowledge assets: turn verified models into question banks, task cards, teaching templates and app rules.
+## 十一｜模型思維的十大肯定金句 | 11. Ten Affirmations of Model Thinking
+01 我把複雜問題拆開，找到真正重要的部分。 | I break complex problems apart and find the parts that truly matter.
+02 我從知識中提煉規律，從規律中建立方法。 | I distill patterns from knowledge, and build methods from patterns.
+03 我能把零散資訊整理成清楚的結構。 | I can organize scattered information into a clear structure.
+04 我把成功經驗變成可以重複使用的能力。 | I turn successful experiences into reusable abilities.
+05 我把失敗經驗變成下一次的修正依據。 | I turn failures into the basis for next time's corrections.
+06 我能用口訣記住方法，用公式找出瓶頸。 | I remember methods with mnemonics and find bottlenecks with formulas.
+07 我能用比喻理解抽象概念，用邏輯圖看見因果。 | I understand abstract ideas through analogies and see cause and effect through logic diagrams.
+08 我會檢查模型的適用條件，讓判斷更可靠。 | I check where a model applies, so my judgments are more reliable.
+09 我持續更新模型，提升自己的預測與決策品質。 | I keep updating my models to improve the quality of my predictions and decisions.
+10 我不只學習別人的答案，也創造自己的解題方法。 | I don't just learn other people's answers; I create my own ways to solve problems.
+## 終極模型思維公式｜終極High Agency金句 | The Ultimate Model Thinking Formula and High Agency Sayings
+觀察現實→提煉知識→建立結構→萃取經驗→壓縮模型→實際驗證→誤差修正→持續升級。 | Observe reality → distill knowledge → build structure → extract experience → compress into a model → test in reality → correct errors → keep upgrading.
+知識讓我知道世界發生什麼事。 | Knowledge lets me know what is happening in the world.
+模型讓我理解事情為什麼發生。 | Models let me understand why things happen.
+行動讓我驗證自己的判斷。 | Action lets me test my own judgments.
+回饋讓我修正原來的模型。 | Feedback lets me correct my original model.
+持續更新，讓我有能力面對新的世界。 | Continuous updating gives me the ability to face a new world.
+真正的自主，不是永遠相信自己的第一個答案，而是能夠創造、驗證並更新自己的答案。 | True autonomy isn't always trusting your first answer, but being able to create, test and update your own answers.
+`});</script>
+
+<script>DATA.push({zh:'100個頂級思維',en:'100 Top Mindsets',a:['口訣','Key'],b:['行動','Action'],text:`
+## 100個頂級思維｜手機速背表 | 100 Top Mindsets: Quick-Review Cards
+5大系統×20條，每次背10條，每條記住「口訣＋行動」。 | Five systems with 20 each. Learn 10 at a time, and remember the key phrase plus the action for each.
+## 第一系統｜底層邏輯：看本質 | System 1, Fundamental Logic: See the Essence
+01 頂級認知｜穿透表象⟶問真正問題 | Top-tier cognition: see through the surface⟶Ask the real question.
+02 第一性原理｜拆到根本⟶列三個事實 | First principles: break it down to the root⟶List three facts.
+03 逆向思維｜先想失敗⟶找失敗風險 | Inversion: think about failure first⟶Find the risks of failure.
+04 二階思維｜預測後果⟶想三月後果 | Second-order thinking: predict consequences⟶Think three months ahead.
+05 系統思維｜看見整體⟶畫因果關係 | Systems thinking: see the whole⟶Draw the cause-and-effect links.
+06 貝葉斯思維｜證據更新⟶修正一判斷 | Bayesian thinking: update with evidence⟶Revise one judgment.
+07 奧卡姆剃刀｜刪除多餘⟶刪一個步驟 | Occam's razor: cut what's unnecessary⟶Remove one step.
+08 複利思維｜每天累積⟶練習十分鐘 | Compounding: build up every day⟶Practice for ten minutes.
+09 反脆弱思維｜波動中升級⟶從錯誤學習 | Antifragility: upgrade through ups and downs⟶Learn from mistakes.
+10 多元思維｜多角度驗證⟶換三種視角 | Multiple models: verify from many angles⟶Try three different perspectives.
+## 底層邏輯②｜找根因 | Fundamental Logic II: Find the Root Cause
+11 機率思維｜看長期機率⟶估成功機率 | Probabilistic thinking: look at long-run odds⟶Estimate the chance of success.
+12 上游思維｜預防勝救火⟶找問題源頭 | Upstream thinking: prevention beats firefighting⟶Find the source of the problem.
+13 組合思維｜資源再組合⟶組合兩技能 | Combinatorial thinking: recombine resources⟶Combine two skills.
+14 5Why法｜連問為什麼⟶追問五次 | The five whys: keep asking why⟶Ask why five times.
+15 80/20法則｜抓關鍵少數⟶找核心任務 | The 80/20 rule: focus on the vital few⟶Find the core task.
+16 認知邊界｜擴大理解力⟶學新知識 | Cognitive boundary: expand your understanding⟶Learn something new.
+17 認知差距｜更新舊假設⟶檢查舊觀念 | Cognitive gap: update old assumptions⟶Check your old beliefs.
+18 痛苦意義｜痛苦是訊號⟶辨認真需求 | Meaning of pain: pain is a signal⟶Identify the real need.
+19 頓悟本質｜思考產連結⟶記錄新發現 | Nature of insight: thinking creates connections⟶Record new discoveries.
+20 認知升級｜學習加驗證⟶實踐一知識 | Cognitive upgrade: learning plus verifying⟶Put one piece of knowledge into practice.
+## 第二系統｜人性認知：識偏誤 | System 2, Human Nature: Spot the Biases
+21 人性複雜｜行動勝承諾⟶觀察履約 | Human complexity: actions beat promises⟶Watch whether promises are kept.
+22 故事驅動｜故事不等事實⟶查證據 | Story-driven: a story is not a fact⟶Check the evidence.
+23 強弱差異｜少證明多創造⟶完成任務 | Strong versus weak: prove less, create more⟶Finish the task.
+24 自我救贖｜自己承擔責任⟶不替人負責 | Self-rescue: take responsibility for yourself⟶Don't carry other people's responsibilities.
+25 人性本質｜理解真實需求⟶建立互惠 | Human nature: understand real needs⟶Build give-and-take.
+26 損失厭惡｜不被損失綁架⟶比較成本 | Loss aversion: don't be held hostage by losses⟶Compare the costs.
+27 稟賦效應｜擁有不等於貴⟶查市場價 | Endowment effect: owning it doesn't make it valuable⟶Check the market price.
+28 證實偏見｜相信更要驗證⟶找反證 | Confirmation bias: the more you believe, the more you should verify⟶Look for counter-evidence.
+29 羊群效應｜多數不等於對⟶獨立判斷 | Herd effect: the majority isn't always right⟶Judge independently.
+30 錨定效應｜第一印象可改⟶比較三個值 | Anchoring effect: first impressions can change⟶Compare three values.
+## 人性認知②｜破除盲點 | Human Nature II: Break Blind Spots
+31 自證預言｜信念影響行動⟶改自我敘述 | Self-fulfilling prophecy: beliefs shape actions⟶Rewrite your self-talk.
+32 旁觀者效應｜責任必須明確⟶指定負責人 | Bystander effect: responsibility must be clear⟶Name a person in charge.
+33 暈輪效應｜一好不代表全好⟶分項評估 | Halo effect: one good point doesn't make everything good⟶Evaluate item by item.
+34 刻板效應｜不貼固定標籤⟶看具體行為 | Stereotyping: don't stick on fixed labels⟶Look at specific behavior.
+35 野馬結局｜別人錯不自傷⟶生氣先停 | The wild horse ending: don't hurt yourself over others' mistakes⟶Pause when you're angry.
+36 貝勃定律｜重複感受遞減⟶練習感謝 | Beber's law: repeated feelings fade⟶Practice gratitude.
+37 禁果效應｜禁止可能增誘惑⟶設替代品 | Forbidden fruit effect: banning something may increase temptation⟶Set up a substitute.
+38 甜檸檬心理｜安慰不改事實⟶列真實代價 | Sweet lemon psychology: comfort doesn't change the facts⟶List the real costs.
+39 視網膜效應｜注意影響發現⟶尋找機會 | Retina effect: what you notice shapes what you find⟶Look for opportunities.
+40 期待認知｜期待需要說清⟶建立約定 | Expectations: expectations need to be spoken clearly⟶Make an agreement.
+## 第三系統｜處世認知：守界線 | System 3, Social Wisdom: Keep Boundaries
+41 自由本質｜能選擇能拒絕⟶拒低效事 | Nature of freedom: able to choose and able to refuse⟶Turn down low-value tasks.
+42 禮貌原則｜尊重不必爭辯⟶少一次爭論 | Courtesy: respect without arguing⟶Skip one argument.
+43 善良邊界｜善良必須有界⟶說清協助範圍 | Boundaries of kindness: kindness needs limits⟶State clearly how far you'll help.
+44 相處邊界｜親近也要尊重⟶保留私人時間 | Boundaries in closeness: be respectful even when close⟶Keep some private time.
+45 免費代價｜免費也有成本⟶減少無效使用 | The cost of free: free things still cost something⟶Cut down on useless use.
+46 反饋價值｜反饋幫助更新⟶改善一項 | Value of feedback: feedback helps you update⟶Improve one thing.
+47 能力敬畏｜尊重專業能力⟶請教專家 | Respect for ability: respect professional skill⟶Ask an expert.
+48 溝通本質｜理解先於說服⟶重述對方觀點 | Nature of communication: understand before persuading⟶Restate the other person's view.
+49 磁場契合｜感受搭配驗證⟶觀察行為 | Good chemistry: pair feelings with verification⟶Observe behavior.
+50 關係取捨｜支持勝過消耗⟶盤點關係 | Choosing relationships: support beats drain⟶Take stock of your relationships.
+## 處世認知②｜減少內耗 | Social Wisdom II: Reduce Inner Drain
+51 成熟處世｜禮貌不必討好⟶平靜溝通 | Mature conduct: be polite without people-pleasing⟶Communicate calmly.
+52 能力匹配｜能力先於享受⟶延後消費 | Matching ability: ability before enjoyment⟶Delay spending.
+53 情緒管理｜情緒可說行為可選⟶先停再說 | Emotion management: feelings can be spoken, behavior can be chosen⟶Pause first, then speak.
+54 分享智慧｜分享也要選人⟶找支持夥伴 | Sharing wisely: choose who you share with⟶Find supportive partners.
+55 真心幫助｜行動勝過空談⟶檢查承諾 | Genuine help: action beats empty talk⟶Check your promises.
+56 公平認知｜看清限制爭權益⟶改善一事 | Understanding fairness: see the limits and stand up for your rights⟶Improve one thing.
+57 評價邊界｜少評斷多理解⟶先問原因 | Limits of judging: judge less, understand more⟶Ask the reason first.
+58 獨處價值｜留白整理自己⟶靜心十分鐘 | Value of solitude: leave space to sort yourself out⟶Ten quiet minutes.
+59 結果與自尊｜失敗不等於無價值⟶改方法 | Results and self-worth: failure doesn't mean you're worthless⟶Change the method.
+60 灰度認知｜不急著二分⟶找第三選項 | Gray thinking: don't rush into either-or⟶Find a third option.
+## 第四系統｜自我成長：練能力 | System 4, Self-Growth: Build Ability
+61 向內深耕｜向內扎根向外成長⟶學技能 | Deepening within: root inward, grow outward⟶Learn a skill.
+62 人生意義｜自己選擇自己負責⟶寫目標 | Meaning of life: choose for yourself and own it⟶Write down your goals.
+63 真正強大｜看清困難仍前進⟶做一小步 | True strength: see the difficulty and still move forward⟶Take one small step.
+64 苦難價值｜反思經驗變能力⟶提取教訓 | Value of hardship: reflection turns experience into ability⟶Draw out the lesson.
+65 自我和解｜接納不足持續改⟶改一細節 | Making peace with yourself: accept your shortcomings and keep improving⟶Fix one detail.
+66 微小積累｜小步累積成長⟶每天五分鐘 | Tiny gains: small steps add up to growth⟶Five minutes a day.
+67 刻意練習｜精準練習弱點⟶專練錯題 | Deliberate practice: target your weak spots precisely⟶Drill the questions you got wrong.
+68 能量管理｜精力優先重要事⟶專注一事 | Energy management: give your energy to what matters first⟶Focus on one thing.
+69 及時止損｜停止無效投入⟶重評成本 | Cutting losses in time: stop investing in what doesn't work⟶Reassess the cost.
+70 好奇心｜保持提問探索⟶問新問題 | Curiosity: keep asking and exploring⟶Ask a new question.
+## 自我成長②｜更新系統 | Self-Growth II: Update the System
+71 勇氣定義｜有恐懼仍行動⟶做一難事 | Definition of courage: act even when afraid⟶Do one hard thing.
+72 簡單生活｜減少雜訊留核心⟶清一負擔 | Simple living: cut the noise and keep the core⟶Clear away one burden.
+73 吸引力法則｜創造價值增連結⟶幫助一人 | Law of attraction: create value to grow connections⟶Help one person.
+74 認知升級終點｜承認未知繼續學⟶找盲點 | The end point of upgrading: admit what you don't know and keep learning⟶Find a blind spot.
+75 經歷價值｜經驗整理成資產⟶寫一規則 | Value of experience: organize experience into assets⟶Write down one rule.
+76 不確定性｜接受變化留備案⟶準備B方案 | Uncertainty: accept change and keep a backup⟶Prepare a plan B.
+77 問題本質｜換個問題找解法⟶重寫問題 | Nature of problems: reframe the question to find a solution⟶Rewrite the question.
+78 可控性｜專注可控行動⟶改一件事 | Controllability: focus on actions you control⟶Change one thing.
+79 高手思維｜化繁為簡逐步做⟶拆三步 | Master mindset: simplify and go step by step⟶Break it into three steps.
+80 認知升級本質｜更新系統勝苦撐⟶換舊方法 | Essence of upgrading: updating the system beats grinding through⟶Replace an old method.
+## 第五系統｜財富認知：創價值 | System 5, Wealth: Create Value
+81 財富本質｜創造價值取得回報⟶練變現 | Nature of wealth: create value and earn a return⟶Practice turning skills into income.
+82 財富與運氣｜準備充分抓機會⟶提前布局 | Wealth and luck: be well prepared to seize chances⟶Position yourself early.
+83 被動收入｜建資產減少工時⟶設計產品 | Passive income: build assets and reduce working hours⟶Design a product.
+84 資產與負債｜看清資產與負債⟶整理帳目 | Assets and liabilities: see them clearly⟶Organize your accounts.
+85 財富積累｜賺錢更要留錢⟶設定儲蓄 | Building wealth: keeping money matters more than earning it⟶Set up savings.
+86 投資本質｜理解風險再投入⟶研究風險 | Nature of investing: understand the risk before you put money in⟶Study the risks.
+87 風險收益｜先算風險再談報酬⟶設損失上限 | Risk and return: count the risk before talking about returns⟶Set a loss limit.
+88 財富自由｜財富增加選擇權⟶算生活費 | Financial freedom: wealth increases your choices⟶Calculate your living costs.
+89 人脈財富｜價值交換建信任⟶解決需求 | Network wealth: value exchange builds trust⟶Solve someone's need.
+90 長期主義｜長期布局持續優化⟶設三年目標 | Long-termism: plan for the long run and keep optimizing⟶Set a three-year goal.
+## 財富認知②｜建資產 | Wealth II: Build Assets
+91 財富匹配｜資產增加管理升級⟶設風控 | Matching wealth: as assets grow, upgrade your management⟶Set up risk controls.
+92 時間成本｜工具釋放寶貴時間⟶自動化 | Time cost: tools free up precious time⟶Automate.
+93 能力變現｜知識產品可複製⟶做模板 | Monetizing ability: knowledge products can be copied⟶Make a template.
+94 消費觀念｜理性消費拒攀比⟶延後購物 | Spending mindset: spend rationally and refuse to compare with others⟶Delay purchases.
+95 槓桿思維｜善用工具控制風險⟶導入AI | Leverage: use tools well and control the risk⟶Bring in AI.
+96 危機機會｜先保生存再找機會⟶查預備金 | Crisis and opportunity: secure survival first, then look for chances⟶Check your emergency fund.
+97 財富格局｜創造共贏長期合作⟶增加價值 | Wealth vision: create win-win, long-term cooperation⟶Add value.
+98 現金流管理｜現金穩定才能持續⟶更新收支 | Cash flow management: only steady cash keeps you going⟶Update your income and expenses.
+99 財富傳承｜傳能力也傳資產⟶教財商 | Passing on wealth: pass on ability as well as assets⟶Teach financial literacy.
+100 財富意義｜金錢是工具自由是目的⟶寫選擇 | Meaning of wealth: money is a tool, freedom is the goal⟶Write down your choices.
+## 五大系統｜手機終極速背 | Five Systems: Ultimate Quick Review
+① 底層邏輯：看本質→找根因→改模型 | Fundamental logic: see the essence → find the root cause → change the model.
+② 人性認知：識偏誤→查證據→懂需求 | Human nature: spot biases → check evidence → understand needs.
+③ 處世認知：守界線→會溝通→少內耗 | Social wisdom: keep boundaries → communicate well → reduce inner drain.
+④ 自我成長：練能力→收回饋→常更新 | Self-growth: build ability → gather feedback → update often.
+⑤ 財富認知：創價值→建資產→增自由 | Wealth: create value → build assets → grow freedom.
+## 每天5分鐘｜100條真正用起來 | Five Minutes a Day: Really Use All 100
+早上1分鐘｜今天最重要的問題是什麼？ | Morning, one minute: What is today's most important question?
+中午1分鐘｜我正在被哪一種舊觀念限制？ | Noon, one minute: Which old belief is limiting me?
+下午1分鐘｜我可以改變哪一個具體行動？ | Afternoon, one minute: Which specific action can I change?
+晚上1分鐘｜今天得到什麼新證據？ | Evening, one minute: What new evidence did I get today?
+睡前1分鐘｜明天要更新哪一個方法？ | Before bed, one minute: Which method will I update tomorrow?
+終極心法：真正的頂級思維，不是背下100個答案，而是擁有100種更新自己人生模型的方法。 | Ultimate principle: true top-tier thinking isn't memorizing 100 answers, but having 100 ways to update your life model.
+## 我的High Agency四字模型｜找、改、累、防 | My High Agency Four-Word Model: Find, Change, Accumulate, Prevent
+找｜第一性原理⟶找出真正的卡點。 | Find, with first principles⟶Find the real sticking point.
+改｜貝葉斯思維⟶根據證據修改方法。 | Change, with Bayesian thinking⟶Revise your method based on evidence.
+累｜複利思維⟶每天累積有效行動。 | Accumulate, with compounding⟶Build up effective action every day.
+防｜逆向思維⟶提前排除失敗風險。 | Prevent, with inversion⟶Remove the risks of failure in advance.
+`});</script>
+
+<script>DATA.push({zh:'頂級思維完整版',en:'100 Mindsets: Full Edition',L:[['原意','Idea'],['口訣','Key'],['速背','Recall'],['實作','Do']],text:`
+## 100個終身受用的頂級思維｜完整擷取×速背×實戰版 | 100 Lifelong Top Mindsets: Full Text, Quick Recall and Practice
+記憶公式：5大類×每類20條×每條8字口訣＋1個行動。 | Memory formula: 5 categories × 20 each × one 8-character key phrase plus one action.
+01–20｜底層邏輯：看本質、找原因、改模型。 | 1 to 20, fundamental logic: see the essence, find causes, change models.
+21–40｜人性認知：識偏誤、懂人性、少內耗。 | 21 to 40, human nature: spot biases, understand people, reduce inner drain.
+41–60｜處世認知：守界線、會溝通、懂取捨。 | 41 to 60, social wisdom: keep boundaries, communicate well, know what to let go.
+61–80｜自我成長：練能力、管能量、持續更新。 | 61 to 80, self-growth: build ability, manage energy, keep updating.
+81–100｜財富認知：創價值、管現金、建資產。 | 81 to 100, wealth: create value, manage cash, build assets.
+## 第一章｜底層邏輯認知 01–20 | Chapter 1: Fundamental Logic, 1–20
+01 頂級認知核心｜穿透表象，直達事物本質，而非堆砌書本知識。⟶穿透表象，看清本質⟶不只記知識，更要看本質。⟶遇到問題，先問「真正卡在哪裡？」 | Top-tier cognition: see through the surface to the essence of things, instead of piling up book knowledge.⟶See through appearances, see the essence.⟶Don't just memorize knowledge; see the essence.⟶When facing a problem, first ask: where am I really stuck?
+02 第一性原理｜剝離經驗跟風，拆解事物到底層事實，從源頭推導解決方案。⟶拆到根本，重新推導⟶拆到根本，重新推導。⟶列出三個已知事實，不照搬舊答案。 | First principles: strip away habit and trends, break things down to basic facts, and reason out solutions from the source.⟶Break it to the root, reason it out again.⟶Break it down to the root and reason it out again.⟶List three known facts instead of copying old answers.
+03 逆向思維｜不順著常規思考，先明確失敗可能，再倒推成功最優路徑。⟶先想失敗，倒推成功⟶先想怎麼失敗，再設計成功。⟶寫出今天最容易犯的一個錯誤。 | Inversion: instead of thinking the usual way, first identify how you could fail, then work backward to the best path to success.⟶Imagine failure, work back to success.⟶First think how you could fail, then design success.⟶Write down the one mistake you're most likely to make today.
+04 二階思維｜不只關注當下結果，更預判行動的多層連鎖反應，拒絕短期主義。⟶不看眼前，預測後果⟶看眼前，也看後果。⟶問「這個選擇三個月後會怎樣？」 | Second-order thinking: look beyond the immediate result to the chain reactions of an action, and reject short-termism.⟶Look past now, predict the consequences.⟶See the present, and the consequences too.⟶Ask: what will this choice lead to in three months?
+05 系統思維｜不孤立看待問題，將其放入關聯整體，看清因果循環與結構本質。⟶不看單點，看全系統⟶不只看點，更要看整體。⟶找出問題背後三個互相影響的因素。 | Systems thinking: don't see problems in isolation; place them in the connected whole to see cause-and-effect loops and structure.⟶Not one point, but the whole system.⟶Don't just look at points; look at the whole.⟶Find three factors behind the problem that affect each other.
+06 貝葉斯思維｜不固守初始判斷，根據新信息持續修正認知，在不確定中接近真相。⟶新證據來，舊模型改⟶新證據進來，舊判斷更新。⟶今天主動尋找一個可能推翻自己想法的證據。 | Bayesian thinking: don't cling to first judgments; keep revising with new information to get closer to the truth amid uncertainty.⟶New evidence in, old model changed.⟶When new evidence comes in, update the old judgment.⟶Today, look for one piece of evidence that might overturn your view.
+07 奧卡姆剃刀｜如無必要，勿增實體，優先選擇最簡單、假設最少的解決方案。⟶刪除多餘，保留必要⟶能簡單，就不複雜。⟶刪除一個沒有必要的步驟。 | Occam's razor: don't add what isn't needed; prefer the simplest solution with the fewest assumptions.⟶Cut the extra, keep the essential.⟶If it can be simple, don't make it complex.⟶Delete one unnecessary step.
+08 複利思維｜微小但正確的行動，在時間加持下持續積累，終將產生指數級飛躍。⟶每天一點，長期累積⟶小行動，長期累積。⟶每天固定練習十分鐘。 | Compounding: small but right actions, accumulated over time, eventually produce exponential leaps.⟶A little each day, adding up over time.⟶Small actions, long-term accumulation.⟶Practice for ten minutes at a fixed time every day.
+09 反脆弱思維｜不止於抗風險，更能在波動、危機中獲益，實現越挫越強。⟶波動來臨，學會升級⟶從波動中學習，從錯誤中升級。⟶把今天一個失誤轉成改進規則。 | Antifragility: not just resisting risk, but gaining from volatility and crisis, getting stronger with each setback.⟶When volatility comes, learn to upgrade.⟶Learn from ups and downs; upgrade from mistakes.⟶Turn one of today's mistakes into an improvement rule.
+10 多元思維｜借鑑多學科核心原理，構建多維度認知框架，避免單一視角局限。⟶多種角度，交叉驗證⟶一個問題，多種視角。⟶用心理、經濟、系統三種角度分析同一問題。 | Multiple models: borrow core principles from many fields to build a multi-dimensional framework and avoid the limits of one view.⟶Many angles, cross-checked.⟶One problem, many perspectives.⟶Analyze one problem from psychological, economic and systems angles.
+11 概率思維｜世界本質是概率構成，選擇數學期望值最高的選項，坦然接受單次不確定性。⟶不賭單次，看長期值⟶看機率，不賭單次結果。⟶決策前估計成功率、收益與損失。 | Probabilistic thinking: the world runs on probabilities; choose the option with the highest expected value and accept the uncertainty of any single outcome.⟶Don't bet on one try; look at long-run value.⟶Look at the odds; don't bet on one result.⟶Before deciding, estimate the success rate, gains and losses.
+12 上游思維｜不局限於解決當下問題，主動走到上游，從根源上預防問題發生。⟶不只救火，預防起火⟶少救火，多防火。⟶找出一個反覆發生問題的源頭。 | Upstream thinking: don't just solve today's problem; go upstream and prevent it at the root.⟶Don't just fight fires; prevent them.⟶Fight fewer fires, prevent more.⟶Find the source of one recurring problem.
+13 排列組合思維｜創新不必從零開始，重組現有資源與能力，就能產生新可能。⟶舊有資源，重新組合⟶舊資源，新組合。⟶把兩項既有技能組成一項新服務。 | Combinatorial thinking: innovation needn't start from zero; recombining existing resources and abilities creates new possibilities.⟶Old resources, recombined.⟶Old resources, new combinations.⟶Combine two existing skills into a new service.
+14 5Why法｜連續追問五次「為什麼」，穿透表面現象，挖掘問題的根本原因。⟶連問為何，找到根因⟶連問為什麼，找到可改的原因。⟶對今天一個問題連續追問，直到找到可驗證的原因。 | The five whys: ask why five times in a row to get past the surface and dig out the root cause.⟶Keep asking why, find the root cause.⟶Keep asking why until you find a cause you can change.⟶Keep questioning one of today's problems until you find a cause you can verify.
+15 帕累托法則｜又稱80/20法則，80%的結果由20%的關鍵因素決定，需聚焦高價值少數。⟶抓住關鍵，減少低效⟶抓關鍵，少做低效事。⟶找出今天最有價值的一項任務。 | The Pareto principle, or 80/20 rule: about 80 percent of results come from 20 percent of key factors, so focus on the valuable few.⟶Grab the key, cut the waste.⟶Focus on what's key; do less low-value work.⟶Find today's single most valuable task.
+16 認知邊界與人生｜認知邊界就是財富、成長邊界，邊界打不開，再努力也難突破。⟶擴大理解，增加選擇⟶先擴大理解，再擴大選擇。⟶學一個自己原本不懂的概念。 | Cognitive boundaries and life: the limits of your understanding are the limits of your wealth and growth; without opening them, effort alone rarely breaks through.⟶Expand understanding, increase choices.⟶First widen your understanding, then your choices.⟶Learn one concept you didn't understand before.
+17 人與人的差距｜拉開差距的不是努力和智商，而是認知水平，認知決定選擇與人生。⟶更新認知，改善選擇⟶認知影響選擇，選擇累積差距。⟶檢查今天一個決策背後的假設。 | The gap between people: what creates gaps isn't just effort or IQ, but level of understanding, which shapes choices and life.⟶Update understanding, improve choices.⟶Understanding shapes choices; choices build up gaps.⟶Check the assumption behind one decision you made today.
+18 痛苦的意義｜痛苦不是敵人，是成長的雷達，提醒你需要升級、跨越難關。⟶痛苦示警，辨認需求⟶痛苦是訊號，不是判決。⟶辨認痛苦正在提醒哪一項需求。 | The meaning of pain: pain isn't the enemy but a radar for growth, reminding you to upgrade and get past hard times.⟶Pain warns; identify the need.⟶Pain is a signal, not a verdict.⟶Identify which need your pain is pointing to.
+19 頓悟的本質｜頓悟不是憑空產生，是長期深度思考後水到渠成的突破。⟶長期思考，產生連結⟶持續思考，等待連結。⟶寫下今天一個新發現。 | The nature of insight: insight doesn't come from nowhere; it's a natural breakthrough after long, deep thinking.⟶Think long, make connections.⟶Keep thinking and let connections come.⟶Write down one new discovery today.
+20 認知升級成本｜讀書是最低成本的認知升級，能讓你跳出局限，看到更廣闊的世界。⟶閱讀輸入，實踐驗證⟶閱讀擴大模型，實踐驗證模型。⟶讀十分鐘，寫一句可應用的觀點。 | The cost of upgrading your mind: reading is the cheapest way to upgrade, helping you step out of limits and see a wider world.⟶Read to take in, practice to verify.⟶Reading expands models; practice tests them.⟶Read for ten minutes and write one idea you can apply.
+## 第二章｜人性認知 21–40 | Chapter 2: Human Nature, 21–40
+21 人性複雜性｜人性複雜，別高估關係，也別低估人性的幽暗與自私。⟶不看承諾，要看行動⟶看行為，不只看承諾。⟶用長期行動評估信任。 | Human complexity: people are complex; don't overestimate relationships or underestimate the dark and selfish side of human nature.⟶Not promises, but actions.⟶Look at behavior, not just promises.⟶Judge trust by long-term actions.
+22 世界驅動邏輯｜世界由故事驅動而非事實，誰能定義故事，誰就能定義真相。⟶故事動人，證據求真⟶分清故事與證據。⟶遇到熱門說法，追問原始資料。 | What drives the world: the world is driven by stories more than facts; whoever defines the story shapes the "truth".⟶Stories move us; evidence finds truth.⟶Tell stories apart from evidence.⟶When you meet a popular claim, ask for the original source.
+23 強弱認知差異｜弱者尋求認同，強者只負責定義，過度在意他人評價是自我不夠強大。⟶少求認同，多創成果⟶少求認同，多創成果。⟶完成一件不需要別人稱讚的事。 | Strong versus weak: the weak seek approval, the strong define things; caring too much about others' opinions shows a self not yet strong.⟶Seek less approval, create more results.⟶Seek less approval, create more results.⟶Finish one thing that needs no one's praise.
+24 自我救贖認知｜不試圖拯救他人，除非他自己拚命想上岸，命運是自身認知的必然。⟶尊重選擇，守住責任⟶尊重他人選擇，守住自己責任。⟶停止替別人承擔一項本應由他負責的任務。 | Self-rescue: don't try to save others unless they truly want to be saved; much of a person's fate follows from their own understanding.⟶Respect choices, keep your responsibility.⟶Respect others' choices; keep your own responsibilities.⟶Stop carrying one task that is really someone else's job.
+25 人性本質｜人性的本質是趨利避害，所有關係的核心都是價值交換。⟶看懂需求，建立互惠⟶理解需求，建立互惠。⟶問對方真正需要什麼，也說清楚自己的需求。 | Human nature: people seek benefit and avoid harm, and relationships involve exchanging value.⟶Understand needs, build give-and-take.⟶Understand needs and build mutual benefit.⟶Ask what the other person really needs, and state your own needs clearly.
+26 損失厭惡｜丟100塊的痛苦遠大於撿到100塊的快樂，人天生排斥損失。⟶不怕失去，理性比較⟶別讓怕失去主導決策。⟶同時評估不行動的成本。 | Loss aversion: losing 100 dollars hurts much more than finding 100 feels good; people naturally avoid losses.⟶Don't fear losing; compare rationally.⟶Don't let fear of loss run your decisions.⟶Also weigh the cost of not acting.
+27 稟賦效應｜自己擁有的東西，哪怕平凡，也會高估其價值，難以客觀看待。⟶自己擁有，未必更貴⟶擁有不等於更有價值。⟶用市場價格重新評估一件物品。 | Endowment effect: we overvalue what we own, even ordinary things, and struggle to see them objectively.⟶What you own isn't necessarily worth more.⟶Owning it doesn't make it more valuable.⟶Re-evaluate one item at its market price.
+28 證實偏見｜人只願意相信自己認同的觀點，會自動過濾反對的聲音。⟶越是相信，越要驗證⟶越相信，越要驗證。⟶找一個與自己立場相反的可靠論據。 | Confirmation bias: people believe views they already agree with and filter out opposing voices.⟶The more you believe, the more you verify.⟶The more you believe, the more you should check.⟶Find one reliable argument against your own position.
+29 羊群效應｜多數人習慣跟風從眾，缺乏獨立判斷，最終容易淪為「韭菜」。⟶多數人做，未必適合⟶別人都做，不代表適合我。⟶跟風前寫下自己的三個理由。 | Herd effect: most people follow the crowd without independent judgment, and easily end up as the ones who lose.⟶What most do may not suit you.⟶Everyone doing it doesn't mean it suits me.⟶Before following a trend, write down three reasons of your own.
+30 錨定效應｜第一眼看到的信息，會像船錨一樣，固定你的判斷與選擇。⟶第一印象，不是全貌⟶第一印象不是全部真相。⟶比較至少三個參考值。 | Anchoring: the first information you see works like an anchor, fixing your judgment and choices.⟶First impressions aren't the full picture.⟶A first impression isn't the whole truth.⟶Compare at least three reference values.
+31 自證預言｜心裡怎麼想，事情就會往那個方向發展，想法引導行為、決定結果。⟶信念引導，行動改變⟶信念影響行動，行動影響結果。⟶把「我做不到」改成「我先試哪一步？」 | Self-fulfilling prophecy: what you believe tends to come true, because thoughts guide behavior and shape results.⟶Beliefs guide, actions change.⟶Beliefs shape actions; actions shape results.⟶Change "I can't do it" into "Which step can I try first?"
+32 旁觀者效應｜圍觀的人越多，出手幫忙的人越少，責任會被無限分散。⟶責任不明，行動就少⟶責任不明，行動就少。⟶需要協助時，明確指定負責人。 | Bystander effect: the more people watching, the fewer who help, because responsibility gets spread thin.⟶Unclear responsibility, little action.⟶When responsibility is unclear, little gets done.⟶When you need help, name a specific person in charge.
+33 暈輪效應｜看到一個人的某一優點，就默認他所有方面都優秀，容易以偏概全。⟶一項優點，不等於全能⟶一項優點，不代表樣樣優秀。⟶把評價拆成不同能力。 | Halo effect: seeing one strength in a person, we assume they're excellent at everything.⟶One strength isn't all-round ability.⟶One good point doesn't mean good at everything.⟶Split your evaluation into separate abilities.
+34 刻板效應｜習慣給某類人貼標籤，忽略個體差異，會限制自身認知邊界。⟶不貼標籤，觀察個體⟶看個體，不貼標籤。⟶用具體行為取代籠統評價。 | Stereotyping: labeling groups of people ignores individual differences and limits your own understanding.⟶No labels; observe the individual.⟶See the individual; don't label.⟶Replace vague judgments with specific behavior.
+35 野馬結局｜為小事大動肝火，本質是用別人的錯誤懲罰自己，最終傷害自己。⟶別人犯錯，不必自傷⟶別用怒氣增加損失。⟶生氣時先暫停回覆。 | The wild horse ending: getting furious over small things is punishing yourself for others' mistakes, and it ends up hurting you.⟶Others' mistakes needn't hurt you.⟶Don't let anger add to the loss.⟶When angry, pause before replying.
+36 貝勃定律｜頻繁刺激會讓人麻木，第一次的感動遠大於重複多次的付出。⟶重複刺激，感受遞減⟶習慣會降低感受強度。⟶重新看見一件被自己視為理所當然的好事。 | Beber's law: repeated stimulation makes us numb; the first kindness moves us far more than the many that follow.⟶Repeated stimulus, fading feeling.⟶Habit lowers how strongly we feel.⟶Notice again one good thing you've been taking for granted.
+37 禁果效應｜越被禁止的東西越有吸引力，好奇心會驅動人突破禁忌。⟶越是禁止，越想嘗試⟶只靠禁止，不如理解需求。⟶為誘惑設計健康替代方案。 | Forbidden fruit effect: the more something is banned, the more attractive it becomes, as curiosity pushes us past limits.⟶The more it's banned, the more we want it.⟶Understanding needs works better than banning alone.⟶Design a healthy alternative for a temptation.
+38 甜檸檬心理｜得不到的就說不好，擁有的就誇大其好，是自我安慰的本能。⟶自我安慰，不改事實⟶安慰可以，別扭曲事實。⟶寫下選擇的優點與代價。 | Sweet lemon psychology: calling what we can't get bad and exaggerating what we have is an instinct for self-comfort.⟶Self-comfort doesn't change facts.⟶Comfort is fine, but don't distort the facts.⟶Write down the benefits and costs of a choice.
+39 視網膜效應｜你越關注什麼，就越容易看到什麼，注意力決定你看到的世界。⟶注意在哪，資訊就來⟶注意力會篩選資訊。⟶每天刻意尋找一個新機會。 | Retina effect: the more you focus on something, the more you see it; attention decides the world you see.⟶Where attention goes, information comes.⟶Attention filters information.⟶Deliberately look for one new opportunity each day.
+40 人性期待認知｜人性涼薄，別對他人過度期待，降低期待才能減少傷害。⟶期待說清，責任分明⟶期待要溝通，責任要確認。⟶把模糊期待改成具體約定。 | Expectations of others: people can be cold, so don't expect too much; lower expectations reduce hurt.⟶State expectations, make responsibilities clear.⟶Communicate expectations; confirm responsibilities.⟶Turn a vague expectation into a specific agreement.
+## 第三章｜處世認知 41–60 | Chapter 3: Social Wisdom, 41–60
+41 自由的本質｜自由不是想做什麼就做什麼，而是不想做什麼，就有能力不做什麼。⟶能夠選擇，也能拒絕⟶真正自由，是有拒絕能力。⟶拒絕一件不符合目標的事。 | The nature of freedom: freedom isn't doing whatever you want, but being able not to do what you don't want.⟶Able to choose, able to refuse.⟶Real freedom is the ability to say no.⟶Turn down one thing that doesn't fit your goals.
+42 處世禮貌原則｜最好的禮貌是不多管閒事，利益不衝突時，不必反駁他人觀點。⟶尊重差異，不必爭辯⟶不必每件事都爭辯。⟶今天少參與一次無效爭論。 | Courtesy: the best courtesy is minding your own business; when interests don't clash, there's no need to argue with others' views.⟶Respect differences, no need to argue.⟶You don't need to argue about everything.⟶Skip one pointless argument today.
+43 善良的邊界｜善良要有鋒芒，溫柔需帶鎧甲，不懂拒絕只會讓自己陷入內耗。⟶善良有度，幫助有界⟶善良有界線，幫助有條件。⟶說清楚自己能幫到哪裡。 | The boundaries of kindness: kindness needs an edge and gentleness needs armor; not knowing how to refuse only drains you.⟶Kindness in measure, help with limits.⟶Kindness has boundaries; help has conditions.⟶State clearly how far you can help.
+44 相處邊界感｜與人相處保持邊界感，不遠不近才能長久，過度熱情易被輕視。⟶親近有度，彼此尊重⟶親近不等於沒有界線。⟶保留自己的時間與私人空間。 | Boundaries in relationships: keep a sense of boundaries; not too far, not too close lasts longest, and too much eagerness can be taken lightly.⟶Close but measured, mutual respect.⟶Being close doesn't mean having no boundaries.⟶Keep your own time and private space.
+45 免費的代價｜免費的東西往往最貴，會悄悄拿走你的時間、注意力和獨立判斷。⟶免費服務，也有成本⟶免費也要計算隱形成本。⟶刪掉一個耗費注意力的免費服務。 | The price of free: free things are often the most expensive, quietly taking your time, attention and independent judgment.⟶Free services still have costs.⟶Count the hidden costs of free things too.⟶Remove one free service that eats your attention.
+46 反饋的價值｜反饋是最好的禮物，尤其是負反饋，不舒服的感受都是成長的助力。⟶接受回饋，修正行動⟶把批評拆成可驗證資訊。⟶從一則批評找出一項可改善行動。 | The value of feedback: feedback, especially negative feedback, is the best gift; uncomfortable feelings help you grow.⟶Accept feedback, correct actions.⟶Break criticism into information you can verify.⟶Find one improvement in a piece of criticism.
+47 能力敬畏心｜別用你的業餘愛好，挑戰別人吃飯的本事，保持敬畏是認知底線。⟶尊重專業，持續求證⟶尊重專業，驗證能力。⟶不熟悉的領域先請教專業者。 | Respect for ability: don't challenge someone's profession with your hobby; staying humble is the baseline of understanding.⟶Respect expertise, keep verifying.⟶Respect expertise and verify ability.⟶In unfamiliar fields, ask a professional first.
+48 溝通的本質｜溝通不是說服對方認同自己，而是理解與包容彼此的差異。⟶先求理解，再求共識⟶先理解，再表達。⟶先重述對方的意思，再說自己的觀點。 | The essence of communication: it isn't persuading others to agree, but understanding and accepting each other's differences.⟶Understand first, then seek agreement.⟶Understand first, then express.⟶Restate what the other person meant before giving your view.
+49 磁場契合度｜第一眼就不舒服的人盡量遠離，面由心生，磁場不合不必勉強。⟶感受提醒，行為驗證⟶感受是線索，不是定論。⟶觀察對方的行為是否尊重界線。 | Chemistry: keep away from people who make you uneasy at first sight; if you don't click, don't force it.⟶Feelings alert, behavior confirms.⟶A feeling is a clue, not a conclusion.⟶Observe whether the person's behavior respects boundaries.
+50 關係取捨原則｜不能提供情緒價值、經濟支持、正面陪伴的關係，舍棄才明智。⟶互相支持，減少消耗⟶評估關係是否互相支持。⟶辨認一段關係的付出與消耗。 | Choosing relationships: it's wise to let go of relationships that give no emotional value, practical support or positive company.⟶Support each other, drain less.⟶Assess whether a relationship is mutually supportive.⟶Identify what one relationship gives and what it drains.
+51 成熟處世智慧｜對討厭的人露出微笑，不是虛偽，而是成熟的處世智慧。⟶保持禮貌，不必討好⟶有禮貌，不必有好感。⟶用平穩語氣完成必要溝通。 | Mature social wisdom: smiling at someone you dislike isn't fake; it's mature wisdom.⟶Stay polite, no need to please.⟶Be polite without needing to like them.⟶Finish necessary communication in a calm tone.
+52 能力匹配原則｜不急於享受能力配不上的東西，追逐不符實力的生活只會內耗。⟶能力先行，享受隨後⟶先建立能力，再提高消費。⟶延後一筆非必要支出。 | Matching ability: don't rush to enjoy what your ability can't yet support; chasing a life beyond your means only drains you.⟶Ability first, enjoyment later.⟶Build ability first, then raise spending.⟶Postpone one non-essential purchase.
+53 情緒管理｜可以表達憤怒，但不能憤怒地表達，沒有收拾殘局能力就不放縱情緒。⟶情緒可說，行為可選⟶情緒可以表達，行為需要選擇。⟶先說事實、感受、需求，再提出請求。 | Emotion management: you can express anger, but don't express things angrily; if you can't clean up the mess, don't let emotions run wild.⟶Feelings can be spoken, actions can be chosen.⟶Emotions can be expressed; behavior must be chosen.⟶State the facts, your feelings and your needs, then make a request.
+54 人際關係技巧｜不輕易分享自己的成功喜悅，人性難容他人的光芒。⟶分享成果，選對對象⟶分享成果，也要選對對象。⟶與願意互相支持的人分享進步。 | Relationship skills: don't share your successes too easily, since people may resent others' shine.⟶Share results with the right people.⟶Share results, but choose the right people.⟶Share your progress with people who support each other.
+55 真心幫助的判斷｜真正想幫你的人從沒有廢話，用行動支持你的人才最認可你。⟶行動支持，勝過空談⟶看持續行動，不只聽漂亮話。⟶記錄誰真正履行了承諾。 | Spotting real help: people who truly want to help don't talk much; those who support you with action value you most.⟶Support in action beats empty talk.⟶Watch consistent actions, not just nice words.⟶Note who actually kept their promises.
+56 公平認知｜世界沒有絕對公平，放棄公平幻想，專注提升實力才是硬通貨。⟶看清限制，爭取權益⟶接受差異，也爭取合理權益。⟶把抱怨轉成一個改善行動。 | Fairness: the world isn't perfectly fair; drop the fantasy and focus on building real strength.⟶See the limits, claim your rights.⟶Accept differences and still claim fair rights.⟶Turn one complaint into an improvement action.
+57 他人評價邊界｜不隨意評價他人，每個人都有難處，尊重差異是最高修養。⟶少些評斷，多些理解⟶少評斷，多理解。⟶遇到不同選擇，先問原因。 | Limits of judging others: don't judge people casually; everyone has difficulties, and respecting differences is the highest grace.⟶Judge less, understand more.⟶Judge less, understand more.⟶When someone chooses differently, ask why first.
+58 獨處的價值｜獨處是靈魂的必需品，能讓你清醒認識自己，不隨波逐流。⟶留白獨處，整理自己⟶獨處讓思考重新清晰。⟶每天留十分鐘不滑手機。 | The value of solitude: time alone is a need of the soul, helping you know yourself clearly and not drift with the crowd.⟶Leave space alone, sort yourself out.⟶Solitude makes thinking clear again.⟶Keep ten phone-free minutes every day.
+59 結果與自尊分離｜不將事情結果與自尊、面子捆綁，才能做出最優判斷。⟶結果可改，價值不減⟶結果是回饋，不是人格判決。⟶失敗時只檢討策略，不否定自己。 | Separating results from self-worth: don't tie outcomes to your pride or face, so you can make the best judgments.⟶Results can change; your worth stays.⟶A result is feedback, not a judgment of your character.⟶When you fail, review the strategy, not your worth.
+60 世界灰度認知｜世界既不黑也不白，頂級處世智慧是在灰色地帶中游刃有餘。⟶不急二分，尋找條件⟶不急著二分，先看條件。⟶為一個爭議問題找出第三種選擇。 | Seeing in gray: the world is neither black nor white; top social wisdom is handling the gray areas with ease.⟶Don't rush to either-or; look at conditions.⟶Don't rush into two sides; check the conditions first.⟶Find a third option for one controversial issue.
+## 第四章｜自我成長認知 61–80 | Chapter 4: Self-Growth, 61–80
+61 向內深耕｜向內深耕是一生的修行，內心的豐盈比追逐外界繁華更有力量。⟶向內扎根，向外成長⟶先建內在能力，再追外在成果。⟶每天完成一項自主學習。 | Deepening within: cultivating your inner self is lifelong practice; inner richness is more powerful than chasing outside glamour.⟶Root inward, grow outward.⟶Build inner ability first, then pursue outer results.⟶Finish one piece of self-directed learning every day.
+62 人生終極意義｜擺脫他人期待，活成自己喜歡的樣子，才是人生的終極意義。⟶自己選擇，自己負責⟶人生方向需要自己選擇。⟶寫下自己真正重視的三件事。 | The ultimate meaning of life: free yourself from others' expectations and become the person you like.⟶Choose for yourself, own it yourself.⟶Your life direction is yours to choose.⟶Write down three things you truly value.
+63 真正的強大｜認清生活的殘酷與荒謬，依然熱愛生活，才是真正的強大。⟶看清困難，依然前進⟶看見困難，仍能行動。⟶今天完成一件有意義的小事。 | True strength: seeing life's harshness and absurdity and still loving life is true strength.⟶See the difficulty, keep moving forward.⟶See the difficulty and still act.⟶Do one small meaningful thing today.
+64 苦難的價值｜苦難是生命的勳章，那些殺不死你的，終將使你更強大。⟶經驗反思，轉成能力⟶苦難不保證成長，反思才能轉化。⟶從一段困難經驗提取一項教訓。 | The value of hardship: hardship is a badge of life; what doesn't kill you can make you stronger.⟶Reflect on experience, turn it into ability.⟶Hardship doesn't guarantee growth; reflection transforms it.⟶Draw one lesson from a difficult experience.
+65 與自己和解｜接納自己的不完美，在成長中與自己和解，不內耗、不焦慮。⟶接納不足，持續改進⟶接納現況，持續改進。⟶允許自己犯錯，修正一個細節。 | Making peace with yourself: accept your imperfections and make peace with yourself as you grow, without inner drain or anxiety.⟶Accept shortcomings, keep improving.⟶Accept where you are and keep improving.⟶Allow yourself mistakes, and fix one detail.
+66 微小積累的力量｜每天進步一點點，看似微小，長期堅持就能實現質的飛躍。⟶每天進步，長期累積⟶每天一小步，長期見差異。⟶設定一個五分鐘可完成的任務。 | The power of tiny gains: a little progress each day seems small, but kept up long-term it brings a leap in quality.⟶Daily progress, long-term accumulation.⟶One small step a day makes a difference over time.⟶Set a task you can finish in five minutes.
+67 刻意練習｜刻意練習是提升技能的核心，重複的有針對性的改進而非簡單勞動。⟶找到弱點，精準練習⟶找弱點、練弱點、收回饋。⟶專練一個最容易出錯的步驟。 | Deliberate practice: the core of building skill is repeated, targeted improvement, not simple labor.⟶Find weak spots, practice precisely.⟶Find weak spots, train them, gather feedback.⟶Drill the one step where you most often go wrong.
+68 能量管理｜能量是最昂貴的貨幣，遠離內耗的人和事，做自己的能量守財奴。⟶精力有限，優先重要⟶精力有限，優先重要任務。⟶安排一段不受干擾的專注時間。 | Energy management: energy is the most expensive currency; stay away from draining people and things, and guard your energy.⟶Limited energy, priorities first.⟶Energy is limited; put important tasks first.⟶Schedule a block of uninterrupted focus time.
+69 及時止損｜不糾結於沉沒成本，及時止損才能避免更大損失，抓住新機會。⟶不戀過去，重新評估⟶過去已付出，不代表還要繼續。⟶重新評估一項低效投入。 | Cutting losses in time: don't dwell on sunk costs; stopping in time avoids bigger losses and frees you for new chances.⟶Don't cling to the past; reassess.⟶What you've already spent doesn't mean you must continue.⟶Reassess one low-return investment of your time or money.
+70 好奇心的價值｜保持對世界的好奇，永遠不停止探索，好奇心是成長的不竭動力。⟶持續提問，持續探索⟶保持提問，持續探索。⟶每天提出一個值得研究的問題。 | The value of curiosity: stay curious about the world and never stop exploring; curiosity is an endless engine of growth.⟶Keep asking, keep exploring.⟶Keep asking and keep exploring.⟶Ask one question worth researching every day.
+71 勇氣的定義｜勇氣不是無畏，而是明知恐懼，依然選擇前行。⟶帶著恐懼，仍然行動⟶帶著害怕，完成小行動。⟶做一件安全但稍有挑戰的事。 | Defining courage: courage isn't having no fear, but moving forward while afraid.⟶Carry the fear, act anyway.⟶Carry the fear and complete a small action.⟶Do one thing that's safe but a little challenging.
+72 簡單生活｜簡單生活、專注內心，減少欲望、物品和社交，才能聚焦核心成長。⟶減少雜訊，保留核心⟶減少雜訊，保留重要。⟶清除一項不必要的負擔。 | Simple living: live simply and focus inward; fewer desires, things and social demands let you focus on core growth.⟶Cut the noise, keep the core.⟶Cut the noise, keep what matters.⟶Clear away one unnecessary burden.
+73 吸引力法則｜你是什麼樣的人，就會吸引什麼樣的人，與其追逐他人不如深耕自己。⟶提升能力，創造連結⟶提升能力與行動，增加合作機會。⟶主動提供一次有價值的協助。 | Law of attraction: who you are draws similar people; rather than chasing others, develop yourself.⟶Raise ability, create connections.⟶Improve your ability and action to create more chances to work together.⟶Offer one piece of valuable help on your own initiative.
+74 認知升級終點｜認知升級的終點，不是無所不知，而是承認自己的無知，心懷敬畏。⟶承認未知，保持學習⟶知道不知道，才能繼續學。⟶列出一個尚未理解的問題。 | The end point of upgrading: it isn't knowing everything, but admitting what you don't know and staying humble.⟶Admit the unknown, keep learning.⟶Knowing what you don't know lets you keep learning.⟶List one question you don't yet understand.
+75 人生經歷的價值｜人生沒有白走的路，每一步經歷都是成長的養分，所有付出終有回響。⟶經驗整理，轉為資產⟶經驗需要整理，才能成為資產。⟶把一段經驗寫成一條新規則。 | The value of life experience: no road in life is wasted; every experience can nourish growth.⟶Organize experience into assets.⟶Experience must be organized to become an asset.⟶Turn one experience into a new rule.
+76 確定性認知｜放棄對確定性的執著，世界唯一的確定性，就是不確定性。⟶接受變動，建立備案⟶接受不確定，建立備案。⟶替重要計畫準備第二方案。 | On certainty: let go of clinging to certainty; the only certain thing is uncertainty.⟶Accept change, build a backup.⟶Accept uncertainty and build a backup.⟶Prepare a second plan for an important project.
+77 問題本質認知｜問題本身不是問題，如何看待、解決問題，才是真正的問題。⟶重定問題，增加解法⟶重新定義問題，就能增加解法。⟶把抱怨改寫成可解決的問題。 | The nature of problems: the problem itself isn't the problem; how you see and solve it is.⟶Redefine the problem, add solutions.⟶Redefine the problem to find more solutions.⟶Rewrite a complaint as a solvable problem.
+78 可控性認知｜你唯一能控制的，不是事情本身，而是你對事情的反應。⟶分清可控，專注行動⟶分清可控、可影響、不可控。⟶把注意力移到今天能改的一步。 | Controllability: what you can control isn't events themselves, but your response to them.⟶Know what's controllable, focus on action.⟶Separate what you control, what you can influence and what you can't.⟶Move your attention to one step you can change today.
+79 高手思維｜高手的厲害，不是懂得多複雜，而是能把複雜的事看得簡單、做得通透。⟶化繁為簡，逐步完成⟶複雜問題，拆成簡單步驟。⟶把一個難題拆成三步。 | Master mindset: masters aren't impressive for knowing complex things, but for seeing complex things simply and doing them clearly.⟶Simplify, finish step by step.⟶Break complex problems into simple steps.⟶Break one hard problem into three steps.
+80 認知升級本質｜是升級人生「操作系統」，系統不升級，再努力也難突破認知邊界。⟶更新系統，不只努力⟶不只增加努力，更要更新方法。⟶每週檢查一條已經失效的舊規則。 | The essence of upgrading: it's upgrading your life's operating system; without that, effort alone rarely breaks your limits.⟶Update the system, not just the effort.⟶Don't just add effort; update your methods.⟶Each week, check one old rule that no longer works.
+## 第五章｜財富認知 81–100 | Chapter 5: Wealth, 81–100
+81 財富的本質｜財富是認知的變現，你永遠賺不到超出自己認知範圍的錢。⟶創造價值，取得回報⟶能力與價值，影響收入機會。⟶學習一項與市場需求相關的技能。 | The nature of wealth: wealth is understanding turned into money; it's hard to earn beyond what you understand.⟶Create value, earn returns.⟶Ability and value shape income opportunities.⟶Learn one skill linked to market demand.
+82 財富與運氣｜運氣是強者的謙辭，所謂運氣，不過是認知到位後，接住了機會。⟶提前準備，把握機會⟶準備提高機會利用率。⟶為一個可能的機會提前準備。 | Wealth and luck: "luck" is often the modest word of the capable; it's catching chances once you're ready.⟶Prepare early, seize the chance.⟶Preparation helps you make use of chances.⟶Prepare in advance for one possible opportunity.
+83 被動收入的價值｜被動收入是財富自由的核心，能讓你擺脫時間換錢的底層困境。⟶建立資產，減少依賴⟶建立可持續收入來源。⟶盤點一項可重複銷售的知識資產。 | The value of passive income: it's central to financial freedom, freeing you from only trading time for money.⟶Build assets, depend less.⟶Build sustainable sources of income.⟶Take stock of one knowledge asset you could sell repeatedly.
+84 資產與負債｜能給你帶來現金流的是資產，消耗你現金流的，都是負債。⟶分清資產，掌握負債⟶看現金流，也看資產淨值。⟶列出每月收入、支出與負債。 | Assets and liabilities: what brings you cash flow is an asset; what drains it is a liability.⟶Know your assets, manage your debts.⟶Watch cash flow, and net worth too.⟶List your monthly income, spending and debts.
+85 財富積累核心｜財富積累不在於賺多少，而在於存多少、留多少，學會節流才能聚財。⟶收入增加，結餘留下⟶收入減支出，才有可配置資源。⟶設定固定儲蓄比例。 | The core of building wealth: it's not how much you earn, but how much you keep; saving is how wealth gathers.⟶Income rises, savings stay.⟶Income minus spending is what you can allocate.⟶Set a fixed savings percentage.
+86 投資的本質｜投資不是賭運氣，是認知的延伸，不懂的領域，堅決不碰。⟶先懂風險，再求報酬⟶先懂風險，再談報酬。⟶寫下投資標的的風險與退出條件。 | The nature of investing: investing isn't gambling, but an extension of understanding; stay out of what you don't understand.⟶Understand risk first, then seek returns.⟶Understand risk before talking about returns.⟶Write down an investment's risks and exit conditions.
+87 風險與收益｜高收益必然伴隨高風險，接受風險，才有可能獲得超額回報。⟶報酬不定，風險先算⟶高報酬承諾，先查風險。⟶計算自己最多能承受多少損失。 | Risk and return: high returns come with high risk; only by accepting risk can you get extra returns.⟶Returns are uncertain; count risk first.⟶When high returns are promised, check the risks first.⟶Calculate the most you can afford to lose.
+88 財富自由的定義｜財富自由不是擁有多少money，而是擁有選擇人生的權利和底氣。⟶金錢為用，選擇為本⟶財富的價值，是增加選擇權。⟶估算每月必要生活費。 | Defining financial freedom: it isn't how much money you have, but having the right and confidence to choose your life.⟶Money is for use; choice is the root.⟶The value of wealth is more choices.⟶Estimate your essential monthly living costs.
+89 人脈與財富｜人脈的本質是價值互換，你沒有價值，再廣泛的人脈也毫無意義。⟶提供價值，建立互惠⟶先創造價值，再建立合作。⟶替一位合作夥伴解決一個實際問題。 | Networks and wealth: networking is about exchanging value; without value to offer, a wide network means little.⟶Offer value, build give-and-take.⟶Create value first, then build cooperation.⟶Solve one real problem for a partner.
+90 長期主義與財富｜財富的積累需要長期主義，短期投機或許能賺快錢，但難長久。⟶長期布局，持續優化⟶長期策略，重視可持續。⟶設定一個三年能力累積目標。 | Long-termism and wealth: building wealth takes a long-term view; quick speculation may pay fast but rarely lasts.⟶Plan long-term, keep optimizing.⟶Long-term strategy values sustainability.⟶Set a three-year goal for building ability.
+91 認知與財富匹配｜靠運氣賺來的錢，終會靠實力虧回去，認知跟不上，財富留不住。⟶資產增加，管理升級⟶財富增加，管理能力也要增加。⟶檢查自己的風險管理規則。 | Matching understanding and wealth: money made by luck is often lost by lack of skill; if understanding lags, wealth won't stay.⟶Assets grow, management upgrades.⟶As wealth grows, management ability must grow too.⟶Check your own risk management rules.
+92 時間成本與財富｜時間是最寶貴的財富，學會用金錢購買時間，才能聚焦高價值事。⟶善用工具，釋放時間⟶省下時間，投入高價值工作。⟶找出一項可以合理委派的重複任務。 | Time cost and wealth: time is the most precious wealth; learn to buy time with money to focus on high-value work.⟶Use tools well, free up time.⟶Save time and put it into high-value work.⟶Find one repetitive task you can reasonably hand off.
+93 能力變現認知｜把自己的核心能力打造成可複製、可變現的產品，才能實現財富倍增。⟶知識產品，流程複製⟶技能產品化，產品流程化。⟶把一個常用方法整理成教學模板。 | Monetizing ability: turn your core ability into a product that can be copied and sold to multiply your wealth.⟶Knowledge products, repeatable processes.⟶Turn skills into products and products into processes.⟶Turn one method you often use into a teaching template.
+94 消費觀與財富｜理性消費，拒絕攀比，花在能提升自己、創造價值的地方才是明智之舉。⟶理性消費，拒絕攀比⟶消費服務目標，不服務面子。⟶購買前問「這能改善什麼？」 | Spending and wealth: spend rationally, refuse to keep up with others, and spend on what improves you and creates value.⟶Spend rationally, skip comparisons.⟶Spending should serve goals, not image.⟶Before buying, ask: what will this improve?
+95 槓桿思維與財富｜善用槓桿（資金、人脈、技能），能放大你的努力，實現財富快速積累。⟶善用槓桿，控制風險⟶工具與系統放大產出，也放大風險。⟶選一項流程交給工具自動化。 | Leverage and wealth: using leverage such as capital, connections and skills magnifies your effort and speeds up wealth building.⟶Use leverage well, control risk.⟶Tools and systems magnify output, and risk too.⟶Pick one process to automate with a tool.
+96 危機與財富機會｜危機背後藏著財富機會，認知足夠高，才能在危機中逆勢翻盤。⟶先守生存，再找機會⟶危機先保生存，再尋找機會。⟶檢查現金預備金與應變方案。 | Crisis and opportunity: opportunities hide behind crises, and enough understanding lets you turn things around.⟶Survive first, then seek opportunity.⟶In a crisis, secure survival first, then look for chances.⟶Check your cash reserve and contingency plan.
+97 財富與格局｜財富的上限，取決於你的格局，格局不夠，財富再高也會受限。⟶創造共贏，長期合作⟶把個人收益連結長期價值。⟶思考如何讓顧客與自己共同受益。 | Wealth and vision: the ceiling of your wealth depends on the breadth of your vision.⟶Create win-win, long-term cooperation.⟶Link personal gain to long-term value.⟶Think about how customers and you can both benefit.
+98 現金流管理｜現金流是財富的生命線，無論賺多少，都要保證現金流穩定。⟶現金為本，收支清楚⟶有收入，不等於有現金。⟶每週更新一次現金流表。 | Cash flow management: cash flow is the lifeline of wealth; however much you earn, keep it steady.⟶Cash first, clear income and spending.⟶Having income doesn't mean having cash.⟶Update your cash flow sheet once a week.
+99 財富傳承認知｜財富傳承的核心是認知傳承，留給後代財富不如教會他們賺錢的能力。⟶傳承能力，也傳資產⟶傳承資產，也傳承管理能力。⟶教家人一項預算或財務決策方法。 | Passing on wealth: the core is passing on understanding; teaching the next generation to earn beats just leaving them money.⟶Pass on ability as well as assets.⟶Pass on assets and the ability to manage them.⟶Teach a family member one budgeting or financial decision method.
+100 財富的終極意義｜財富的終極意義不是占有，而是擁有自由，能從容過自己想過的生活。⟶財富是工具，自由是目的⟶財富是工具，自由是目標。⟶寫下金錢要支持的三項人生價值。 | The ultimate meaning of wealth: not possession, but freedom to calmly live the life you want.⟶Wealth is a tool; freedom is the purpose.⟶Wealth is a tool; freedom is the goal.⟶Write down three life values your money should support.
+## 五章超級速背｜100句濃縮成20句 | Super Review: 100 Condensed into 20
+01 看本質，不迷表象。 | See the essence; don't be fooled by appearances.
+02 找根因，不只救火。 | Find root causes; don't just fight fires.
+03 看系統，不只看點。 | See the system, not just single points.
+04 用證據，更新判斷。 | Use evidence to update judgments.
+05 抓關鍵，累積複利。 | Grab what's key and let it compound.
+06 懂偏誤，不盲目跟風。 | Know your biases; don't blindly follow trends.
+07 看行動，不只聽承諾。 | Watch actions; don't just listen to promises.
+08 懂需求，不急著評價。 | Understand needs; don't rush to judge.
+09 少比較，多驗證。 | Compare less, verify more.
+10 守責任，不替人活。 | Keep your responsibilities; don't live for others.
+11 善良有界線，關係有互惠。 | Kindness has boundaries; relationships have give-and-take.
+12 情緒可表達，行為可選擇。 | Emotions can be expressed; behavior can be chosen.
+13 不求人人認同，只求持續改善。 | Don't seek everyone's approval; seek steady improvement.
+14 結果是回饋，不是人格價值。 | Results are feedback, not a measure of your worth.
+15 每天微進步，定期大更新。 | Small progress daily, big updates regularly.
+16 失敗找誤差，成功找機制。 | In failure, find the error; in success, find the mechanism.
+17 管理精力，優先重要。 | Manage your energy and put important things first.
+18 把能力做成可複製產品。 | Turn your ability into a repeatable product.
+19 守住現金流，控制不可承受的風險。 | Protect cash flow and control risks you can't afford.
+20 財富增加選擇，智慧保留自由。 | Wealth adds choices; wisdom keeps freedom.
+## 每日五分鐘｜人生OS更新公式 | Five Minutes a Day: Life OS Update Formula
+第一分鐘｜觀察：今天發生什麼事？ | Minute one, observe: What happened today?
+第二分鐘｜拆解：真正原因與關鍵變數是什麼？ | Minute two, break it down: What are the real causes and key variables?
+第三分鐘｜比較：舊模式造成什麼結果？ | Minute three, compare: What results did the old pattern bring?
+第四分鐘｜更新：下一次改用什麼方法？ | Minute four, update: What method will I use next time?
+第五分鐘｜行動：現在能完成的最小一步是什麼？ | Minute five, act: What is the smallest step I can finish now?
+## 100條最短記憶法｜只背5句 | Shortest Memory Method: Just Five Sentences
+第一句｜看本質、找根因、想後果、改模型。 | One: see the essence, find the root cause, think of consequences, change the model.
+第二句｜懂人性、識偏誤、查證據、不跟風。 | Two: understand people, spot biases, check evidence, don't follow the herd.
+第三句｜守界線、會溝通、管情緒、懂取捨。 | Three: keep boundaries, communicate well, manage emotions, know what to let go.
+第四句｜小步做、精準練、收回饋、常更新。 | Four: take small steps, practice precisely, gather feedback, update often.
+第五句｜創價值、建資產、守現金、增自由。 | Five: create value, build assets, protect cash, grow freedom.
+## 每日應用｜五問更新法 | Daily Use: Five-Question Update
+① 本質是什麼？ | What is the essence?
+② 我有哪些認知偏誤？ | What cognitive biases do I have?
+③ 我的責任與界線在哪裡？ | Where are my responsibilities and boundaries?
+④ 下一步如何改善？ | How will I improve next?
+⑤ 這個行動能否累積長期價值？ | Can this action build long-term value?
+終極速背：看清本質→修正認知→管好關係→更新能力→創造價值。 | Ultimate review: see the essence → correct your understanding → manage relationships → update your abilities → create value.
+核心原則：100個思維不是100個絕對真理，而是100個可驗證、可修正、可運用的思考工具。 | Core principle: these 100 mindsets aren't 100 absolute truths, but 100 thinking tools you can test, revise and use.
+## 科學與邏輯校準 | Scientific and Logical Calibration
+以上保留原圖100個條目與核心觀點，速背及實作部分則是重新整理。 | The 100 entries and core ideas from the original are kept; the quick-recall and practice parts are reorganized.
+部分原圖說法屬於人生格言，不是普遍成立的科學定律。 | Some original statements are life sayings, not universal scientific laws.
+例如「痛苦必然帶來成長」「財富完全取決於認知」「所有關係都是價值交換」，都不宜當成絕對真理。 | For example, "pain always brings growth", "wealth depends entirely on understanding" and "all relationships are value exchange" shouldn't be taken as absolute truths.
+80/20法則是常見分布現象，不代表任何情境都恰好符合80%與20%。 | The 80/20 rule is a common distribution pattern; it doesn't mean every situation fits exactly 80 and 20 percent.
+反脆弱不是單純忍受打擊，而是建立能從適度波動中學習、同時避免毀滅性損失的結構。 | Antifragility isn't simply enduring blows, but building structures that learn from moderate volatility while avoiding catastrophic losses.
+真正的高階思維不是記住100個答案，而是建立100個可以檢驗、修正與升級的認知工具。 | True higher-level thinking isn't memorizing 100 answers, but building 100 thinking tools you can test, correct and upgrade.
+終極金句：認知決定你看見哪些可能，行動決定你驗證哪些可能，回饋決定你如何更新，持續更新決定你能走多遠。 | Ultimate saying: understanding decides which possibilities you see, action decides which you test, feedback decides how you update, and continuous updating decides how far you can go.
+`});</script>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+DATA.forEach(m=>{
+  m.L=m.L||[m.a,m.b];
+  const gs=[];let g=null;
+  m.text.trim().split('\n').forEach(l=>{
+    l=l.trim();if(!l)return;
+    if(l.startsWith('## ')){const p=l.slice(3).split(' | ');g={zh:p[0],en:p[1]||'',items:[]};gs.push(g);return;}
+    if(!g){g={zh:'',en:'',items:[]};gs.push(g);}
+    const i=l.indexOf(' | ');
+    g.items.push({zh:i<0?l:l.slice(0,i),en:i<0?'':l.slice(i+3)});
+  });
+  m.groups=gs;
+});
+let S={tab:0,lang:'both',rate:'0.85',quiz:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem('wm-bilingual')||'{}'));}catch(e){}
+if(S.tab>=DATA.length)S.tab=0;
+const save=()=>{try{localStorage.setItem('wm-bilingual',JSON.stringify(S));}catch(e){}};
+
+function hl(t,q){t=esc(t);if(!q)return t;const r=new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');return t.replace(r,x=>'<mark>'+x+'</mark>');}
+function itemHTML(m,it,q){
+  const zs=it.zh.split('⟶'),es=it.en.split('⟶');
+  if(zs.length>1){
+    let h='<div class="item pair" data-en="'+esc(it.en)+'">';
+    zs.forEach((z,i)=>{const L=m.L[i]||m.L[m.L.length-1];
+      h+='<div class="row '+(i?'b':'a')+'"><span class="tag t'+i+'">'+L[0]+'<i>'+L[1]+'</i></span><div class="txt"><p class="zh">'+hl(z,q)+'</p><p class="en">'+hl(es[i]||'',q)+'</p></div></div>';});
+    return h+'<button class="spk" title="朗讀英文 Speak">🔊</button></div>';
+  }
+  return '<div class="item" data-en="'+esc(it.en)+'"><div class="txt"><p class="zh">'+hl(it.zh,q)+'</p><p class="en">'+hl(it.en,q)+'</p></div><button class="spk" title="朗讀英文 Speak">🔊</button></div>';
+}
+function render(){
+  const raw=$('#q').value.trim(),q=raw.toLowerCase();
+  let html='',n=0;
+  (q?DATA:[DATA[S.tab]]).forEach(m=>{
+    let mh='';
+    m.groups.forEach(g=>{
+      const gm=q&&(g.zh+' '+g.en).toLowerCase().includes(q);
+      const its=q&&!gm?g.items.filter(it=>(it.zh+' '+it.en).toLowerCase().includes(q)):g.items;
+      if(!its.length&&!(gm&&g.zh))return;
+      n+=its.length;
+      mh+='<section class="grp"><div class="gh"><h2>'+hl(g.zh,raw)+'<small>'+hl(g.en,raw)+'</small></h2><button class="btn playg">▶ 播放本組</button></div><div class="items">'+its.map(it=>itemHTML(m,it,raw)).join('')+'</div></section>';
+    });
+    if(mh)html+='<div class="mod"><h1 class="mt">'+m.zh+'<small>'+m.en+'</small></h1>'+mh+'</div>';
+  });
+  $('#main').innerHTML=html||'<p class="empty">找不到相符內容 · No results</p>';
+  $('#info').textContent=q?('找到 '+n+' 筆 · '+n+' results'):'';
+  $('#tabs').classList.toggle('dim',!!q);
+  [...$('#tabs').children].forEach((b,i)=>b.classList.toggle('on',!q&&i===S.tab));
+}
+$('#tabs').innerHTML=DATA.map((m,i)=>'<button data-i="'+i+'">'+m.zh+'<small>'+m.en+'</small></button>').join('');
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tab=+b.dataset.i;$('#q').value='';save();render();window.scrollTo(0,0);};
+$('#q').oninput=render;
+function setLang(v){S.lang=v;document.body.classList.remove('L-both','L-zh','L-en');document.body.classList.add('L-'+v);[...$('#lang').children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));save();}
+$('#lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.v);};
+$('#rate').value=S.rate;$('#rate').onchange=()=>{S.rate=$('#rate').value;save();};
+$('#quiz').checked=S.quiz;document.body.classList.toggle('quiz',S.quiz);
+$('#quiz').onchange=()=>{S.quiz=$('#quiz').checked;document.body.classList.toggle('quiz',S.quiz);save();};
+
+/* 英文朗讀（瀏覽器內建語音，不需網路金鑰） */
+const SS=window.speechSynthesis;let voice=null,queue=[],tok=0,cur=null;
+function pickVoice(){if(!SS)return;const vs=SS.getVoices().filter(v=>/^en[-_]/i.test(v.lang));
+  voice=vs.find(v=>/en[-_]US/i.test(v.lang)&&/(Natural|Aria|Jenny|Google|Samantha|Zira)/i.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0]||null;}
+if(SS){pickVoice();SS.onvoiceschanged=pickVoice;}
+const clean=t=>t.replace(/⟶/g,'. ').replace(/→/g,', ').replace(/[①-⑩]/g,'').replace(/\s+/g,' ').trim();
+function mark(el){if(cur)cur.classList.remove('playing');cur=el;if(el){el.classList.add('playing');el.scrollIntoView({block:'nearest',behavior:'smooth'});}}
+function stop(){tok++;queue=[];if(SS)SS.cancel();mark(null);}
+function next(){
+  if(!queue.length){mark(null);return;}
+  const el=queue.shift(),t=tok,txt=clean(el.dataset.en||'');
+  if(!txt){next();return;}
+  mark(el);
+  const u=new SpeechSynthesisUtterance(txt);u.lang='en-US';if(voice)u.voice=voice;u.rate=+S.rate;
+  u.onend=u.onerror=()=>{if(t===tok)next();};
+  SS.speak(u);
+}
+function play(list){if(!SS){alert('此瀏覽器不支援語音朗讀，請改用 Chrome 或 Edge。');return;}stop();queue=list;next();}
+$('#stop').onclick=stop;
+$('#playall').onclick=()=>play([...document.querySelectorAll('#main .item')]);
+$('#main').onclick=e=>{
+  const s=e.target.closest('.spk');if(s){play([s.closest('.item')]);return;}
+  const g=e.target.closest('.playg');if(g){play([...g.closest('.grp').querySelectorAll('.item')]);return;}
+  const r=e.target.closest('.row.b');if(r&&S.quiz)r.classList.toggle('show');
+};
+setLang(S.lang);render();
+})();
+</script>
+</body>
+</html>

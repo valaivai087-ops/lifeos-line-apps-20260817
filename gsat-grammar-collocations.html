@@ -1,0 +1,1713 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>學測英文語法搭配系統</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1f2328;--mut:#6a6f76;--line:#e3e1da;--acc:#2f6f5e;--acc2:#e8f1ee;--warn:#b3541e;--warn2:#fbefe7;--hl:#fff3b0}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--card:#1f2226;--ink:#e6e6e3;--mut:#9aa0a6;--line:#30343a;--acc:#6cc3a6;--acc2:#20332d;--warn:#f0a070;--warn2:#3a281d;--hl:#5a4b10}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px 0}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:1100px;margin:auto}
+h1{font-size:17px;margin:0;flex:0 1 auto}
+#q{flex:1 1 240px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:15px}
+.ctl{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:4px}
+.ctl select{max-width:150px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;font-size:12px}
+nav{display:flex;gap:2px;overflow-x:auto;max-width:1100px;margin:6px auto 0}
+nav button{border:0;background:none;color:var(--mut);padding:8px 11px;border-bottom:2px solid transparent;cursor:pointer;font:inherit;white-space:nowrap}
+nav button.on{color:var(--acc);border-color:var(--acc);font-weight:600}
+nav small{background:var(--acc2);color:var(--acc);border-radius:9px;padding:0 6px;margin-left:4px;font-size:11px}
+main{max-width:1100px;margin:auto;padding:12px 16px 60px}
+.pane{display:none}.pane.on{display:block}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 12px;overflow:hidden}
+section h2{font-size:15px;margin:0;padding:9px 14px;background:var(--acc2);color:var(--acc)}
+.r{display:grid;padding:7px 14px;border-top:1px solid var(--line);gap:2px 12px;align-items:baseline}
+section h2+.r{border-top:0}
+.g .r{grid-template-columns:40px minmax(150px,1fr) minmax(220px,1.6fr) minmax(110px,.8fr)}
+.c .r{grid-template-columns:40px minmax(160px,1fr) minmax(120px,1fr) minmax(200px,1.3fr)}
+.t .r{display:block}
+.n{color:var(--mut);font-variant-numeric:tabular-nums;font-size:13px}
+.en{font-family:Georgia,"Times New Roman",serif}
+.cf{color:var(--warn)}
+.spk{border:0;background:none;cursor:pointer;font-size:14px;padding:0 3px;opacity:.7}.spk:hover{opacity:1}
+.fl{color:var(--acc);cursor:pointer;text-decoration:underline dotted}
+.hide{display:none!important}
+.flash{animation:fl 2s}@keyframes fl{0%,40%{background:var(--hl)}100%{background:transparent}}
+.note{color:var(--mut);font-size:13px;margin:0 0 10px}
+.fm{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 12px;padding:12px 14px}
+.fm label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}
+.fm .w{grid-column:1/-1}
+.fm input,.fm select,.fm textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+.btn{font:inherit;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;padding:5px 14px;cursor:pointer}
+.btn.o{background:none;color:var(--acc)}
+.btn.s{padding:1px 8px;font-size:12px}
+.tag{font-family:Consolas,monospace;font-weight:600;color:var(--acc)}
+.due{background:var(--warn2);color:var(--warn);border-radius:4px;padding:0 6px;font-size:12px;margin-left:6px}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;margin:3px 0}
+.bar i{display:block;height:12px;background:var(--acc);border-radius:3px;min-width:4px}
+.hot{padding:10px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 24px}
+@media (max-width:700px){.g .r,.c .r{grid-template-columns:36px 1fr}.g .r>:nth-child(n+3),.c .r>:nth-child(n+3){grid-column:2}h1{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <h1>學測英文｜400語法 × 637搭配 × 錯題系統</h1>
+  <input id="q" type="search" placeholder="搜尋：英文、中文、編號（如 F137、G06、look forward）">
+  <span class="ctl">語速 <input id="rate" type="range" min="0.5" max="1.3" step="0.1" value="0.9"><b id="rv">0.9</b></span>
+  <span class="ctl">聲音 <select id="vs"></select></span>
+ </div>
+ <nav id="tabs"></nav>
+</header>
+<main>
+ <div class="pane t" id="p-sys"></div>
+ <div class="pane g" id="p-gr"></div>
+ <div class="pane c" id="p-co"></div>
+ <div class="pane t" id="p-q8"></div>
+ <div class="pane t" id="p-os"></div>
+ <div class="pane" id="p-nb"></div>
+</main>
+
+<script type="text/plain" id="d-sys">
+【總覽｜學測英文400語法｜公式對應錯題分類系統】
+核心目標：把每一道錯題，轉換成可定位、可修正、可驗證的學習資料。
+適用：高中英文課、學測複習、龍騰四合一、模擬考、英文學習APP。
+核心公式：錯題→辨識錯誤→定位語法→找出誤判原因→針對性訓練→新題驗證。
+【一｜錯題分類總表：20大類】
+G01｜名詞與冠詞｜001–030｜可數、不可數、量詞、冠詞、所有格。
+G02｜代名詞與限定詞｜048–070｜one、another、other、each、either、neither。
+G03｜形容詞與副詞｜031–033、071–090｜詞性、比較級、最高級。
+G04｜介系詞與搭配｜091–110｜時間、位置、固定介系詞。
+G05｜基本句型｜111–130｜五大句型、雙受詞、受詞補語。
+G06｜動詞時態｜131–155｜現在、過去、完成、進行、未來。
+G07｜被動語態｜156–175｜be＋p.p.、完成被動、使役被動。
+G08｜不定詞｜176–200｜to V、目的、結果、形式主詞。
+G09｜動名詞｜201–220｜V-ing、介系詞後接動名詞。
+G10｜動詞形式混淆｜221–240｜remember、stop、try、regret。
+G11｜分詞與分詞構句｜241–265｜V-ing、p.p.、主動與被動。
+G12｜關係代名詞｜266–290｜who、which、that、whose、what。
+G13｜關係副詞｜291–305｜where、when、why、the way。
+G14｜名詞子句｜306–325｜that、whether、if、間接問句。
+G15｜副詞子句｜326–350｜時間、原因、條件、讓步。
+G16｜假設語氣｜351–370｜與現在、過去事實相反。
+G17｜倒裝句｜371–385｜否定副詞、only、not until。
+G18｜特殊句型｜034–047、386–400｜強調、形式主詞、形式受詞、對等連接。
+G19｜語意與搭配｜跨公式｜字義、慣用搭配、上下文合理性。
+G20｜篇章與閱讀｜跨公式｜指涉、轉折、因果、段落銜接。
+註：G01–G18是語法分類；G19–G20是跨語法的語意與篇章分類。
+【二｜每一道錯題必須有5個標籤】
+標籤1｜題型：T。
+標籤2｜語法類別：G。
+標籤3｜公式編號：F。
+標籤4｜錯誤原因：E。
+標籤5｜修正狀態：S。
+範例｜T02-G06-F137-E04-S1。
+意思｜克漏字→動詞時態→現在完成式→時間線誤判→已完成訂正、等待新題驗證。
+【三｜學測題型代碼T】
+T01｜詞彙題｜字義、詞性、搭配。
+T02｜綜合測驗｜句構、語法、上下文。
+T03｜文意選填｜詞性、語意、句構。
+T04｜篇章結構｜指涉、連接、段落邏輯。
+T05｜閱讀測驗｜長句、推論、主旨、細節。
+T06｜混合題｜閱讀理解、資訊擷取、簡答。
+T07｜中譯英｜句構、時態、搭配、語意。
+T08｜英文作文｜句型、連貫、文法、用字。
+T09｜課堂文法題｜單一公式辨識與應用。
+T10｜模考整合題｜跨單元能力診斷。
+【四｜錯誤原因代碼E：20種】
+E01｜詞性錯｜把形容詞當副詞。
+E02｜單複數錯｜忽略名詞數量。
+E03｜可數性錯｜把不可數名詞當可數。
+E04｜時間線錯｜過去式與完成式混淆。
+E05｜主動被動錯｜忽略動作承受者。
+E06｜動詞形式錯｜to V、V-ing、原形V混淆。
+E07｜主謂一致錯｜單數主詞搭配複數動詞。
+E08｜代名詞指涉錯｜不知道it、they、which指誰。
+E09｜關係詞錯｜who、which、where、what混淆。
+E10｜子句結構錯｜主詞、動詞或連接詞判斷錯。
+E11｜介系詞錯｜in、on、at、for、since混淆。
+E12｜比較結構錯｜比較級、最高級、as...as混淆。
+E13｜假設語氣錯｜真實條件與非真實假設混淆。
+E14｜倒裝結構錯｜助動詞與主詞順序錯。
+E15｜搭配錯｜動詞與介系詞、名詞搭配錯。
+E16｜字義錯｜只記得單字的一種意思。
+E17｜邏輯錯｜因果、對比、讓步判斷錯。
+E18｜證據錯｜沒有依據上下文就選答案。
+E19｜時間管理錯｜作答太慢或未完成。
+E20｜粗心檢查錯｜漏看否定、複數、題幹限制。
+【五｜修正狀態S：五階段】
+S0｜未診斷｜只知道答案錯。
+S1｜已定位｜找到錯誤公式與原因。
+S2｜已理解｜能解釋正確答案與錯誤選項。
+S3｜已遷移｜能獨立做對新的同類題。
+S4｜已穩定｜間隔複習後仍能正確作答。
+注意｜訂正完成不等於真正學會。
+真正學會的標準，是面對沒有看過的新題仍能正確判斷。
+【六｜高頻錯題對應公式：50個診斷範例】
+01｜information加s｜F003、F004｜E03｜不可數名詞。
+02｜a apple｜F007｜E01｜冠詞看發音，不只看字母。
+03｜many water｜F015、F068｜E03｜many與much混淆。
+04｜few money｜F064、F066｜E03｜可數性誤判。
+05｜another students｜F052｜E02｜another後接單數可數名詞。
+06｜each students｜F054｜E02｜each後接單數名詞。
+07｜Neither students are ready｜F057｜E02｜neither＋單數名詞。
+08｜He speaks good｜F073、F076｜E01｜動詞用副詞修飾。
+09｜I work hardly｜F077｜E16｜hard與hardly意思不同。
+10｜more better｜F080、F087｜E12｜比較級重複。
+11｜the most tallest｜F082｜E12｜最高級重複。
+12｜as taller as｜F083｜E12｜as...as用原級。
+13｜since three years｜F094、F095｜E11｜for＋時間長度。
+14｜during I studied｜F096、F097｜E10｜during後接名詞。
+15｜despite he was tired｜F106、F342｜E10｜despite後接名詞或V-ing。
+16｜interested on English｜F110｜E11｜interested in。
+17｜She gave to me a book｜F114、F117｜E10｜雙受詞句型。
+18｜The news made me happily｜F120｜E01｜受詞補語用形容詞。
+19｜He let me to go｜F129｜E06｜let＋O＋原形V。
+20｜I have seen him yesterday｜F133、F137｜E04｜明確過去時間通常用過去式。
+21｜I live here since 2020｜F137｜E04｜持續至今用完成式。
+22｜When I arrived, he already left｜F139｜E04｜先發生事件用過去完成式。
+23｜I am used to get up early｜F144｜E06｜to是介系詞。
+24｜She has gone to Japan and returned｜F146、F147｜E16｜去過與去了尚未回來不同。
+25｜The bridge built in 1990｜F158｜E05｜完整被動句須有be。
+26｜The room is cleaning now｜F161｜E05｜房間正在被打掃。
+27｜Rules must followed｜F162｜E05｜情態被動須加be。
+28｜Paper is made of wood｜F166、F167｜E15｜製程改變時常用from。
+29｜I enjoy to read｜F202、F203｜E06｜enjoy＋V-ing。
+30｜I look forward to see you｜F214｜E06｜look forward to＋V-ing。
+31｜He stopped smoking to rest｜F225、F226｜E16｜需依語意區分停止吸菸與停下來休息。
+32｜Remember locking the door tomorrow｜F221、F222｜E06｜未來待辦用remember to V。
+33｜The movie is bored｜F241、F244｜E01｜電影令人無聊用boring。
+34｜I am interesting in science｜F243｜E01｜人的感受用interested。
+35｜The girl stand there is my sister｜F248｜E06｜後位修飾用standing。
+36｜The book writing by him｜F249｜E05｜被寫的書用written。
+37｜Walking home, the rain started｜F254｜E10｜分詞構句主詞不一致。
+38｜The man which called me｜F266｜E09｜指人通常用who。
+39｜The book who I bought｜F268、F269｜E09｜指物用which或that。
+40｜The place which I live｜F291、F294｜E09｜需where或in which。
+41｜I don't know where does he live｜F310、F316｜E10｜間接問句用直述語序。
+42｜I don't know that whether he will come｜F308｜E10｜不需重複連接詞。
+43｜Although it rained, but we went out｜F342｜E10｜避免although與but重複連接。
+44｜Unless you don't study, you'll fail｜F346｜E17｜雙重否定造成語意錯誤。
+45｜If I will have time, I'll call｜F347、F351｜E04｜一般未來條件子句用現在式。
+46｜If I am you, I would apologize｜F352、F356｜E13｜非真實假設用were。
+47｜I wish I know the answer｜F357｜E13｜與現在事實相反用過去式。
+48｜Never I have seen this｜F371｜E14｜否定副詞前置須倒裝。
+49｜Not only she sings but also dances｜F379｜E14｜句首Not only後須部分倒裝。
+50｜I find useful to review mistakes｜F400｜E10｜形式受詞it不可漏。
+提醒｜上述錯句用於診斷練習；個別句子可能在不同語境下有其他合法解讀，批改時須核對完整上下文。
+【七｜錯題資料庫：一題一筆】
+題目ID｜Q0001。
+學生｜107班學生代碼。
+考試｜第二次段考。
+題型｜T02。
+原題｜I have lived here ___ 2020.
+選項｜A.for／B.since／C.during／D.by。
+學生答案｜A。
+正確答案｜B。
+語法分類｜G04。
+公式編號｜F095。
+錯誤原因｜E11。
+錯誤預測｜看到時間就選for。
+修正規則｜for接時間長度；since接起始時間。
+新題｜She has studied English ___ 2022.
+正確答案｜since。
+狀態｜S3。
+下次複習｜三天後。
+【八｜錯題系統自動診斷規則】
+Rule 01｜看到since／for→優先檢查F094、F095、F137。
+Rule 02｜看到by the time→檢查F139、F142、F155。
+Rule 03｜看到be＋p.p.→檢查F156–F175。
+Rule 04｜看到to＋V→檢查F176–F200。
+Rule 05｜看到介系詞＋V-ing→檢查F201–F220。
+Rule 06｜看到remember／stop／try→檢查F221–F240。
+Rule 07｜看到V-ing／p.p.修飾名詞→檢查F241–F265。
+Rule 08｜看到who／which／that→檢查F266–F290。
+Rule 09｜看到where／when／why→檢查F291–F305。
+Rule 10｜看到疑問詞＋子句→檢查F306–F325。
+Rule 11｜看到although／because／unless→檢查F326–F350。
+Rule 12｜看到wish／if＋過去式→檢查F351–F370。
+Rule 13｜看到Never／Only／Not until句首→檢查F371–F385。
+Rule 14｜看到強調句It is...that→檢查F387。
+Rule 15｜看到find it＋形容詞＋to V→檢查F400。
+注意｜規則引擎只能提出候選公式，最後仍須用完整句構與語意確認。
+【九｜錯題優先權：決定先補什麼】
+每個公式記錄四個數據。
+A｜錯誤次數。
+B｜最近三次正確率。
+C｜跨題型出現次數。
+D｜距離上次複習天數。
+優先修正｜重複錯誤、近期正確率低、影響多題型的公式。
+低優先｜已經穩定掌握、近期新題正確率高的公式。
+不直接把「錯最多」等同「最重要」，還要考慮題目難度與實際學測用途。
+【十｜每日10分鐘錯題修復流程】
+第1分鐘｜找出今天錯的三題。
+第2分鐘｜判斷題型T。
+第3分鐘｜標記語法類別G。
+第4分鐘｜定位公式F。
+第5分鐘｜找出錯誤原因E。
+第6分鐘｜寫出一句正確規則。
+第7分鐘｜重做原題。
+第8分鐘｜完成一題新題。
+第9分鐘｜用英文自造一句。
+第10分鐘｜更新狀態S與下次複習日期。
+【十一｜高中英文APP：最小可行功能】
+功能01｜拍照或輸入錯題。
+功能02｜辨識題目與選項。
+功能03｜AI建議語法類別與公式編號。
+功能04｜學生確認真正錯誤原因。
+功能05｜顯示正確規則與反例。
+功能06｜自動生成三題同公式新題。
+功能07｜記錄新題正確率。
+功能08｜依遺忘風險安排複習。
+功能09｜建立個人錯誤熱點圖。
+功能10｜輸出LINE每日速讀清單。
+【十二｜班級錯題熱點圖】
+橫軸｜20大錯題類別G01–G20。
+縱軸｜各類錯題率。
+點選G06｜展開時態公式131–155。
+點選F137｜查看現在完成式的錯誤分布。
+點選E04｜查看時間線誤判的學生比例。
+教師可以根據班級高頻錯誤，調整下一週的教學。
+學生可以根據個人高頻錯誤，調整每天的練習。
+【十三｜一頁式學生錯題卡】
+今天錯題｜＿＿＿＿。
+題型T｜＿＿＿＿。
+語法類別G｜＿＿＿＿。
+公式F｜＿＿＿＿。
+錯誤原因E｜＿＿＿＿。
+我原本怎麼想｜＿＿＿＿。
+正確規則是｜＿＿＿＿。
+我的新例句｜＿＿＿＿。
+新題是否答對｜＿＿＿＿。
+目前狀態S｜＿＿＿＿。
+下次複習日期｜＿＿＿＿。
+（本APP「我的錯題本」分頁可直接填寫並儲存在本機瀏覽器。）
+【十四｜成長評估：不要只看答對率】
+指標1｜定位準確率：能否找對語法公式。
+指標2｜錯因辨識率：能否說明為何選錯。
+指標3｜新題遷移率：能否解決沒看過的題目。
+指標4｜延遲保持率：七天後是否仍會。
+指標5｜跨題型應用率：能否從選擇題遷移到翻譯與作文。
+【十五｜最終教學模型】
+舊模式｜錯題→看答案→抄解析→下次再錯。
+新模式｜錯題→定位公式→辨識誤判→重建規則→新題測試→間隔複習。
+本體層｜錯誤不是學生的身分，而是某次預測與作答的結果。
+結構層｜400語法是知識索引；錯題分類是診斷系統。
+機制層｜透過新題與延遲測驗，判斷原有模型是否真正更新。
+行動層｜每天修復三題，每週檢查高頻錯誤是否下降。
+最重要的學測英文公式：不是背更多，而是讓同一種錯誤越來越少。
+Find the error → Fix the model → Test again → Master the skill.
+找到錯誤→更新模型→重新驗證→建立能力。
+</script>
+
+<script type="text/plain" id="d-gr">
+【第一單元｜代名詞與限定詞｜049–070】
+049｜one...the other...｜I have two bags. One is black, and the other is white.｜兩者一個、另一個。
+050｜some...others...｜Some students read; others write.｜一些……另一些……。
+051｜some...the others...｜Some students left; the others stayed.｜剩餘全部。
+052｜another＋單數名詞｜I need another chance.｜再一個。
+053｜other＋複數名詞｜Other students agreed.｜其他學生。
+054｜each＋單數名詞｜Each student has a book.｜每一個。
+055｜every＋單數名詞｜Every answer matters.｜每個都重要。
+056｜either＋單數名詞｜Either answer is acceptable.｜兩者任一。
+057｜neither＋單數名詞｜Neither answer is correct.｜兩者皆非。
+058｜both＋複數名詞｜Both students passed.｜兩者都。
+059｜all＋複數／不可數名詞｜All the information is useful.｜全部資訊。
+060｜none of＋名詞｜None of the money was lost.｜全部都沒有。
+061｜each of＋複數名詞｜Each of the students has a ticket.｜動詞用單數。
+062｜one of＋複數名詞｜One of my friends lives abroad.｜其中之一。
+063｜most of＋限定名詞｜Most of the students agreed.｜大部分。
+064｜few＋複數名詞｜Few students knew the answer.｜幾乎沒有。
+065｜a few＋複數名詞｜A few students stayed.｜有幾個。
+066｜little＋不可數名詞｜We have little time.｜幾乎沒有時間。
+067｜a little＋不可數名詞｜We have a little time.｜還有一點時間。
+068｜much＋不可數名詞｜Much information is available.｜大量資訊。
+069｜many＋複數名詞｜Many people use AI.｜許多人。
+070｜each other／one another｜They help each other.｜彼此互相。
+【第二單元｜形容詞與副詞｜071–090】
+071｜形容詞＋名詞｜She is a careful student.｜形容詞修飾名詞。
+072｜連綴動詞＋形容詞｜The soup tastes delicious.｜感官動詞後用形容詞。
+073｜副詞＋動詞｜He speaks clearly.｜副詞修飾動詞。
+074｜副詞＋形容詞｜The task is extremely difficult.｜程度修飾。
+075｜形容詞＋-ly→副詞｜She answered politely.｜常見副詞形成法。
+076｜good／well｜She sings well.｜good為形容詞，well常作副詞。
+077｜hard／hardly｜He works hard but hardly rests.｜努力／幾乎不。
+078｜late／lately｜He arrived late. I haven't seen him lately.｜遲到／最近。
+079｜high／highly｜The bird flew high. She is highly respected.｜高度／非常。
+080｜比較級＋than｜Tom is taller than Ben.｜兩者比較。
+081｜more＋多音節形容詞＋than｜This book is more useful than that one.｜較……。
+082｜the＋最高級｜She is the tallest in her class.｜最高級。
+083｜as＋原級＋as｜He is as tall as his brother.｜一樣……。
+084｜not as／so＋原級＋as｜This test isn't as hard as the last one.｜不如……。
+085｜比較級＋and＋比較級｜It is getting colder and colder.｜越來越……。
+086｜the＋比較級，the＋比較級｜The harder you work, the more you learn.｜越……越……。
+087｜much／far／a lot＋比較級｜This method is much better.｜強調比較級。
+088｜a little／slightly＋比較級｜This bag is slightly heavier.｜稍微更……。
+089｜one of the＋最高級＋複數名詞｜Taipei is one of the largest cities in Taiwan.｜最……之一。
+090｜比較級＋than any other＋單數名詞｜She is taller than any other girl in her class.｜同範圍比較。
+【第三單元｜介系詞與固定搭配｜091–110】
+091｜in＋年／月／季節｜School starts in September.｜較長時間。
+092｜on＋日期／星期｜The test is on Monday.｜特定日子。
+093｜at＋時間點｜The class starts at eight.｜精確時間。
+094｜for＋時間長度｜I studied for two hours.｜持續多久。
+095｜since＋起始時間｜I have lived here since 2020.｜從某時至今。
+096｜during＋名詞｜I fell asleep during the movie.｜在……期間。
+097｜while＋子句｜I listened while she spoke.｜當……時。
+098｜by＋期限｜Finish it by Friday.｜最遲星期五。
+099｜until＋時間｜Wait until noon.｜直到……。
+100｜from...to...｜The store opens from nine to five.｜從……到……。
+101｜between A and B｜The library is between two buildings.｜在兩者之間。
+102｜among＋群體｜She stood among her friends.｜在群體之中。
+103｜beside／besides｜Sit beside me. Besides English, I study French.｜旁邊／此外。
+104｜except／except for｜Everyone came except Tom.｜除了……之外。
+105｜because of＋名詞｜The game stopped because of rain.｜因為……。
+106｜despite＋名詞／V-ing｜Despite the rain, we went out.｜儘管。
+107｜instead of＋名詞／V-ing｜Read instead of watching TV.｜取代。
+108｜according to＋名詞｜According to the report, sales rose.｜根據。
+109｜be responsible for＋名詞／V-ing｜She is responsible for planning the event.｜負責。
+110｜be interested in＋名詞／V-ing｜I'm interested in learning English.｜對……有興趣。
+【第四單元｜五大基本句型｜111–130】
+111｜S＋V｜Birds fly.｜主詞＋不及物動詞。
+112｜S＋V＋O｜She reads books.｜主詞＋及物動詞＋受詞。
+113｜S＋V＋C｜He became a doctor.｜主詞＋連綴動詞＋補語。
+114｜S＋V＋IO＋DO｜She gave me a gift.｜雙受詞。
+115｜S＋V＋O＋OC｜The news made me happy.｜受詞補語。
+116｜give＋人＋物｜He gave me a pen.｜給某人某物。
+117｜give＋物＋to＋人｜He gave a pen to me.｜介系詞轉換。
+118｜buy＋人＋物｜She bought me lunch.｜為某人買。
+119｜buy＋物＋for＋人｜She bought lunch for me.｜for表示受益者。
+120｜make＋O＋形容詞｜The story made us sad.｜使……變得。
+121｜keep＋O＋形容詞｜Keep the room clean.｜保持……。
+122｜find＋O＋形容詞｜I found the book useful.｜認為……。
+123｜consider＋O＋名詞｜We consider him a leader.｜視為……。
+124｜call＋O＋名詞｜They call him Jack.｜稱呼……。
+125｜name＋O＋名詞｜They named the baby Emma.｜命名。
+126｜leave＋O＋形容詞｜Don't leave the door open.｜使保持某狀態。
+127｜get＋O＋to V｜I got him to help me.｜說服某人做。
+128｜make＋O＋原形V｜The joke made me laugh.｜使役動詞。
+129｜let＋O＋原形V｜Let me try.｜允許。
+130｜have＋O＋原形V｜I had him check the report.｜請某人做。
+【第五單元｜動詞時態｜131–155】
+131｜現在簡單式｜I study English every day.｜習慣與事實。
+132｜現在進行式｜I am studying now.｜正在發生。
+133｜過去簡單式｜I visited Tainan yesterday.｜過去完成的事件。
+134｜過去進行式｜I was reading at eight last night.｜過去某時正在進行。
+135｜未來式will＋V｜I will call you tomorrow.｜未來預測或決定。
+136｜be going to＋V｜It's going to rain.｜計畫或有跡象的預測。
+137｜現在完成式have／has＋p.p.｜I have finished my homework.｜過去與現在相關。
+138｜現在完成進行式have been＋V-ing｜I have been studying for two hours.｜持續進行至今。
+139｜過去完成式had＋p.p.｜She had left before I arrived.｜過去的過去。
+140｜過去完成進行式had been＋V-ing｜He had been waiting for an hour.｜過去某時之前持續。
+141｜未來進行式will be＋V-ing｜I'll be studying at nine tonight.｜未來某時正在進行。
+142｜未來完成式will have＋p.p.｜I'll have finished by Friday.｜未來某時之前完成。
+143｜used to＋原形V｜I used to play basketball.｜過去習慣。
+144｜be used to＋V-ing／名詞｜I'm used to getting up early.｜習慣於。
+145｜get used to＋V-ing／名詞｜You'll get used to the weather.｜逐漸習慣。
+146｜have been to＋地點｜I have been to Japan.｜曾去過。
+147｜have gone to＋地點｜She has gone to Japan.｜已去，尚未回來。
+148｜have been in＋地點｜He has been in Taipei for a week.｜已待在某地。
+149｜ever＋現在完成式｜Have you ever tried surfing?｜曾經。
+150｜never＋現在完成式｜I've never seen snow.｜從未。
+151｜already＋完成式｜She has already left.｜已經。
+152｜yet＋完成式｜Have you finished yet?｜尚未／已經。
+153｜just＋完成式｜He has just arrived.｜剛剛。
+154｜recently＋完成式／過去式｜I've recently changed schools.｜最近。
+155｜by the time＋子句｜By the time I arrived, the train had left.｜到……時已經。
+【第六單元｜被動語態｜156–175】
+156｜be＋p.p.｜English is spoken worldwide.｜基本被動。
+157｜現在被動am/is/are＋p.p.｜The room is cleaned daily.｜現在被動。
+158｜過去被動was/were＋p.p.｜The bridge was built in 1990.｜過去被動。
+159｜未來被動will be＋p.p.｜The results will be announced tomorrow.｜未來被動。
+160｜完成被動have/has been＋p.p.｜The work has been completed.｜完成被動。
+161｜進行被動be being＋p.p.｜The road is being repaired.｜正在被修理。
+162｜情態被動modal＋be＋p.p.｜Rules must be followed.｜情態動詞被動。
+163｜被動＋by＋行為者｜The song was written by her.｜指出動作者。
+164｜be known for｜Taiwan is known for its food.｜因……聞名。
+165｜be known as｜He is known as a writer.｜以……身分聞名。
+166｜be made of｜The desk is made of wood.｜原料可辨認。
+167｜be made from｜Paper is made from wood.｜原料經轉化。
+168｜be made in｜This phone was made in Taiwan.｜製造地。
+169｜be made by｜The cake was made by Mom.｜製作者。
+170｜be filled with｜The room was filled with laughter.｜充滿。
+171｜be covered with｜The ground was covered with snow.｜覆蓋。
+172｜be interested in｜I'm interested in science.｜對……有興趣。
+173｜be surprised at/by｜She was surprised by the news.｜感到驚訝。
+174｜get＋p.p.｜He got hurt during the game.｜狀態變化的被動表達。
+175｜have＋O＋p.p.｜I had my hair cut.｜請人完成某事。
+【第七單元｜不定詞｜176–200】
+176｜to＋原形V｜I want to learn.｜不定詞。
+177｜want＋to V｜I want to improve.｜想要。
+178｜hope＋to V｜I hope to pass.｜希望。
+179｜decide＋to V｜She decided to leave.｜決定。
+180｜plan＋to V｜We plan to travel.｜計畫。
+181｜promise＋to V｜He promised to help.｜承諾。
+182｜agree＋to V｜She agreed to join.｜同意。
+183｜refuse＋to V｜He refused to answer.｜拒絕。
+184｜manage＋to V｜She managed to escape.｜設法成功。
+185｜fail＋to V｜He failed to notice the sign.｜未能。
+186｜learn＋to V｜Children learn to share.｜學會。
+187｜seem＋to V｜She seems to know him.｜似乎。
+188｜appear＋to V｜He appears to be tired.｜看起來。
+189｜be likely＋to V｜It is likely to rain.｜很可能。
+190｜be willing＋to V｜I'm willing to help.｜願意。
+191｜be able＋to V｜She is able to swim.｜能夠。
+192｜be about＋to V｜The movie is about to start.｜即將。
+193｜too＋形容詞＋to V｜He is too tired to walk.｜太……而不能。
+194｜形容詞＋enough＋to V｜She is old enough to drive.｜足夠……可以。
+195｜so...as to V｜He was so kind as to help us.｜如此……以至於／好心做。
+196｜in order to＋V｜I study to improve my English.｜為了。
+197｜so as to＋V｜He left early so as to avoid traffic.｜為了。
+198｜疑問詞＋to V｜I don't know what to do.｜疑問詞不定詞。
+199｜for＋O＋to V｜It's important for you to rest.｜對某人而言。
+200｜of＋O＋to V｜It's kind of you to help.｜評價人的特質。
+【第八單元｜動名詞｜201–220】
+201｜V-ing作主詞｜Reading helps me relax.｜動名詞主詞。
+202｜V-ing作受詞｜I enjoy reading.｜動名詞受詞。
+203｜enjoy＋V-ing｜She enjoys dancing.｜喜歡。
+204｜avoid＋V-ing｜Avoid making the same mistake.｜避免。
+205｜finish＋V-ing｜I finished writing.｜完成。
+206｜mind＋V-ing｜Do you mind opening the window?｜介意。
+207｜suggest＋V-ing｜He suggested taking a break.｜建議。
+208｜consider＋V-ing｜I'm considering studying abroad.｜考慮。
+209｜practice＋V-ing｜Practice speaking daily.｜練習。
+210｜keep＋V-ing｜Keep trying.｜持續。
+211｜give up＋V-ing｜Don't give up learning.｜放棄。
+212｜put off＋V-ing｜Stop putting off studying.｜延後。
+213｜feel like＋V-ing｜I feel like going out.｜想要。
+214｜look forward to＋V-ing｜I look forward to seeing you.｜期待。
+215｜be worth＋V-ing｜This book is worth reading.｜值得。
+216｜have trouble＋V-ing｜I have trouble sleeping.｜有困難。
+217｜spend＋時間＋V-ing｜I spent an hour reading.｜花時間做。
+218｜can't help＋V-ing｜I couldn't help laughing.｜忍不住。
+219｜be busy＋V-ing｜She's busy preparing for the test.｜忙於。
+220｜介系詞＋V-ing｜He left without saying goodbye.｜介系詞後用動名詞。
+【第九單元｜不定詞與動名詞比較｜221–240】
+221｜remember to V｜Remember to lock the door.｜記得要做。
+222｜remember V-ing｜I remember locking the door.｜記得做過。
+223｜forget to V｜Don't forget to call.｜忘記要做。
+224｜forget V-ing｜I'll never forget meeting her.｜忘不了做過。
+225｜stop to V｜He stopped to rest.｜停下來去做。
+226｜stop V-ing｜He stopped smoking.｜停止做。
+227｜try to V｜I tried to open the door.｜努力嘗試。
+228｜try V-ing｜Try using another method.｜試試某方法。
+229｜regret to V｜I regret to inform you of the delay.｜遺憾地要告知。
+230｜regret V-ing｜I regret saying that.｜後悔做過。
+231｜mean to V｜I meant to call you.｜本來打算。
+232｜mean V-ing｜Success means working hard.｜意味著。
+233｜go on to V｜She went on to explain the results.｜接著做另一件事。
+234｜go on V-ing｜He went on talking.｜繼續同一件事。
+235｜need to V｜I need to wash the car.｜需要去做。
+236｜need V-ing｜The car needs washing.｜需要被處理。
+237｜prefer A to B｜I prefer tea to coffee.｜比較喜歡A。
+238｜prefer V-ing to V-ing｜I prefer reading to watching TV.｜偏好某活動。
+239｜prefer to V rather than V｜I prefer to walk rather than drive.｜寧願……而不……。
+240｜would rather V than V｜I'd rather stay home than go out.｜寧願……。
+【第十單元｜分詞與分詞構句｜241–265】
+241｜V-ing形容詞｜The movie is exciting.｜令人興奮。
+242｜p.p.形容詞｜I'm excited about the movie.｜感到興奮。
+243｜interesting／interested｜The book is interesting; I'm interested.｜事物／人的感受。
+244｜boring／bored｜The class is boring; I'm bored.｜令人無聊／感到無聊。
+245｜surprising／surprised｜The news is surprising; I'm surprised.｜令人驚訝／感到驚訝。
+246｜現在分詞修飾名詞｜The crying baby needs help.｜主動或進行。
+247｜過去分詞修飾名詞｜The broken window was repaired.｜被動或完成。
+248｜名詞＋V-ing片語｜The girl standing there is my sister.｜主動後位修飾。
+249｜名詞＋p.p.片語｜The book written by her is popular.｜被動後位修飾。
+250｜see＋O＋原形V｜I saw him cross the street.｜看見完整動作。
+251｜see＋O＋V-ing｜I saw him crossing the street.｜看見動作進行。
+252｜hear＋O＋原形V｜I heard her sing.｜聽見動作。
+253｜hear＋O＋V-ing｜I heard her singing.｜聽見正在唱。
+254｜分詞構句V-ing｜Walking home, I met Tom.｜主動分詞構句。
+255｜分詞構句p.p.｜Written in English, the letter was hard to read.｜被動分詞構句。
+256｜Having＋p.p.｜Having finished homework, I went out.｜先完成再發生。
+257｜Having been＋p.p.｜Having been warned, he stayed away.｜先前被動。
+258｜Not＋V-ing｜Not knowing the answer, I stayed silent.｜否定分詞構句。
+259｜Not having＋p.p.｜Not having studied, he failed.｜否定完成分詞。
+260｜with＋O＋V-ing｜She sat with tears running down her face.｜伴隨主動。
+261｜with＋O＋p.p.｜He slept with the window closed.｜伴隨被動。
+262｜with＋O＋形容詞｜She stood with her eyes wide open.｜伴隨狀態。
+263｜獨立分詞構句｜Weather permitting, we'll go hiking.｜有獨立邏輯主詞。
+264｜Generally speaking｜Generally speaking, exercise is beneficial.｜一般而言。
+265｜Judging from｜Judging from his face, he is tired.｜從……判斷。
+【第十一單元｜關係代名詞｜266–290】
+266｜人＋who＋V｜The girl who sings is my friend.｜主格關代。
+267｜人＋whom＋S＋V｜The man whom I met is kind.｜受格關代。
+268｜物＋which＋V｜The book which won the prize is famous.｜物的主格關代。
+269｜物＋which＋S＋V｜The book which I bought is useful.｜物的受格關代。
+270｜人／物＋that｜The song that she likes is popular.｜限制用法。
+271｜whose＋名詞｜The boy whose father is a doctor is here.｜所有格關代。
+272｜關代作受詞可省略｜The book I bought is useful.｜受格省略。
+273｜介系詞＋whom｜The person to whom I spoke was polite.｜正式用法。
+274｜介系詞＋which｜The topic about which we talked was important.｜正式用法。
+275｜逗號＋who｜My sister, who lives in Taipei, is a nurse.｜非限定補充。
+276｜逗號＋which｜He missed the train, which upset him.｜補充整件事。
+277｜what＝the thing(s) that｜What you said is true.｜融合關代。
+278｜whatever｜Take whatever you need.｜任何……的東西。
+279｜whoever｜Whoever arrives first wins.｜任何……的人。
+280｜whichever｜Choose whichever you prefer.｜無論哪個。
+281｜all that｜All that matters is effort.｜所有重要的事。
+282｜the only＋名詞＋that｜This is the only book that I need.｜常用that。
+283｜最高級＋that｜It's the best movie that I've seen.｜常用that。
+284｜序數詞＋that｜This is the first book that I read.｜常用that。
+285｜先行詞含人與物＋that｜The people and things that I remember matter.｜常用that。
+286｜those who｜Those who work hard may improve.｜那些……的人。
+287｜one who｜He is one who never gives up.｜一個……的人。
+288｜such...as｜Such books as you recommended are useful.｜像……那樣的。
+289｜the same...as｜I bought the same bag as you did.｜同類比較。
+290｜as引導非限定關係子句｜As we know, health matters.｜正如我們所知。
+【第十二單元｜關係副詞｜291–305】
+291｜地點＋where｜This is the school where I studied.｜在該地。
+292｜時間＋when｜I remember the day when we met.｜在那時。
+293｜原因＋why｜That's the reason why I left.｜原因。
+294｜where＝in／at which｜The house where I live is old.｜地點關係。
+295｜when＝on／in／at which｜The day when we met was special.｜時間關係。
+296｜why＝for which｜The reason why he left is unclear.｜原因關係。
+297｜the way＋that｜I like the way that she teaches.｜方式。
+298｜the way＋in which｜I like the way in which she teaches.｜正式方式。
+299｜the way＋子句｜I like the way she teaches.｜省略關係詞。
+300｜the place where｜This is the place where we met.｜地點修飾。
+301｜the time when｜I miss the time when we were young.｜時間修飾。
+302｜the reason why｜Tell me the reason why you're late.｜原因修飾。
+303｜wherever｜Sit wherever you like.｜任何地方。
+304｜whenever｜Call me whenever you need help.｜任何時候。
+305｜however＋形容詞／副詞｜However hard it rains, we'll stay inside.｜無論多麼……。
+【第十三單元｜名詞子句｜306–325】
+306｜that＋完整子句作主詞｜That he passed surprised us.｜that名詞子句。
+307｜that＋子句作受詞｜I believe that she is honest.｜受詞子句。
+308｜whether＋子句｜Whether he will come is uncertain.｜是否。
+309｜if＋子句作受詞｜I don't know if he agrees.｜是否。
+310｜疑問詞＋S＋V｜I know where he lives.｜間接問句用直述語序。
+311｜what＋S＋V｜I know what she wants.｜她想要什麼。
+312｜who＋V｜I wonder who called.｜誰打電話。
+313｜why＋S＋V｜Tell me why you left.｜為何離開。
+314｜how＋S＋V｜I know how he solved it.｜如何解決。
+315｜when＋S＋V｜I don't know when she arrived.｜何時抵達。
+316｜where＋S＋V｜Do you know where he went?｜去了哪裡。
+317｜whether...or not｜I wonder whether he will come or not.｜是否。
+318｜whether...or...｜Whether we win or lose, we'll learn.｜無論……或……。
+319｜the fact that＋子句｜The fact that he lied upset me.｜同位語子句。
+320｜the idea that＋子句｜I support the idea that everyone can learn.｜說明想法內容。
+321｜the news that＋子句｜The news that she won surprised us.｜說明消息內容。
+322｜the question whether＋子句｜The question whether we should leave remains.｜是否的問題。
+323｜It＋be＋形容詞＋that｜It is clear that she is right.｜形式主詞。
+324｜It＋be＋名詞＋that｜It is a pity that he missed it.｜形式主詞。
+325｜What＋子句＋be＋補語｜What matters is your effort.｜真正重要的是……。
+【第十四單元｜副詞子句｜326–350】
+326｜when＋子句｜Call me when you arrive.｜當……時。
+327｜while＋子句｜I read while she cooked.｜同時進行。
+328｜as＋子句｜As I grew older, I understood more.｜隨著。
+329｜before＋子句｜Wash your hands before you eat.｜在……之前。
+330｜after＋子句｜Rest after you finish.｜在……之後。
+331｜until＋子句｜Wait until I return.｜直到……。
+332｜as soon as＋子句｜Call me as soon as you arrive.｜一……就……。
+333｜once＋子句｜Once you start, keep going.｜一旦。
+334｜since＋子句｜I've known her since I was young.｜自從。
+335｜because＋子句｜I stayed home because I was sick.｜因為。
+336｜since＋原因子句｜Since it's late, let's leave.｜既然。
+337｜as＋原因子句｜As it was raining, we stayed in.｜由於。
+338｜so that＋子句｜Speak clearly so that everyone can hear.｜為了讓……。
+339｜in order that＋子句｜He saved money in order that he could travel.｜為了。
+340｜so＋形容詞＋that｜He was so tired that he fell asleep.｜如此……以至於。
+341｜such＋名詞片語＋that｜It was such a good book that I read it twice.｜如此……以至於。
+342｜although＋子句｜Although it rained, we went out.｜雖然。
+343｜though＋子句｜Though tired, she kept working.｜儘管。
+344｜even though＋子句｜Even though he was sick, he came.｜即使事實如此。
+345｜even if＋子句｜Even if it rains, we'll go.｜即使假設如此。
+346｜unless＋子句｜You won't improve unless you practice.｜除非。
+347｜if＋子句｜If you study, you'll improve.｜如果。
+348｜as long as＋子句｜You can join as long as you follow the rules.｜只要。
+349｜provided that＋子句｜You may leave provided that you finish.｜條件是。
+350｜in case＋子句｜Take an umbrella in case it rains.｜以防萬一。
+【第十五單元｜假設語氣｜351–370】
+351｜If＋現在式，will＋V｜If it rains, I'll stay home.｜真實可能條件。
+352｜If＋過去式，would＋V｜If I had time, I would travel.｜與現在事實相反。
+353｜If＋had＋p.p.，would have＋p.p.｜If I had studied, I would have passed.｜與過去事實相反。
+354｜If＋過去式，could＋V｜If I knew the answer, I could help.｜假設能力。
+355｜If＋had＋p.p.，could have＋p.p.｜If I had left earlier, I could have caught the train.｜過去未實現的可能。
+356｜If I were you｜If I were you, I'd apologize.｜假如我是你。
+357｜wish＋過去式｜I wish I knew the answer.｜希望現在不同。
+358｜wish＋had＋p.p.｜I wish I had studied harder.｜希望過去不同。
+359｜wish＋would＋V｜I wish it would stop raining.｜希望情況改變。
+360｜as if＋過去式｜He talks as if he knew everything.｜彷彿知道一切。
+361｜as if＋had＋p.p.｜She looked as if she had seen a ghost.｜彷彿曾經。
+362｜It's time＋S＋過去式｜It's time we went home.｜早該做。
+363｜would rather＋S＋過去式｜I'd rather you stayed here.｜寧願某人現在／未來如此。
+364｜would rather＋S＋had＋p.p.｜I'd rather you had told me earlier.｜寧願過去曾如此。
+365｜suggest that＋S＋原形V｜I suggest that he rest.｜建議性假設。
+366｜demand that＋S＋原形V｜They demanded that he leave.｜要求。
+367｜insist that＋S＋原形V｜She insisted that he apologize.｜堅持要求。
+368｜It is essential that＋S＋原形V｜It is essential that he be present.｜必要。
+369｜Were＋S＋to V｜Were I to win, I'd celebrate.｜省略if倒裝。
+370｜Had＋S＋p.p.｜Had I known, I would have helped.｜過去假設倒裝。
+【第十六單元｜倒裝句｜371–385】
+371｜Never＋助動詞＋S＋V｜Never have I seen such a view.｜否定副詞倒裝。
+372｜Rarely＋助動詞＋S＋V｜Rarely does he complain.｜很少。
+373｜Seldom＋助動詞＋S＋V｜Seldom do we see snow here.｜很少。
+374｜Hardly＋had＋S＋p.p.＋when｜Hardly had I arrived when it rained.｜一……就……。
+375｜No sooner＋had＋S＋p.p.＋than｜No sooner had I sat down than the phone rang.｜一……就……。
+376｜Not until＋時間＋助動詞＋S＋V｜Not until midnight did he finish.｜直到……才。
+377｜Only then＋助動詞＋S＋V｜Only then did I understand.｜直到那時才。
+378｜Only by＋V-ing＋助動詞＋S＋V｜Only by practicing can you improve.｜唯有透過。
+379｜Not only＋助動詞＋S＋V｜Not only did she sing, but she also danced.｜不但……而且。
+380｜So＋形容詞＋be＋S＋that｜So difficult was the test that many failed.｜強調程度。
+381｜Such＋be＋S＋that｜Such was his courage that everyone admired him.｜強調特質。
+382｜Here＋comes＋S｜Here comes the bus.｜主詞為名詞時的倒裝。
+383｜There＋goes＋S｜There goes the train.｜主詞為名詞時的倒裝。
+384｜地點副詞＋V＋S｜On the wall hangs a picture.｜地點前置倒裝。
+385｜So＋助動詞＋S｜I like music, and so does she.｜某人也是。
+【第十七單元｜學測高頻特殊句型｜386–400】
+386｜Neither＋助動詞＋S｜I don't like it, and neither does she.｜某人也不。
+387｜It is／was...that...｜It was Tom that broke the window.｜強調句。
+388｜not...until...｜I didn't leave until midnight.｜直到……才。
+389｜It was not until...that...｜It was not until midnight that I left.｜強調時間。
+390｜not only...but also...｜She is not only smart but also kind.｜不但而且。
+391｜either...or...｜Either you or I am wrong.｜不是……就是……。
+392｜neither...nor...｜Neither Tom nor his friends are ready.｜兩者皆非。
+393｜both...and...｜Both Tom and Mary are here.｜兩者都。
+394｜whether...or...｜Whether you agree or not, I'll go.｜不論是否。
+395｜rather than｜I walked rather than drove.｜而不是。
+396｜no matter＋疑問詞｜No matter what happens, keep trying.｜無論。
+397｜the＋比較級，the＋比較級｜The more you read, the faster you learn.｜越……越……。
+398｜There is no＋V-ing｜There is no denying the importance of sleep.｜無法否認。
+399｜It takes＋人＋時間＋to V｜It takes me an hour to get to school.｜花某人多少時間。
+400｜S＋find／think／make＋it＋形容詞＋to V｜I find it useful to review my mistakes.｜形式受詞與真正受詞。
+</script>
+
+<script type="text/plain" id="d-co">
+【第一類｜表示方式與狀態｜001–039】
+001｜in a way｜在某種程度上｜in the way＝擋路；妨礙
+002｜side by side｜肩並肩｜one by one＝逐一
+003｜heart and soul｜全心全意｜by heart＝憑記憶
+004｜step by step｜逐步地｜by step＝不作為「逐步地」的標準搭配
+005｜word for word｜逐字地｜in one's own words＝用自己的話
+006｜at least｜至少｜at most＝至多
+007｜at length｜詳細地；終於｜at last＝終於
+008｜at all costs｜不惜任何代價｜at the cost of＝以……為代價
+009｜at the cost of｜以……為代價｜at a cost of＝花費……金額
+010｜in order｜依序；整齊｜in order to＝為了
+011｜in public｜公開地｜in private＝私下地
+012｜on one's own｜獨自地；靠自己｜of one's own＝屬於自己的
+013｜in person｜親自｜in private＝私下
+014｜in any case｜無論如何｜in case＝以防；萬一
+015｜at random｜隨機地｜on purpose＝故意地
+016｜at any rate｜無論如何｜at any cost＝不惜任何代價
+017｜on a large scale｜大規模地｜on a small scale＝小規模地
+018｜on a small scale｜小規模地｜on a large scale＝大規模地
+019｜along with｜連同；與……一起｜together with＝和……一起
+020｜one after another｜一個接一個｜one another＝彼此
+021｜one another｜彼此｜one after another＝接連
+022｜by accident｜偶然地｜by mistake＝弄錯
+023｜by chance｜碰巧｜on purpose＝故意
+024｜by oneself｜獨自地｜for oneself＝為自己；親自
+025｜on purpose｜故意地｜by accident＝意外
+026｜on condition that｜在……條件下｜in case＝以防
+027｜in detail｜詳細地｜in general＝大致上
+028｜in a hurry｜匆忙地｜in time＝及時
+029｜in the light of｜鑑於；根據｜in spite of＝儘管
+030｜in line｜排成一行；排隊｜in line with＝符合
+031｜in line with｜符合；與……一致｜in line＝排隊
+032｜by hand｜手工；用手｜on hand＝在手邊；現有
+033｜by means of｜藉由｜by no means＝絕不
+034｜by no means｜絕不｜by all means＝當然；務必
+035｜by mistake｜錯誤地｜by chance＝碰巧
+036｜by turns｜輪流地｜in turn＝依序；反過來
+037｜by all means｜當然；務必｜by no means＝絕不
+038｜by the way｜順便一提｜by way of＝經由
+039｜by way of｜經由；透過｜by the way＝順便說
+【第二類｜否定與限制｜040–049】
+040｜at no time｜絕不；從未｜at any time＝隨時
+041｜anything but｜絕不是｜nothing but＝只有
+042｜no more｜不再；沒有更多｜no more than＝僅僅
+043｜no longer｜不再｜no more than＝僅僅
+044｜not on any account｜絕不｜on account of＝因為
+045｜in no case｜絕不｜in case＝以防
+046｜in no way｜絕不｜in a way＝某種程度上
+047｜in vain｜徒勞地｜in advance＝事先
+048｜in the least｜絲毫；一點點｜at least＝至少
+049｜far from｜遠非；遠離｜apart from＝除了
+【第三類｜數量與程度｜050–066】
+050｜a variety of｜各式各樣的｜the variety of＝……的多樣性
+051｜a series of｜一系列｜a pair of＝一對
+052｜a great deal of｜大量的（不可數）｜a great many＝大量可數
+053｜a lot of｜大量的｜a lot＝很多（副詞用法）
+054｜a number of｜許多（可數複數）｜the number of＝……的數量
+055｜a few｜一些（可數複數）｜few＝幾乎沒有
+056｜a little｜一些（不可數）｜little＝幾乎沒有
+057｜a great many｜許多（可數複數）｜a great deal of＝大量不可數
+058｜at most｜至多｜at least＝至少
+059｜lots of｜許多｜a lot＝很多（不直接修飾名詞）
+060｜quite a few｜相當多（可數）｜very few＝非常少
+061｜quite a little｜相當多（不可數）｜very little＝非常少
+062｜many a｜許多（後接單數可數名詞）｜many＝許多；接複數名詞
+063｜more and more｜越來越多；越來越……｜the more...the more＝越……越……
+064｜more or less｜或多或少｜more than＝超過
+065｜no more than｜僅僅；不超過｜not more than＝至多
+066｜hundreds of｜數以百計的｜two hundred＝兩百
+【第四類｜原因與結果｜067–081】
+067｜because of｜因為（＋名詞）｜because＝因為＋子句
+068｜due to｜由於（＋名詞）｜now that＝既然＋子句
+069｜by reason of｜由於｜for a reason＝有原因
+070｜as a result of｜由於……的結果｜as a result＝因此
+071｜by virtue of｜憑藉；由於｜in spite of＝儘管
+072｜now that｜既然（＋子句）｜due to＝由於＋名詞
+073｜attribute A to B｜將A歸因於B｜contribute to＝促成
+074｜account for｜解釋；占比｜account of＝不是「解釋」的標準動詞搭配
+075｜owing to｜由於｜owing＝尚欠的
+076｜thanks to｜多虧｜thanks for＝感謝某事
+077｜on the grounds of｜基於……理由｜on the ground＝在地面上
+078｜on account of｜由於｜take into account＝納入考量
+079｜in consequence of｜由於｜in consequence＝因此
+080｜aim at｜以……為目標（＋名詞或V-ing）｜aim to＝打算＋原形動詞
+081｜lead to｜導致（＋名詞或V-ing）｜lead someone to V＝促使某人做
+【第五類｜動詞＋介系詞｜082–141】
+082｜depend on｜依賴；取決於｜depend upon＝同義，較正式
+083｜rely on｜依靠｜rely upon＝同義
+084｜count on｜指望｜count down＝倒數
+085｜insist on｜堅持｜insist that＝堅稱；堅持要求
+086｜focus on｜專注於｜focus in on＝將注意力集中於
+087｜concentrate on｜集中注意力於｜contribute to＝促成
+088｜work on｜致力於｜work out＝解決；鍛鍊
+089｜act on｜依照……行動｜act as＝擔任
+090｜agree on｜對……達成共識｜agree with＝同意人或觀點
+091｜agree with｜同意某人；與……一致｜agree to＝同意提議
+092｜agree to｜同意提議或安排｜agree on＝就議題達成共識
+093｜believe in｜相信；信任｜believe＝相信某事為真
+094｜belong to｜屬於｜belong with＝適合與……放在一起
+095｜listen to｜聆聽｜hear＝聽見
+096｜refer to｜提及；參考｜prefer to＝比較喜歡；寧願
+097｜respond to｜回應｜respond with＝以……作為回應
+098｜react to｜對……作出反應｜react against＝反抗
+099｜object to｜反對（＋V-ing）｜object that＝提出反對意見的子句用法
+100｜contribute to｜促成；貢獻｜attribute to＝歸因於
+101｜devote oneself to｜致力於（＋V-ing）｜decide to＝決定＋原形動詞
+102｜adapt to｜適應｜adopt＝採用
+103｜adjust to｜適應；調整以配合｜adjust＝調整
+104｜get used to｜習慣於（＋V-ing）｜used to V＝過去常常
+105｜look forward to｜期待（＋V-ing）｜expect to＝期待＋原形動詞
+106｜pay attention to｜注意｜draw attention to＝引起對……的注意
+107｜stick to｜堅持｜stick with＝繼續支持；不放棄
+108｜turn to｜求助於；轉向｜turn into＝變成
+109｜apply to｜適用於；向……申請｜apply for＝申請職位或項目
+110｜apply for｜申請｜apply to＝向……申請
+111｜search for｜尋找｜search＝搜查某處
+112｜look for｜尋找｜look after＝照顧
+113｜wait for｜等待｜wait on＝服侍
+114｜prepare for｜為……準備｜prepare to V＝準備做
+115｜care for｜照顧；喜愛｜care about＝在乎
+116｜ask for｜要求；請求｜ask about＝詢問某事
+117｜hope for｜期盼｜hope to V＝希望做
+118｜stand for｜代表｜stand by＝支持；待命
+119｜account for｜解釋；占比｜account of＝不是此義的標準搭配
+120｜suffer from｜遭受；患有｜suffer＝承受痛苦或損失
+121｜recover from｜從……恢復｜recover＝找回；恢復
+122｜prevent A from V-ing｜阻止A做某事｜protect A from＝保護
+123｜protect A from｜保護A免於……｜prevent A from＝阻止
+124｜borrow A from B｜向B借A｜lend A to B＝借A給B
+125｜learn from｜向……學習｜learn about＝了解
+126｜benefit from｜從……受益｜benefit＝使……受益
+127｜result from｜起因於｜result in＝導致
+128｜escape from｜逃離｜escape V-ing＝逃避做某事
+129｜differ from｜與……不同｜differ in＝在某方面不同
+130｜separate A from B｜將A與B分開｜divide A into B＝分成
+131｜compare A with B｜比較A與B｜compare A to B＝比較；比喻
+132｜compare A to B｜將A比作B；比較｜compare A with B＝比較
+133｜deal with｜處理｜deal in＝經營某種商品
+134｜cope with｜應付｜cope without＝沒有……也能應付
+135｜communicate with｜與……溝通｜communicate to＝向……傳達
+136｜cooperate with｜與……合作｜compete with＝與……競爭
+137｜compete with｜與……競爭｜compete for＝爭取某物
+138｜interfere with｜干擾｜interfere in＝干涉某事
+139｜provide A with B｜提供A某物B｜provide B for A＝為A提供B
+140｜supply A with B｜供應A某物B｜supply B to A＝供應B給A
+141｜associate A with B｜將A與B聯想在一起｜be associated with＝與……有關
+【第六類｜動詞片語｜142–201】
+142｜give up｜放棄｜give in＝屈服
+143｜give in｜屈服｜give out＝分發；耗盡
+144｜give away｜贈送；洩漏｜give off＝散發
+145｜give out｜分發；耗盡｜give away＝贈送
+146｜give off｜散發｜give out＝發出；耗盡
+147｜put off｜延後｜put out＝撲滅
+148｜put on｜穿上；增加｜put off＝脫下（衣物的部分語境）；延後
+149｜put out｜撲滅｜put off＝延後
+150｜put up with｜忍受｜put up＝張貼；搭建
+151｜put forward｜提出｜put aside＝擱置
+152｜put aside｜擱置；存下｜set aside＝保留；擱置
+153｜put away｜收好｜put aside＝留出；擱置
+154｜take off｜起飛；脫下｜take over＝接管
+155｜take over｜接管｜take up＝開始從事
+156｜take up｜開始從事；占據｜take on＝承擔
+157｜take after｜長得像（某位親人）｜look after＝照顧
+158｜take in｜吸收；理解；欺騙｜take on＝承擔
+159｜take on｜承擔；呈現｜take over＝接管
+160｜take apart｜拆開｜take part in＝參加
+161｜take down｜記下；拆除｜take off＝脫下
+162｜turn on｜打開｜turn off＝關閉
+163｜turn off｜關閉｜turn down＝調小；拒絕
+164｜turn up｜出現；調大｜turn down＝拒絕；調小
+165｜turn down｜拒絕；調小｜turn up＝出現
+166｜turn out｜結果是｜turn into＝變成
+167｜turn into｜變成｜turn out＝結果是
+168｜turn around｜好轉；轉身｜turn over＝翻轉；移交
+169｜break down｜故障；崩潰；分解｜break out＝爆發
+170｜break out｜爆發｜break into＝闖入
+171｜break into｜闖入｜break out of＝逃出
+172｜break up｜分手；解散｜break down＝崩潰
+173｜break through｜突破｜break into＝闖入
+174｜bring up｜提出；養育｜bring about＝造成
+175｜bring about｜造成；帶來｜bring out＝展現
+176｜bring out｜展現；推出｜bring back＝帶回
+177｜bring back｜帶回；喚起｜bring up＝提出
+178｜bring in｜引進；賺取｜bring out＝推出
+179｜carry out｜執行｜carry on＝繼續
+180｜carry on｜繼續｜carry out＝執行
+181｜carry through｜完成；使度過難關｜go through＝經歷
+182｜come across｜偶然遇見｜come up with＝想出
+183｜come up with｜想出｜come up＝出現；被提出
+184｜come about｜發生｜come across＝偶遇
+185｜come true｜實現｜come up＝出現
+186｜come to｜總計；恢復知覺｜come from＝來自
+187｜come down with｜染上疾病｜come down to＝歸結為
+188｜get along with｜與……相處｜get away with＝逃避懲罰
+189｜get over｜克服｜get through＝度過；完成
+190｜get through｜完成；度過；接通｜get over＝克服
+191｜get rid of｜擺脫｜get away with＝做壞事未受罰
+192｜get away with｜做壞事而未受罰｜get away from＝離開；遠離
+193｜get by｜勉強應付｜get ahead＝取得進展
+194｜get ahead｜取得進展；領先｜get by＝勉強應付
+195｜go through｜經歷；仔細檢查｜go over＝複習
+196｜go over｜複習；檢查｜go through＝經歷；檢查
+197｜go on｜繼續；發生｜go off＝響起；爆炸
+198｜go off｜響起；爆炸；變質｜go on＝繼續
+199｜go against｜違反；反對｜go along with＝同意；配合
+200｜go with｜搭配；伴隨｜go without＝沒有……也行
+201｜go without｜沒有……也能過｜go with＝搭配
+【第七類｜更多高頻動詞片語｜202–261】
+202｜look after｜照顧｜look for＝尋找
+203｜look up｜查閱；好轉｜look up to＝尊敬
+204｜look up to｜尊敬｜look down on＝輕視
+205｜look down on｜輕視｜look up to＝尊敬
+206｜look into｜調查｜look through＝瀏覽
+207｜look out for｜留意｜look forward to＝期待
+208｜look back on｜回顧｜look ahead＝展望
+209｜look through｜瀏覽；仔細檢查｜look into＝調查
+210｜look around｜四處看看｜look ahead＝展望
+211｜look ahead｜展望未來｜look back on＝回顧
+212｜make up｜編造；組成；和好｜make up for＝彌補
+213｜make up for｜彌補｜make out＝辨認
+214｜make out｜辨認；理解｜make up＝編造
+215｜make for｜朝……前進；促成｜make out＝辨認
+216｜make do with｜將就使用｜make use of＝利用
+217｜make use of｜利用｜make the most of＝充分利用
+218｜make the most of｜充分利用｜make do with＝將就
+219｜make sense｜有道理｜make sense of＝理解
+220｜make sense of｜理解｜make sense＝有道理
+221｜set up｜建立｜set off＝出發；引發
+222｜set off｜出發；引發｜set out＝出發；著手
+223｜set out｜出發；著手｜set aside＝留出
+224｜set aside｜留出；擱置｜set back＝延誤
+225｜set about｜著手（＋V-ing）｜set out to V＝著手做
+226｜set back｜延誤；阻礙｜set aside＝擱置
+227｜set down｜寫下；放下｜take down＝記下；拆除
+228｜run out of｜用完｜run out＝耗盡（不直接接受詞）
+229｜run into｜偶遇；遭遇｜run away＝逃跑
+230｜run across｜偶然遇見｜run over＝輾過
+231｜run away｜逃跑｜run out of＝用完
+232｜run over｜輾過；快速複習｜run through＝快速瀏覽
+233｜run through｜快速瀏覽；排練｜go through＝經歷；仔細檢查
+234｜hold on｜等一下；堅持｜hold back＝抑制
+235｜hold back｜阻止；抑制｜hold up＝耽擱
+236｜hold up｜耽擱；支撐｜hold on＝稍等
+237｜hold on to｜保留；緊握｜hold back＝阻止
+238｜keep on｜繼續｜keep up＝維持
+239｜keep up with｜跟上｜catch up with＝追上
+240｜keep away from｜遠離｜stay away from＝避開
+241｜keep track of｜追蹤｜lose track of＝失去掌握
+242｜keep in touch with｜保持聯絡｜get in touch with＝取得聯絡
+243｜keep an eye on｜留意；照看｜keep an eye out for＝留心尋找
+244｜keep up｜維持｜keep on＝繼續做
+245｜pick up｜撿起；學會；接送｜pick out＝挑選
+246｜pick out｜挑選；辨認｜pick up＝撿起
+247｜pick on｜欺負；找碴｜pick out＝挑選
+248｜pick at｜挑剔地吃；不停撥弄｜pick up＝撿起
+249｜point out｜指出｜point to＝指向
+250｜point to｜指向；顯示｜point out＝指出
+251｜find out｜查明｜figure out＝想通
+252｜figure out｜弄懂；想出｜find out＝查明
+253｜sort out｜整理；解決｜work out＝解決；算出
+254｜work out｜解決；鍛鍊；結果成功｜work on＝致力於
+255｜check out｜查看；結帳離開｜check in＝報到
+256｜check in｜報到；入住｜check out＝退房
+257｜fill in｜填寫｜fill out＝填妥表格
+258｜fill out｜填妥表格｜fill in＝填入
+259｜hand in｜繳交｜hand out＝分發
+260｜hand out｜分發｜hand over＝移交
+261｜hand over｜移交｜hand in＝繳交
+【第八類｜形容詞＋介系詞｜262–321】
+262｜be afraid of｜害怕｜be afraid to V＝不敢做
+263｜be aware of｜意識到｜be unaware of＝未察覺
+264｜be capable of｜有能力（＋V-ing）｜be able to＝能夠＋V
+265｜be proud of｜以……為榮｜take pride in＝以……為榮
+266｜be fond of｜喜愛｜be afraid of＝害怕
+267｜be tired of｜厭倦｜be tired from＝因……疲倦
+268｜be full of｜充滿｜be filled with＝充滿
+269｜be short of｜缺少｜be short for＝是……的縮寫
+270｜be worthy of｜值得｜be worth V-ing＝值得做
+271｜be ashamed of｜對……感到羞愧｜be embarrassed about＝尷尬
+272｜be responsible for｜對……負責｜be responsible to＝向……負責
+273｜be famous for｜因……聞名｜be famous as＝以某身分聞名
+274｜be known for｜以……著稱｜be known as＝被稱為
+275｜be suitable for｜適合｜be suitable to＝對……適宜（較少見）
+276｜be ready for｜準備好｜be ready to V＝準備好做
+277｜be eager for｜渴望｜be eager to V＝渴望做
+278｜be grateful for｜感謝（某事）｜be grateful to＝感謝某人
+279｜be sorry for｜為……感到抱歉｜be sorry about＝對某事感到抱歉
+280｜be anxious about｜對……焦慮｜be eager to＝渴望做
+281｜be worried about｜擔心｜be concerned about＝關心；擔憂
+282｜be concerned about｜關心；擔憂｜be concerned with＝涉及
+283｜be curious about｜對……好奇｜be interested in＝感興趣
+284｜be excited about｜對……興奮｜be excited by＝因……而興奮
+285｜be serious about｜認真看待｜be serious with＝對某人嚴肅（較少見）
+286｜be particular about｜對……挑剔｜be interested in＝感興趣
+287｜be enthusiastic about｜對……熱衷｜be eager for＝渴望
+288｜be interested in｜對……感興趣｜be interesting to＝對……而言有趣
+289｜be involved in｜參與；涉及｜be involved with＝與……有牽連
+290｜be engaged in｜從事｜be engaged to＝與……訂婚
+291｜be absorbed in｜專注於｜be interested in＝感興趣
+292｜be rich in｜富含｜be poor in＝缺乏
+293｜be lacking in｜缺乏｜be rich in＝富含
+294｜be experienced in｜在……方面有經驗｜experience＝經歷
+295｜be successful in｜在……方面成功｜succeed in＝成功做到
+296｜be different from｜與……不同｜be similar to＝相似
+297｜be absent from｜缺席｜be present at＝出席
+298｜be free from｜免於｜be free to V＝可以自由做
+299｜be far from｜遠離；遠非｜be close to＝接近
+300｜be independent of｜不依賴｜be dependent on＝依賴
+301｜be similar to｜與……相似｜be different from＝不同
+302｜be equal to｜等於；勝任｜be equal in＝在某方面相等
+303｜be superior to｜優於｜be inferior to＝劣於
+304｜be inferior to｜劣於｜be superior to＝優於
+305｜be related to｜與……有關｜be relative to＝相對於
+306｜be accustomed to｜習慣於（＋V-ing）｜be used to V＝被用來做
+307｜be opposed to｜反對（＋V-ing）｜be opposite to＝與……相反
+308｜be addicted to｜沉迷於（＋V-ing）｜be devoted to＝致力於
+309｜be devoted to｜致力於（＋V-ing）｜devote oneself to＝致力於
+310｜be allergic to｜對……過敏｜be sensitive to＝敏感
+311｜be familiar with｜熟悉（某事）｜be familiar to＝為某人所熟悉
+312｜be satisfied with｜對……滿意｜be satisfied by＝因……而滿意
+313｜be pleased with｜對……滿意｜be pleased to V＝樂意做
+314｜be disappointed with｜對……失望｜be disappointed in＝對某人或某事失望
+315｜be associated with｜與……相關｜associate A with B＝聯想
+316｜be crowded with｜擠滿｜be filled with＝充滿
+317｜be equipped with｜配備｜be equipped for＝為……做好裝備
+318｜be filled with｜充滿｜be full of＝充滿
+319｜be impressed by｜對……印象深刻｜be impressed with＝對……印象深刻
+320｜be shocked by｜對……震驚｜be surprised at＝驚訝
+321｜be surprised at｜對……感到驚訝｜be surprised by＝因……而驚訝
+【第九類｜名詞＋介系詞｜322–371】
+322｜access to｜使用……的機會或權利｜approach to＝方法
+323｜approach to｜……的方法｜access to＝使用機會
+324｜solution to｜……的解決方法｜answer to＝答案
+325｜key to｜……的關鍵｜key for＝用於……的鑰匙
+326｜answer to｜……的答案｜response to＝回應
+327｜response to｜對……的回應｜reaction to＝反應
+328｜reaction to｜對……的反應｜response to＝回應
+329｜attitude toward｜對……的態度｜approach to＝方法
+330｜reason for｜……的原因｜cause of＝原因
+331｜cause of｜……的原因｜effect on＝影響
+332｜effect on｜對……的影響｜effect of＝……造成的效果
+333｜impact on｜對……的影響｜impact of＝……的影響
+334｜influence on｜對……的影響｜influence over＝對……的影響力
+335｜advantage of｜……的優點｜advantage over＝相對於……的優勢
+336｜disadvantage of｜……的缺點｜disadvantage to＝對……的不利
+337｜benefit of｜……的益處｜benefit from＝受益於
+338｜risk of｜……的風險｜at risk of＝有……風險
+339｜chance of｜……的可能性｜chance to V＝做某事的機會
+340｜possibility of｜……的可能性｜possibility that＝……的可能性＋子句
+341｜lack of｜缺乏｜lack＝缺乏（動詞）
+342｜shortage of｜短缺｜lack of＝缺乏
+343｜demand for｜對……的需求｜demand that＝要求＋子句
+344｜need for｜對……的需要｜need to V＝需要做
+345｜desire for｜對……的渴望｜desire to V＝渴望做
+346｜respect for｜對……的尊重｜respect to＝不是此義的標準名詞搭配
+347｜concern for｜對……的關心｜concern about＝擔憂
+348｜interest in｜對……的興趣｜interest on＝利息（如存款利息）
+349｜increase in｜……的增加｜increase by＝增加了多少
+350｜decrease in｜……的減少｜decrease by＝減少了多少
+351｜rise in｜……的上升｜rise by＝上升了多少
+352｜drop in｜……的下降｜drop by＝下降了多少；順道拜訪
+353｜change in｜……的改變｜change into＝變成
+354｜difference between｜……之間的差異｜difference in＝在某方面的差異
+355｜relationship between｜……之間的關係｜relationship with＝與某人的關係
+356｜connection between｜……之間的連結｜connection with＝與……的關聯
+357｜comparison between｜……之間的比較｜comparison with＝與……比較
+358｜balance between｜……之間的平衡｜balance of＝……的平衡或比例
+359｜combination of｜……的組合｜combine A with B＝結合
+360｜variety of｜……的多樣性｜a variety of＝各種各樣
+361｜amount of｜……的數量（不可數）｜number of＝可數數量
+362｜number of｜……的數量（可數）｜amount of＝不可數數量
+363｜quality of｜……的品質｜quantity of＝數量
+364｜quantity of｜……的數量｜quality of＝品質
+365｜source of｜……的來源｜resource＝資源
+366｜result of｜……的結果｜result in＝導致
+367｜part of｜……的一部分｜a part of＝其中一部分
+368｜member of｜……的成員｜membership in＝會員身分
+369｜example of｜……的例子｜example for＝供……參考的例子
+370｜evidence of｜……的證據｜evidence for＝支持……的證據
+371｜proof of｜……的證明｜proof that＝證明……的證據＋子句
+【第十類｜重要動詞句型｜372–431】
+372｜avoid V-ing｜避免做某事｜decide to V＝決定做
+373｜enjoy V-ing｜享受做某事｜want to V＝想做
+374｜finish V-ing｜完成做某事｜manage to V＝設法完成
+375｜practice V-ing｜練習做某事｜plan to V＝計畫做
+376｜consider V-ing｜考慮做某事｜decide to V＝決定做
+377｜suggest V-ing｜建議做某事｜advise someone to V＝建議某人做
+378｜recommend V-ing｜建議做某事｜recommend that＋子句＝建議……
+379｜admit V-ing｜承認做過某事｜deny V-ing＝否認做過
+380｜deny V-ing｜否認做過某事｜refuse to V＝拒絕做
+381｜mind V-ing｜介意做某事｜mind if＋子句＝介意是否……
+382｜miss V-ing｜錯過做某事｜miss to V＝不是此義的標準用法
+383｜risk V-ing｜冒險做某事｜be likely to V＝很可能做
+384｜keep V-ing｜持續做某事｜keep someone V-ing＝讓某人持續做
+385｜give up V-ing｜放棄做某事｜refuse to V＝拒絕做
+386｜put off V-ing｜延後做某事｜plan to V＝計畫做
+387｜feel like V-ing｜想要做某事｜would like to V＝想做
+388｜can't help V-ing｜忍不住做某事｜can't help but V＝忍不住
+389｜be worth V-ing｜值得做某事｜be worthy of V-ing＝值得做
+390｜have difficulty V-ing｜做某事有困難｜have difficulty with＋名詞
+391｜spend time V-ing｜花時間做某事｜take time to V＝花時間做
+392｜waste time V-ing｜浪費時間做某事｜spend time V-ing＝花時間做
+393｜prevent someone from V-ing｜阻止某人做某事｜protect someone from＝保護
+394｜stop someone from V-ing｜阻止某人做某事｜stop to V＝停下來做
+395｜keep someone from V-ing｜阻止某人做某事｜keep someone V-ing＝讓某人持續做
+396｜look forward to V-ing｜期待做某事｜expect to V＝期待
+397｜be used to V-ing｜習慣做某事｜used to V＝過去常常
+398｜devote time to V-ing｜投入時間做某事｜decide to V＝決定做
+399｜object to V-ing｜反對做某事｜refuse to V＝拒絕做
+400｜insist on V-ing｜堅持做某事｜insist that＋子句
+401｜decide to V｜決定做某事｜consider V-ing＝考慮做
+402｜plan to V｜計畫做某事｜practice V-ing＝練習做
+403｜hope to V｜希望做某事｜hope that＋子句
+404｜expect to V｜預期做某事｜expect someone to V＝預期某人做
+405｜promise to V｜承諾做某事｜promise someone that＝向某人承諾……
+406｜refuse to V｜拒絕做某事｜deny V-ing＝否認做過
+407｜agree to V｜同意做某事｜agree with someone＝同意某人
+408｜manage to V｜設法成功做某事｜try to V＝嘗試做
+409｜fail to V｜未能做某事｜fail in＋名詞＝在某事失敗
+410｜afford to V｜負擔得起做某事｜offer to V＝主動提出做
+411｜offer to V｜主動提出做某事｜afford to V＝負擔得起
+412｜pretend to V｜假裝做某事｜pretend that＋子句
+413｜seem to V｜似乎做某事｜seem that＝通常用It seems that
+414｜tend to V｜傾向於做某事｜intend to V＝打算做
+415｜learn to V｜學會做某事｜learn about＝了解
+416｜choose to V｜選擇做某事｜choose between＝在……之間選擇
+417｜attempt to V｜試圖做某事｜attempt V-ing＝也可表示嘗試做
+418｜struggle to V｜努力設法做某事｜struggle with＝努力應付
+419｜hesitate to V｜猶豫是否做某事｜hesitate about V-ing＝對做某事猶豫
+420｜be likely to V｜很可能做某事｜be unlikely to V＝不太可能
+421｜allow someone to V｜允許某人做某事｜allow V-ing＝允許某活動
+422｜encourage someone to V｜鼓勵某人做某事｜encourage V-ing＝鼓勵某活動
+423｜enable someone to V｜使某人能夠做某事｜be able to V＝能夠
+424｜remind someone to V｜提醒某人做某事｜remind someone of＝使某人想起
+425｜persuade someone to V｜說服某人做某事｜advise someone to V＝建議
+426｜warn someone not to V｜警告某人不要做某事｜warn someone about＝警告某事
+427｜force someone to V｜迫使某人做某事｜make someone V＝使某人做
+428｜require someone to V｜要求某人做某事｜require V-ing＝需要被做（部分語境）
+429｜invite someone to V｜邀請某人做某事｜invite someone to＋名詞＝邀請參加
+430｜teach someone to V｜教某人做某事｜teach someone how to V＝教如何做
+431｜tell someone to V｜告訴某人做某事｜say to someone＝對某人說
+【第十一類｜易混淆句型｜432–481】
+432｜remember to V｜記得要做｜remember V-ing＝記得做過
+433｜remember V-ing｜記得做過｜remember to V＝記得要做
+434｜forget to V｜忘記要做｜forget V-ing＝忘記做過
+435｜forget V-ing｜忘記做過｜forget to V＝忘記要做
+436｜stop to V｜停下來去做另一件事｜stop V-ing＝停止做
+437｜stop V-ing｜停止正在做的事｜stop to V＝停下來去做
+438｜try to V｜努力嘗試做｜try V-ing＝試試某方法
+439｜try V-ing｜試著用某種方式做｜try to V＝努力嘗試
+440｜regret to V｜遺憾地要告知或做｜regret V-ing＝後悔做過
+441｜regret V-ing｜後悔做過｜regret to V＝遺憾地要告知
+442｜mean to V｜打算做｜mean V-ing＝意味著
+443｜mean V-ing｜意味著做｜mean to V＝打算做
+444｜go on to V｜接著做另一件事｜go on V-ing＝繼續同一事
+445｜go on V-ing｜繼續做同一件事｜go on to V＝接著做另一事
+446｜used to V｜過去常常｜be used to V-ing＝習慣
+447｜be used to V｜被用來做｜be used to V-ing＝習慣
+448｜be used to V-ing｜習慣做｜used to V＝過去常常
+449｜would rather V than V｜寧願……而不願……｜prefer V-ing to V-ing＝比較喜歡
+450｜prefer V-ing to V-ing｜比起……更喜歡……｜prefer to V rather than V
+451｜prefer to V rather than V｜寧願……而不願……｜would rather V than V
+452｜had better V｜最好做｜would rather V＝寧願
+453｜cannot but V｜不得不做｜cannot help V-ing＝忍不住
+454｜do nothing but V｜除了做……什麼也不做｜have no choice but to V＝只好做
+455｜have no choice but to V｜別無選擇只好做｜cannot but V＝不得不
+456｜too...to V｜太……而無法……｜enough to V＝足夠……能
+457｜adj. enough to V｜足夠……而能……｜too...to V＝太……而無法
+458｜so...that｜如此……以致……｜such...that＝如此……以致
+459｜such...that｜如此……以致……｜so...that＝如此……以致
+460｜so that｜以便；因此｜so...that＝如此……以致
+461｜in order to V｜為了做……｜in order that＋子句＝為了
+462｜so as to V｜為了做……｜so that＋子句＝以便
+463｜in case｜以防；萬一（＋子句）｜in case of＋名詞＝萬一發生
+464｜in case of｜萬一發生……（＋名詞）｜in case＋子句
+465｜unless｜除非｜if...not＝如果不
+466｜provided that｜只要；假如｜providing that＝只要
+467｜as long as｜只要｜as far as＝就……而言；遠至
+468｜even if｜即使；假如｜even though＝雖然（常指事實）
+469｜even though｜雖然；即使｜even if＝即使
+470｜as if｜彷彿｜even if＝即使
+471｜as though｜彷彿｜although＝雖然
+472｜whether or not｜無論是否｜if＝是否；如果
+473｜no matter what｜無論什麼｜whatever＝無論什麼；也可引導名詞子句
+474｜no matter how｜無論如何｜however＝然而；無論多麼
+475｜whatever｜無論什麼；任何……的事物｜whichever＝無論哪一個
+476｜however｜然而；無論多麼｜nevertheless＝儘管如此
+477｜not only...but also｜不但……而且……｜both...and＝兩者都
+478｜either...or｜不是……就是……｜neither...nor＝兩者都不
+479｜neither...nor｜既不……也不……｜either...or＝二選一
+480｜both...and｜兩者都｜not only...but also＝不但而且
+481｜rather than｜而不是｜instead of＝而不是
+【第十二類｜時間與順序｜482–521】
+482｜at first｜起初｜at last＝終於
+483｜first of all｜首先｜above all＝最重要的是
+484｜to begin with｜首先｜in the beginning＝起初
+485｜in the beginning｜起初｜at the beginning of＝在……開始時
+486｜at the beginning of｜在……開始時｜by the beginning of＝到……開始時為止
+487｜in the end｜最後｜at the end of＝在……結尾
+488｜at the end of｜在……結尾｜by the end of＝到……結束時為止
+489｜by the end of｜到……結束時為止｜at the end of＝在……結尾
+490｜at last｜終於｜at first＝起初
+491｜finally｜最後｜eventually＝最終
+492｜eventually｜最終｜possibly＝可能
+493｜sooner or later｜遲早｜once in a while＝偶爾
+494｜from now on｜從現在起｜from then on＝從那時起
+495｜from then on｜從那時起｜from now on＝從現在起
+496｜for the time being｜暫時｜for the first time＝第一次
+497｜at present｜目前｜in the past＝過去
+498｜for the moment｜目前；暫時｜at the moment＝此刻
+499｜in the meantime｜在此期間｜meanwhile＝同時；在此期間
+500｜meanwhile｜同時｜while＝當……時；然而
+501｜at the same time｜同時｜from time to time＝偶爾
+502｜in advance｜事先｜in time＝及時
+503｜ahead of time｜提前｜on time＝準時
+504｜on time｜準時｜in time＝及時
+505｜in time｜及時｜on time＝準時
+506｜from time to time｜偶爾｜all the time＝一直
+507｜once in a while｜偶爾｜once and for all＝一勞永逸
+508｜all of a sudden｜突然｜all at once＝突然；同時
+509｜as soon as｜一……就……｜as long as＝只要
+510｜the moment｜一……就……｜at the moment＝此刻
+511｜no sooner...than｜一……就……｜hardly...when＝一……就
+512｜hardly...when｜一……就……｜no sooner...than＝一……就
+513｜by the time｜到……的時候｜at the time＝當時
+514｜every time｜每當｜all the time＝一直
+515｜the first time｜第一次……時｜for the first time＝第一次（副詞片語）
+516｜for the first time｜第一次（作副詞片語）｜the first time＋子句＝第一次……時
+517｜in the past｜過去｜in recent years＝近年來
+518｜in recent years｜近年來｜in the past＝過去
+519｜over time｜隨著時間推移｜on time＝準時
+520｜in the long run｜長遠來看｜in the short term＝短期而言
+521｜in the short term｜短期而言｜in the long run＝長遠來看
+【第十三類｜轉折、比較與篇章邏輯｜522–561】
+522｜however｜然而｜therefore＝因此
+523｜nevertheless｜儘管如此｜nonetheless＝儘管如此
+524｜nonetheless｜儘管如此｜nevertheless＝儘管如此
+525｜on the contrary｜正好相反｜in contrast＝相較之下
+526｜in contrast｜相較之下｜on the contrary＝正好相反
+527｜by contrast｜相較之下｜in contrast＝相較之下
+528｜on the other hand｜另一方面｜on the contrary＝正好相反
+529｜instead of｜而不是；取代｜because of＝因為
+530｜rather than｜而不是｜more than＝超過
+531｜despite｜儘管（＋名詞）｜although＝雖然＋子句
+532｜in spite of｜儘管（＋名詞）｜because of＝因為＋名詞
+533｜regardless of｜不論｜in spite of＝儘管
+534｜even so｜即使如此｜even though＝雖然＋子句
+535｜although｜雖然（＋子句）｜despite＝儘管＋名詞
+536｜whereas｜然而；相對地｜wherever＝無論哪裡
+537｜while｜然而；當……時｜during＝在……期間＋名詞
+538｜similarly｜同樣地｜however＝然而
+539｜likewise｜同樣地｜otherwise＝否則
+540｜in the same way｜以相同方式｜in contrast＝相較之下
+541｜compared with｜與……相比｜compared to＝與……相比；比作
+542｜in comparison with｜與……相比｜in contrast to＝與……形成對比
+543｜as...as｜和……一樣……｜not as...as＝不如
+544｜not as...as｜不如……那麼……｜as...as＝一樣
+545｜the more...the more｜越……越……｜more and more＝越來越多
+546｜more than｜超過；不只是｜no more than＝僅僅
+547｜less than｜少於｜no less than＝多達
+548｜no less than｜多達；竟有｜not less than＝不少於
+549｜not less than｜不少於｜not more than＝至多
+550｜no more than｜僅僅；不超過｜not more than＝至多
+551｜not more than｜至多｜no more than＝僅僅
+552｜in addition｜此外｜in addition to＝除了……之外還有
+553｜furthermore｜此外｜however＝然而
+554｜moreover｜此外｜nevertheless＝儘管如此
+555｜besides｜此外；除了……之外｜beside＝在……旁邊
+556｜in particular｜尤其｜in general＝一般而言
+557｜especially｜尤其｜specially＝特別地；專門地
+558｜for example｜例如｜such as＝例如＋名詞
+559｜for instance｜例如｜for the first time＝第一次
+560｜such as｜例如；像……｜as such＝就其本身而言
+561｜in other words｜換句話說｜in a word＝總而言之
+【第十四類｜因果、推論與結論｜562–591】
+562｜therefore｜因此｜however＝然而
+563｜thus｜因此｜though＝雖然；不過
+564｜hence｜因此｜henceforth＝從此以後
+565｜consequently｜因此｜subsequently＝隨後
+566｜as a result｜結果；因此｜as a result of＝由於
+567｜for this reason｜基於這個原因｜for example＝例如
+568｜accordingly｜因此；相應地｜according to＝根據
+569｜in consequence｜因此｜in consequence of＝由於
+570｜result in｜導致｜result from＝起因於
+571｜give rise to｜引起｜rise to＝上升到
+572｜bring about｜造成｜bring up＝提出；養育
+573｜cause someone to V｜導致某人做……｜make someone V＝使某人做
+574｜make it possible to V｜使做……成為可能｜make it impossible to V＝使……不可能
+575｜be responsible for｜是……的原因；負責｜be responsible to＝向……負責
+576｜be attributed to｜被歸因於｜be contributed to＝不是「被歸因於」的標準說法
+577｜stem from｜源自｜result in＝導致
+578｜arise from｜起因於｜give rise to＝引起
+579｜originate from｜源自｜result in＝導致
+580｜be caused by｜由……造成｜cause＝造成（主動）
+581｜be due to｜由於｜be about to V＝即將做
+582｜be related to｜與……有關｜be caused by＝由……造成
+583｜be linked to｜與……有關聯｜lead to＝導致
+584｜be associated with｜與……相關｜be caused by＝由……造成
+585｜play a role in｜在……扮演角色｜play a part in＝發揮作用
+586｜play a part in｜在……發揮作用｜take part in＝參加
+587｜have an effect on｜對……有影響｜have an effect of＝具有……的效果
+588｜have an impact on｜對……有影響｜have an impact of＝具有……程度的影響
+589｜make a difference to｜對……產生影響｜make a difference between＝區分……之間的差別
+590｜draw a conclusion｜得出結論｜jump to conclusions＝草率下結論
+591｜come to the conclusion that｜得出……的結論｜come to an end＝結束
+【第十五類｜學測作文與閱讀高頻表達｜592–637】
+592｜take advantage of｜利用；善用｜take A for granted＝把A視為理所當然
+593｜take responsibility for｜對……負責｜be responsible to＝向……負責
+594｜take part in｜參加｜take place＝發生
+595｜take place｜發生；舉行｜take the place of＝取代
+596｜take action｜採取行動｜take measures＝採取措施
+597｜take measures to V｜採取措施做……｜take steps to V＝採取步驟
+598｜take steps to V｜採取步驟做……｜take turns V-ing＝輪流做
+599｜take care of｜照顧；處理｜care about＝在乎
+600｜take pride in｜以……為榮｜be proud of＝以……為榮
+601｜take into account｜將……納入考量｜on account of＝因為
+602｜take into consideration｜將……納入考慮｜under consideration＝正在考慮中
+603｜take something for granted｜把……視為理所當然｜take advantage of＝利用
+604｜take turns V-ing｜輪流做……｜take turns to V＝也可表示輪流做
+605｜take the place of｜取代｜take place＝發生
+606｜take a chance｜冒險一試｜by chance＝碰巧
+607｜make a decision｜做決定｜reach a decision＝達成決定
+608｜make an effort｜付出努力｜make progress＝進步
+609｜make progress｜取得進步｜make a process＝不是「取得進步」
+610｜make a mistake｜犯錯｜by mistake＝弄錯
+611｜make a contribution to｜對……做出貢獻｜contribute to＝促成
+612｜make an attempt to V｜試圖做……｜attempt to V＝試圖
+613｜make a living｜謀生｜make a life＝建立生活
+614｜make a difference｜產生影響｜make a distinction＝做出區分
+615｜make sure that｜確保……｜be sure that＝確信
+616｜make room for｜騰出空間給……｜make up for＝彌補
+617｜make an impression on｜給……留下印象｜be impressed by＝對……印象深刻
+618｜make a choice｜做選擇｜have no choice but to V＝別無選擇
+619｜make a plan｜制定計畫｜carry out a plan＝執行計畫
+620｜make a point of V-ing｜特別重視並堅持做……｜make a point＝提出觀點
+621｜pay attention to｜注意｜draw attention to＝引起注意
+622｜pay a visit to｜拜訪；參觀｜visit＝拜訪（動詞，直接接受詞）
+623｜pay the price for｜為……付出代價｜pay for＝支付；為……付出代價
+624｜pay respect to｜向……表達敬意｜show respect for＝尊重
+625｜pay off｜得到回報；還清｜pay back＝償還；報復
+626｜keep a promise｜遵守承諾｜make a promise＝做出承諾
+627｜keep a record of｜記錄｜keep track of＝追蹤
+628｜keep a balance between｜維持……之間的平衡｜strike a balance between＝取得平衡
+629｜keep in mind｜牢記｜bear in mind＝牢記
+630｜keep one's word｜信守諾言｜break one's word＝失信
+631｜bear in mind｜牢記｜bear with＝耐心等待；包容
+632｜come into effect｜開始生效｜take effect＝生效
+633｜come to an end｜結束｜put an end to＝終止
+634｜come to mind｜浮現在腦海｜keep in mind＝牢記
+635｜come up with a solution｜想出解決方法｜come across a solution＝偶然看到解法
+636｜put something into practice｜把……付諸實行｜in practice＝實際上；在實踐中
+637｜turn a challenge into an opportunity｜將挑戰轉化為機會｜turn an opportunity into a challenge＝把機會變成挑戰
+</script>
+
+<script type="text/plain" id="d-q8">
+【一、台灣學測正式題型】
+第壹部分：選擇題型。
+① 詞彙題 Vocabulary
+② 綜合測驗 Cloze Test
+③ 文意選填
+④ 篇章結構
+⑤ 閱讀測驗 Reading Comprehension
+第貳部分：混合題型。
+⑥ 混合題型：閱讀＋選擇＋填充或簡答等。
+第參部分：非選擇題型。
+⑦ 中譯英 Translation
+⑧ 英文作文 English Composition
+注意：英文名稱為教學輔助用語。
+【二、中國大陸與台灣用語校正】
+01｜完形填空→綜合測驗（相近題型）。
+02｜語法填空→文法與詞形變化練習（非學測獨立題型）。
+03｜語法→文法。
+04｜單詞→單字、詞彙。
+05｜選詞填空→文意選填（相近題型）。
+06｜名詞復現→名詞重現、語意重現。
+07｜謂語動詞→主要動詞、限定動詞（依句構判斷）。
+08｜非謂語動詞→不定詞、動名詞、分詞等非限定動詞形式。
+09｜三單→第三人稱單數。
+10｜冠介連代→冠詞、介系詞、連接詞、代名詞。
+11｜固定搭配→字詞搭配、慣用語。
+12｜刷題→題型練習。
+13｜復盤→錯題分析與訂正。
+14｜提分→提高分數。
+15｜中考→不可直接等同台灣學測，兩者考試層級不同。
+【01｜詞彙題：靠語意與搭配】
+國小白話：四個單字中，找出最適合這個句子的字。
+解題機制：詞義＋詞性＋搭配＋句子線索。
+例題：Regular exercise can _____ your health.
+(A) improve (B) borrow (C) invite (D) collect
+答案：A. improve（改善）。
+解析：規律運動可以改善健康。
+線索：exercise＋health。
+搭配：improve one's health。
+舊模型：只背單字中文。
+新模型：理解單字如何在句子中使用。
+口訣：詞彙看語意，動詞找搭配。
+【02｜綜合測驗：靠語境與文法】
+國小白話：讀懂一篇文章，再找出每個空格缺少的零件。
+解題機制：主旨＋詞義＋搭配＋文法＋篇章邏輯。
+例題①｜轉折：Tom was afraid of speaking English. _____, he kept practicing every day.
+(A) Therefore (B) However (C) Besides (D) Similarly
+答案：B. However。解析：雖然害怕，卻持續練習，形成轉折。
+例題②｜文法：After _____ English for two hours, Tom took a break.
+(A) study (B) studied (C) studying (D) studies
+答案：C. studying。解析：此處after為介系詞，後面接V-ing。
+例題③｜語意：Tom practiced English every day. Gradually, he became more _____.
+(A) confident (B) careless (C) lonely (D) nervous
+答案：A. confident。解析：持續練習→能力提升→增加自信。
+舊模型：只看空格附近。
+新模型：同時檢查全文語意與句子結構。
+口訣：綜合測驗，既要讀，也要拆。
+【03｜文意選填：靠詞性與語意】
+國小白話：桌上放著一堆不同形狀的零件，要把它們放進正確的位置。
+解題機制：詞性分類＋句子骨架＋語意搭配＋全文脈絡。
+選項：(A) success (B) successful (C) successfully (D) succeed
+01. Hard work can help you _____.
+02. She is a _____ student.
+03. He completed the task _____.
+04. Practice is the key to _____.
+答案：01 D／02 B／03 C／04 A。
+解析①：help＋人＋原形動詞→succeed。
+解析②：修飾student→形容詞successful。
+解析③：修飾completed→副詞successfully。
+解析④：介系詞to後，此處需要名詞success。
+詞性Sensor：success＝名詞N；succeed＝動詞V；successful＝形容詞Adj；successfully＝副詞Adv。
+舊模型：從第一個選項開始逐字翻譯。
+新模型：先分類詞性，再依語境縮小答案範圍。
+口訣：先判詞性，再配語意。
+【04｜篇章結構：靠句子銜接】
+國小白話：不是拼單字，而是拼完整的句子。
+解題機制：主旨＋指涉＋轉折＋因果＋段落功能。
+115學年度起：四個空格搭配五個選項。
+例題：Exercise is good for our health. _____ For example, it can help us sleep better.
+(A) It also has many other benefits.
+(B) My favorite subject is English.
+(C) Many people dislike rainy days.
+答案：A。解析：前面說運動有益健康，後面舉出改善睡眠的例子；中間需要一句能連接健康與其他好處的句子。
+關鍵線索：Exercise→It→benefits→For example。
+舊模型：選一句看得懂的英文。
+新模型：找出能同時接住前句與後句的句子。
+口訣：上句接得住，下句連得上。
+【05｜閱讀測驗：靠文章證據】
+國小白話：像偵探一樣，從文章找出支持答案的證據。
+解題機制：主旨＋細節＋推論＋字義＋作者目的。
+例題文章：Amy used to spend three hours on her phone every night. After she reduced her screen time, she slept better and became more focused in class.
+題目：What happened after Amy reduced her screen time?
+(A) She slept better.
+(B) She became more tired.
+(C) She stopped going to school.
+(D) She used her phone more often.
+答案：A。解析：原文直接說she slept better。
+關鍵線索：After she reduced her screen time。
+舊模型：選自己認為合理的答案。
+新模型：選文章證據支持的答案。
+口訣：答案不是我覺得，而是文章告訴我。
+【06｜混合題型：靠閱讀與資訊轉換】
+國小白話：先讀懂文章，再把文章資訊變成題目需要的答案。
+解題機制：定位資訊＋理解語意＋詞形變化＋整合表達。
+例題文章：Many students feel stressed before exams. Regular exercise can help them relax.
+例題①｜填充題（必要時改變字形）：Exercise helps students reduce their _____.
+答案：stress。解析：原文stressed是形容詞，空格在their後，此處需要名詞stress。
+例題②｜簡答題：What can help students relax?
+答案：Regular exercise. 解析：直接從文章定位相關資訊。
+例題③｜選擇題：When do many students feel stressed?
+(A) Before exams. (B) During vacations.
+答案：A。解析：原文before exams提供直接證據。
+舊模型：找到原文就直接抄。
+新模型：找到原文，再檢查題目要求的形式。
+口訣：先定位，再轉換，最後檢查拼字。
+【07｜中譯英：靠句型與文法】
+國小白話：把中文的意思，用正確的英文骨架重新組裝。
+解題機制：主詞＋動詞＋時態＋語態＋搭配＋句型。
+例題：規律運動可以幫助學生減輕壓力。
+參考答案：Regular exercise can help students reduce stress.
+拆解：Regular exercise＝主詞；can help＝助動詞＋主要動詞；students＝受詞；reduce stress＝減輕壓力。
+句型：help＋人＋原形動詞。
+舊模型：按照中文順序逐字翻譯。
+新模型：先建立英文句子骨架，再填入單字。
+口訣：中文找意思，英文建骨架。
+【08｜英文作文：靠結構與表達】
+國小白話：先決定要說什麼，再把想法按照順序寫出來。
+解題機制：切題＋段落組織＋內容發展＋詞彙＋文法。
+例題：請說明手機對高中生學習的影響，並提出改善方法。
+第一段：Many students spend too much time on their phones. As a result, they may have difficulty focusing in class.
+第二段：To solve this problem, students can turn off notifications and put their phones away while studying.
+解析：現象→手機使用過多；結果→注意力下降；策略→關閉通知、移開手機。
+舊模型：想到哪裡就寫到哪裡。
+新模型：先建立文章架構，再發展內容。
+口訣：先架構，再句型，最後修文法。
+【三、學測文法能力｜不是獨立題型，而是底層能力】
+① 時態Sensor：He _____ (visit) Taipei yesterday. → visited。yesterday提示過去時間。
+② 主詞動詞一致Sensor：She _____ (study) English every day. → studies。第三人稱單數＋現在習慣。
+③ 被動語態Sensor：English _____ (speak) in many countries. → is spoken。be＋p.p.。
+④ 不定詞Sensor：I hope _____ (pass) the exam. → to pass。hope＋to V。
+⑤ 動名詞Sensor：She enjoys _____ (read). → reading。enjoy＋V-ing。
+⑥ 分詞Sensor：The boy _____ (stand) there is Tom. → standing。現在分詞修飾boy。
+⑦ 關係代名詞Sensor：The girl _____ won the race is my sister. → who（that亦可）。
+⑧ 連接詞Sensor：He was tired, _____ he kept working. → but。疲累與繼續工作形成轉折。
+⑨ 詞形變化Sensor：Her _____ (kind) touched everyone. → kindness。需要名詞當主詞中心語。
+⑩ 副詞Sensor：He answered the question _____ (correct). → correctly。副詞修飾answered。
+以上為基礎文法訓練，不是學測獨立的「語法填空」大題；可應用於綜合測驗、文意選填、混合題型、中譯英與英文作文。
+【四、八大題型｜新舊預測模型】
+01｜詞彙題｜舊：背中文意思。新：預測單字在語境中的功能。
+02｜綜合測驗｜舊：看到空格就猜。新：根據語意、文法與全文預測答案。
+03｜文意選填｜舊：十個選項逐一翻譯。新：先判詞性，再檢查語意。
+04｜篇章結構｜舊：選看起來順的句子。新：預測前後句的邏輯關係。
+05｜閱讀測驗｜舊：根據自己的常識選答案。新：根據文章證據推論答案。
+06｜混合題型｜舊：找到單字直接抄。新：定位資訊，依題意轉換形式。
+07｜中譯英｜舊：中文逐字翻英文。新：建立英文句型，再填入詞彙。
+08｜英文作文｜舊：邊想邊寫。新：先建立架構，再組織語言。
+【五、107班｜八大題型速背口訣】
+① 詞彙題：找語意、找搭配。
+② 綜合測驗：讀全文、拆句子。
+③ 文意選填：判詞性、配語意。
+④ 篇章結構：接前句、連後句。
+⑤ 閱讀測驗：找證據、做推論。
+⑥ 混合題型：找資訊、變詞形。
+⑦ 中譯英：建骨架、填單字。
+⑧ 英文作文：先架構、再表達。
+【六、115學年度起適用｜參考試卷配分】
+第壹部分：選擇題型62分。
+第貳部分：混合題型10分。
+第參部分：非選擇題型28分（中譯英8分；英文作文20分）。
+總分：100分。正式考試題數及配分可能因組卷需要微調。
+【七、四層學測英文操作系統】
+本體層：英文解題不是亂猜，而是證據推理。
+結構層：單字→詞性→句型→段落→篇章。
+機制層：感測線索→預測答案→排除錯誤→代回驗證。
+行動層：每天練習→分類錯題→更新模型→新題驗證。
+【八、學測英文最高解題公式】
+詞彙靠語意。綜合靠語境。文意靠詞性。篇章靠銜接。
+閱讀靠證據。混合靠轉換。翻譯靠句型。作文靠架構。
+文法是所有題型共用的底層系統。
+單字是原料。詞性是感測器。文法是骨架。搭配是連接器。
+主旨是導航器。邏輯是推理器。上下文是證據庫。錯題是模型更新器。
+學測高分＝詞彙能力×文法能力×篇章理解×證據推理×表達能力。
+真正的進步，不是記住更多答案，而是建立能夠解決陌生題目的預測模型。
+</script>
+
+<script type="text/plain" id="d-os">
+【台灣學測英文｜語法應用系統（七層）】
+第一層｜辨識詞性：名詞、動詞、形容詞、副詞、介系詞。
+第二層｜辨識句構：S、V、O、C與子句邊界。
+第三層｜辨識時間：現在、過去、完成、進行與假設。
+第四層｜辨識關係：原因、結果、對比、條件、讓步。
+第五層｜辨識修飾：關係子句、分詞、不定詞、介系詞片語。
+第六層｜辨識特殊結構：倒裝、強調、省略、形式主詞與形式受詞。
+第七層｜遷移應用：克漏字判斷、閱讀長句拆解、翻譯與作文。
+【400語法｜每日學習OS】
+Step 1｜每天學10條，先讀公式與例句。
+Step 2｜遮住公式，根據英文句子辨認語法。
+Step 3｜每條自行改寫一個生活化例句。
+Step 4｜完成未看過的題目，驗證是否真的會用。
+Step 5｜將錯誤分類為詞性、句構、語意或時間問題。
+Step 6｜隔天、三天後、一週後重新提取練習。
+【教師版｜題庫資料欄位】
+編號｜語法名稱｜公式｜英文例句｜中文解析｜難度｜題型｜錯誤類型｜複習日期。
+【400語法｜重要說明】
+前048條保留原教材來源（本APP未收錄）；049–400為依高中英語常用語法自編的教學索引，並非大考中心官方公布的400條清單。
+其中少數公式屬同一語法的不同變化，刻意分列以方便學生辨認與練習。
+實際學測不會只考公式背誦，還需要上下文語意、篇章邏輯與閱讀推論能力。
+最終目標：不是背完400條，而是看到陌生句子，也能辨識結構、理解意思、選出答案並寫出正確英文。
+【637搭配｜說明】
+原圖第1頁81組＋依台灣學測常見句型與閱讀需求增建556組＝637組。
+001–081整理自原圖第1頁並校正明顯錯誤；082–637為依高中英文學習需求新增的整理清單，並非原圖其餘九頁的逐字內容，也不代表637組全部都是大考中心官方公布的必考項目。
+⚠表示需要辨別的易混淆搭配，不代表右邊一定是錯誤英文。部分原本重複的搭配也保留，以便對照原始清單。
+【學測必懂｜十大文法陷阱】
+①｜because＋完整子句；because of＋名詞或V-ing。
+②｜although＋子句；despite＋名詞或V-ing。
+③｜look forward to＋V-ing；expect＋to V。
+④｜be used to＋V-ing表示習慣；used to＋原形動詞表示過去習慣。
+⑤｜stop to V表示停下來去做另一件事；stop V-ing表示停止原本的動作。
+⑥｜remember to V表示記得要做；remember V-ing表示記得做過。
+⑦｜a number of＋複數名詞，通常接複數動詞；the number of＋複數名詞，通常接單數動詞。
+⑧｜no sooner...than與hardly...when，主句常用過去完成式。
+⑨｜not only置於句首連接兩個子句時，前一子句通常需要倒裝。
+⑩｜lead to、contribute to、object to、devote oneself to的to都是介系詞，後接名詞或V-ing。
+【107班｜學測最重要的五大判斷公式】
+①｜看到to，先判斷它是介系詞還是不定詞符號。介系詞to＋名詞或V-ing；不定詞to＋原形動詞。
+②｜看到相似動詞片語，先比對後面的副詞或介系詞。turn down＝拒絕；turn out＝結果是；turn into＝變成。
+③｜看到因果搭配，先判斷方向。result in＝原因→結果；result from＝結果←原因。
+④｜看到數量搭配，先判斷名詞可數或不可數。a number of students；a great deal of information。
+⑤｜看到轉折與連接詞，先判斷後面是名詞還是完整子句。despite＋名詞；although＋子句。
+【107班｜637組固定搭配學習OS】
+每天10組｜理解意思＋辨認句型＋造句＋回想。
+第一輪｜先學最常見的動詞片語與文法搭配。
+第二輪｜加入因果、轉折、比較與篇章連接詞。
+第三輪｜練習學測式克漏字、文意選填與閱讀。
+第四輪｜用錯題本記錄容易混淆的搭配。
+第五輪｜用未看過的新題檢查是否真正學會。
+【每日肯定句｜學測高分雙語金句】
+我不只背答案，我掌握語言規律。 I learn patterns, not just answers.
+我用上下文判斷意思，用文法驗證答案。 I use context and grammar to check my answers.
+我把每次錯誤變成下一次進步的線索。 Every mistake helps me improve.
+我不只背片語，我辨認差異。 I don't just memorize phrases. I recognize differences.
+我先看句型，再判斷意思。 I check the sentence pattern before choosing the meaning.
+我用上下文找證據，不靠感覺亂猜。 I use context clues instead of guessing blindly.
+我把容易混淆的搭配，練成穩定得分的能力。 I turn confusing expressions into reliable test skills.
+【終極公式】
+固定搭配辨識＋句法結構理解＋上下文推論＋新題驗證＝更可靠的英文解題能力。
+固定搭配＋易混淆辨識＋句型判斷＋上下文驗證＝學測英文精準解題力。
+真正的學測高分，不是背完637組就保證成功，而是能在陌生文章中正確辨認、理解並運用這些搭配。
+</script>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const lines=id=>document.getElementById(id).textContent.split('\n').map(s=>s.trim()).filter(Boolean);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isHead=L=>/^【[^】]*】$/.test(L);
+
+/* ---------- 發音 ---------- */
+const hasTTS='speechSynthesis' in window;
+let rate=0.9, voice=null, voices=[];
+try{const r=parseFloat(localStorage.getItem('xc_rate'));if(r)rate=r}catch(e){}
+$('#rate').value=rate;$('#rv').textContent=rate;
+$('#rate').oninput=e=>{rate=+e.target.value;$('#rv').textContent=rate;try{localStorage.setItem('xc_rate',rate)}catch(e){}};
+function loadVoices(){if(!hasTTS)return;voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+ let saved='';try{saved=localStorage.getItem('xc_voice')||''}catch(e){}
+ voice=voices.find(v=>v.name===saved)||voices.find(v=>/en-US/i.test(v.lang)&&/Natural|Aria|Jenny|Google/i.test(v.name))||voices.find(v=>/en-US/i.test(v.lang))||voices[0]||null;
+ $('#vs').innerHTML=voices.length?voices.map(v=>`<option${v===voice?' selected':''}>${esc(v.name)}</option>`).join(''):'<option>預設英文</option>';}
+if(hasTTS){speechSynthesis.onvoiceschanged=loadVoices;loadVoices();}
+$('#vs').onchange=e=>{voice=voices.find(v=>v.name===e.target.value)||voice;try{localStorage.setItem('xc_voice',voice.name)}catch(x){}};
+function speechify(t){return t.replace(/_{2,}|＿+/g,' blank ').replace(/\bV-ing\b/g,'doing').replace(/\bto V\b/g,'to do').replace(/\bV\b/g,'do').replace(/\badj\./g,'adjective').replace(/\.\.\./g,' … ').replace(/[→]/g,', ');}
+function say(t){if(!hasTTS){alert('此瀏覽器不支援語音朗讀，建議使用 Edge 或 Chrome。');return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(speechify(t));u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;speechSynthesis.speak(u);}
+const spk=t=>t?`<button class="spk" title="朗讀" data-say="${esc(t)}">🔊</button>`:'';
+function engPart(s){const runs=s.match(/[A-Za-z][A-Za-z0-9 ,.'’?!()\-_;:"\/→]*[A-Za-z0-9.?!)_]/g)||[];
+ const best=runs.sort((a,b)=>b.length-a.length)[0]||'';return (best.match(/[A-Za-z]{2,}/g)||[]).length>=3?best:'';}
+const flink=h=>h.replace(/F(\d{3})/g,'<a class="fl" data-f="$1">F$1</a>');
+
+/* ---------- 文字頁 ---------- */
+const CODES={G:[],T:[],E:[],S:[]};
+function textPane(id,el,parse){let h='',open=false,noSpk=false;
+ for(const L of lines(id)){
+  if(isHead(L)){if(open)h+='</section>';h+=`<section><h2>${esc(L)}</h2>`;open=true;noSpk=/診斷範例/.test(L);continue}
+  if(!open){h+='<section>';open=true}
+  if(parse){const m=L.match(/^([GTES])(\d{1,2})｜([^｜]+)/);if(m)CODES[m[1]].push([m[1]+m[2],m[3]]);}
+  h+=`<div class="r">${flink(esc(L))}${noSpk?'':spk(engPart(L))}</div>`;}
+ el.innerHTML=h+(open?'</section>':'');}
+textPane('d-sys',$('#p-sys'),true);
+textPane('d-q8',$('#p-q8'));
+textPane('d-os',$('#p-os'));
+
+/* ---------- 400語法 ---------- */
+const GM={};
+(function(){let h='<p class="note">049–400為自編教學索引（001–048為原教材，未收錄）。點🔊朗讀例句。</p>',open=false;
+ for(const L of lines('d-gr')){
+  if(isHead(L)){if(open)h+='</section>';h+=`<section><h2>${esc(L)}</h2>`;open=true;continue}
+  const [n,f,ex,zh]=L.split('｜');GM[n]={f,ex,zh};
+  h+=`<div class="r" id="g${n}"><span class="n">F${n}</span><b>${esc(f)}</b><span class="en">${esc(ex)} ${spk(ex)}</span><span>${esc(zh)}</span></div>`;}
+ $('#p-gr').innerHTML=h+'</section>';})();
+
+/* ---------- 637搭配 ---------- */
+(function(){let h='<p class="note">格式：核心搭配＝中文｜⚠最易混淆搭配。⚠表示需要辨別，不代表一定是錯誤英文。</p>',open=false;
+ for(const L of lines('d-co')){
+  if(isHead(L)){if(open)h+='</section>';h+=`<section><h2>${esc(L)}</h2>`;open=true;continue}
+  const [n,en,zh,cf]=L.split('｜');const cfEn=(cf||'').split('＝')[0].replace(/[＋].*$/,'').trim();
+  h+=`<div class="r" id="c${n}"><span class="n">${n}</span><b class="en">${esc(en)} ${spk(en)}</b><span>${esc(zh)}</span><span class="cf">⚠ ${esc(cf||'')} ${spk(cfEn)}</span></div>`;}
+ $('#p-co').innerHTML=h+'</section>';})();
+
+/* ---------- 我的錯題本 ---------- */
+const KEY='xc_errors_v1';let NB=[];
+try{NB=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){NB=[]}
+const saveNB=()=>{try{localStorage.setItem(KEY,JSON.stringify(NB))}catch(e){alert('無法儲存（瀏覽器封鎖本機儲存）')}};
+const opt=(a,sel)=>a.map(([c,n])=>`<option value="${c}"${c===sel?' selected':''}>${c} ${esc(n)}</option>`).join('');
+const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+const tagOf=x=>`${x.t}-${x.g}-F${String(x.f||'000').padStart(3,'0')}-${x.e}-${x.s}`;
+function nbForm(){return `<section class="keep"><h2>新增錯題（一題一筆，5個標籤）</h2><form class="fm" id="nbf">
+<label class="w">原題／錯句<input name="q" required placeholder="I have lived here ___ 2020."></label>
+<label>我的答案<input name="mine"></label><label>正確答案<input name="ans"></label>
+<label>題型 T<select name="t">${opt(CODES.T)}</select></label>
+<label>語法類別 G<select name="g">${opt(CODES.G)}</select></label>
+<label>公式 F（049–400）<input name="f" inputmode="numeric" maxlength="3" placeholder="095"><small id="fhint"></small></label>
+<label>錯誤原因 E<select name="e">${opt(CODES.E)}</select></label>
+<label>狀態 S<select name="s">${opt(CODES.S,'S1')}</select></label>
+<label>下次複習<input type="date" name="d" value="${addDays(1)}"></label>
+<label class="w">我原本怎麼想（錯誤預測）<input name="why"></label>
+<label class="w">正確規則是<input name="rule"></label>
+<label class="w">我的新例句（英文）<input name="ex"></label>
+<div class="w"><button class="btn">儲存錯題</button> <span class="note" id="tagp"></span></div></form></section>`}
+function nbHot(){if(!NB.length)return '';const cnt=k=>{const m={};NB.forEach(x=>m[x[k]]=(m[x[k]]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+ const nm=(k,c)=>(CODES[k].find(x=>x[0]===c)||[,''])[1];
+ const bars=(k)=>{const a=cnt(k.toLowerCase()),mx=a[0][1];return a.map(([c,v])=>`<div class="bar" data-q="${c}"><span style="width:110px">${c} ${esc(nm(k,c))}</span><i style="width:${Math.round(v/mx*160)}px"></i>${v}</div>`).join('')};
+ return `<section class="keep"><h2>個人錯誤熱點圖（點選可篩選）</h2><div class="hot"><div><b>語法類別 G</b>${bars('G')}</div><div><b>錯誤原因 E</b>${bars('E')}</div></div></section>`}
+function nbList(){const t=today();const a=[...NB].sort((x,y)=>(x.d||'9').localeCompare(y.d||'9'));
+ const due=a.filter(x=>x.d&&x.d<=t&&x.s!=='S4').length;
+ return `<section><h2>我的錯題（${NB.length} 筆，今日到期 ${due} 筆）</h2>`+(a.length?a.map(x=>{const g=GM[String(x.f).padStart(3,'0')];
+  return `<div class="r" data-id="${x.id}"><div><span class="tag">${flink(esc(tagOf(x)))}</span> <span class="n">複習 ${esc(x.d||'—')}</span>${x.d&&x.d<=t&&x.s!=='S4'?'<span class="due">到期</span>':''}</div>
+<div class="en">${esc(x.q)} ${spk(x.q)}</div>
+${x.mine||x.ans?`<div>我的答案：${esc(x.mine||'—')} → 正確：<b>${esc(x.ans||'—')}</b></div>`:''}
+${g?`<div class="n">F${String(x.f).padStart(3,'0')}｜${esc(g.f)}｜${esc(g.ex)}</div>`:''}
+${x.why?`<div>原本怎麼想：${esc(x.why)}</div>`:''}${x.rule?`<div>正確規則：${esc(x.rule)}</div>`:''}
+${x.ex?`<div class="en">新例句：${esc(x.ex)} ${spk(x.ex)}</div>`:''}
+<div style="margin-top:4px">狀態 <select class="nbs">${opt(CODES.S,x.s)}</select>
+ <button class="btn o s nbd" data-n="1">+1天</button><button class="btn o s nbd" data-n="3">+3天</button><button class="btn o s nbd" data-n="7">+7天</button>
+ <button class="btn o s nbx">刪除</button></div></div>`}).join(''):'<div class="r note">還沒有錯題。用上方表單新增第一題。</div>')+'</section>'}
+function renderNB(){$('#p-nb').innerHTML=nbForm()+nbHot()+nbList();
+ const f=$('#nbf');const upd=()=>{const d=Object.fromEntries(new FormData(f));$('#tagp').textContent='標籤：'+tagOf(d);const g=GM[String(d.f).padStart(3,'0')];$('#fhint').textContent=d.f?(g?g.f:'049–400 以外，無對照'):''};
+ f.oninput=upd;upd();
+ f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));d.f=d.f?String(d.f).padStart(3,'0'):'';d.id=Date.now();NB.push(d);saveNB();renderNB();index($('#p-nb'));filter();};
+ index($('#p-nb'));}
+$('#p-nb').addEventListener('change',e=>{const r=e.target.closest('[data-id]');if(r&&e.target.classList.contains('nbs')){const x=NB.find(x=>x.id==r.dataset.id);x.s=e.target.value;saveNB();renderNB();filter();}});
+$('#p-nb').addEventListener('click',e=>{const r=e.target.closest('[data-id]');
+ const b=e.target.closest('.bar');if(b){$('#q').value=b.dataset.q;filter();return}
+ if(!r)return;const x=NB.find(x=>x.id==r.dataset.id);
+ if(e.target.classList.contains('nbd')){x.d=addDays(+e.target.dataset.n);saveNB();renderNB();filter();}
+ if(e.target.classList.contains('nbx')&&confirm('確定刪除這筆錯題？')){NB=NB.filter(y=>y!==x);saveNB();renderNB();filter();}});
+
+/* ---------- 分頁、搜尋 ---------- */
+const TABS=[['sys','錯題分類系統'],['gr','400語法'],['co','637搭配＋易混淆'],['q8','八大題型OS'],['os','學習策略'],['nb','我的錯題本']];
+$('#tabs').innerHTML=TABS.map(([k,n])=>`<button data-k="${k}">${n}<small id="b-${k}" class="hide"></small></button>`).join('');
+function show(k){$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+k));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));try{localStorage.setItem('xc_tab',k)}catch(e){}}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){show(b.dataset.k);window.scrollTo(0,0)}};
+function index(root){root.querySelectorAll('.r').forEach(r=>r.dataset.s=r.textContent.toLowerCase())}
+function filter(){const terms=$('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ $$('.pane').forEach(p=>{let cnt=0;
+  p.querySelectorAll('section').forEach(sec=>{if(sec.classList.contains('keep'))return;const h=sec.querySelector('h2');
+   const hm=terms.length&&h&&terms.every(t=>h.textContent.toLowerCase().includes(t));let v=0;
+   sec.querySelectorAll('.r').forEach(r=>{const ok=!terms.length||hm||terms.every(t=>(r.dataset.s||'').includes(t));r.classList.toggle('hide',!ok);if(ok)v++});
+   sec.classList.toggle('hide',terms.length>0&&!v);cnt+=v;});
+  const b=$('#b-'+p.id.slice(2));b.textContent=cnt;b.classList.toggle('hide',!terms.length);});}
+let tmr;$('#q').oninput=()=>{clearTimeout(tmr);tmr=setTimeout(filter,120)};
+
+document.addEventListener('click',e=>{const s=e.target.closest('.spk');if(s){say(s.dataset.say);return}
+ const a=e.target.closest('.fl');if(a){const n=a.dataset.f;
+  if(+n<49){alert('F'+n+' 屬於前048條原教材，本APP未收錄。');return}
+  $('#q').value='';filter();show('gr');const el=document.getElementById('g'+n);
+  if(el){el.scrollIntoView({block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}});
+
+index(document);renderNB();
+let t0='sys';try{t0=localStorage.getItem('xc_tab')||'sys'}catch(e){}
+show(TABS.some(x=>x[0]===t0)?t0:'sys');
+</script>
+</body>
+</html>

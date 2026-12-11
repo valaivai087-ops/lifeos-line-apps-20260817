@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高中生 LifeOS</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#22262b;--mute:#6b7280;--line:#e4e2dc;--acc:#2f6f5e;--acc2:#e7f1ed;--old:#a3473a;--oldbg:#fbeeeb;--new:#2f6f5e;--newbg:#e9f4ef;--hl:#fff3b0}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--card:#1f2226;--ink:#e8e6e1;--mute:#9aa0a8;--line:#33373d;--acc:#7cc4ad;--acc2:#23332e;--old:#e8968a;--oldbg:#3a2522;--new:#8fd3bb;--newbg:#1f3530;--hl:#5a4d10}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px 0}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:1100px;margin:0 auto}
+h1{font-size:18px;margin:0;white-space:nowrap}
+h1 small{color:var(--mute);font-weight:400;font-size:12px;margin-left:6px}
+#q{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:15px}
+#q:focus{outline:2px solid var(--acc);border-color:transparent}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 12px}
+button:hover{border-color:var(--acc)}
+#stat{font-size:12px;color:var(--mute);white-space:nowrap}
+nav{display:flex;gap:2px;overflow-x:auto;max-width:1100px;margin:10px auto 0;scrollbar-width:none}
+nav button{border:none;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 12px;white-space:nowrap;color:var(--mute)}
+nav button.on{color:var(--ink);border-bottom-color:var(--acc);font-weight:700}
+nav .b{font-size:11px;background:var(--acc2);color:var(--acc);border-radius:9px;padding:0 6px;margin-left:4px}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.panel{display:none}.panel.active{display:block}
+body.searching .panel{display:block}body.searching .panel.empty{display:none}
+.ptitle{display:none;font-size:13px;color:var(--acc);border-bottom:2px solid var(--acc);padding-bottom:4px;margin:24px 0 8px}
+body.searching .ptitle{display:block}
+.sec{margin:0 0 22px}
+h2{font-size:17px;margin:18px 0 10px;padding-left:10px;border-left:4px solid var(--acc)}
+h2 small,h3 small{color:var(--mute);font-weight:400;font-size:13px;margin-left:6px}
+h3{font-size:15px;margin:0 0 6px}
+.en{color:var(--mute);font-size:13.5px;cursor:pointer}
+.en::before{content:"🔊 ";font-size:11px;opacity:.5}
+.en:hover{color:var(--acc)}
+.en.speaking{color:var(--acc);text-decoration:underline}
+@media print{.en::before{content:none}}
+.card,.blk,.line{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 8px}
+.line{padding:8px 14px}
+.line p,.blk p{margin:2px 0}
+.blk p+p{margin-top:6px}
+.note{color:var(--mute);font-size:13.5px;margin:4px 2px 10px}
+.em{font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.grid .card{margin:0}
+.num{display:inline-block;font:700 12px/1 ui-monospace,Consolas,monospace;background:var(--acc2);color:var(--acc);border-radius:5px;padding:4px 6px;margin-right:6px;vertical-align:2px}
+.tag{font-size:12px;color:var(--acc);border:1px solid var(--acc);border-radius:10px;padding:0 7px;margin-left:4px;white-space:nowrap}
+.hd{display:flex;align-items:flex-start;gap:4px;flex-wrap:wrap}
+.hd b{font-size:15.5px}
+.hd label{margin-left:auto;font-size:12px;color:var(--mute);cursor:pointer;white-space:nowrap}
+.card.done{opacity:.6}
+.pat{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.o,.n{border-radius:6px;padding:3px 8px;font-size:14px}
+.o{background:var(--oldbg);color:var(--old)}
+.n{background:var(--newbg);color:var(--new)}
+.task{border-top:1px dashed var(--line);padding-top:7px;margin-top:6px;font-size:14px}
+.task i{font-style:normal;font-size:12px;color:var(--acc);font-weight:700;margin-right:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.chips button{font-size:13px;padding:4px 10px;border-radius:14px}
+.chips button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+body.searching .chips{display:none}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0;font-size:14px}
+dt{color:var(--acc);font-weight:700;white-space:nowrap}dd{margin:0}
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;margin:10px 0}
+.ex{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.ex>b{display:block;font-size:13.5px;margin-bottom:4px}
+.ex p{margin:4px 0;border-radius:6px;padding:4px 8px}
+.ex .o,.ex .n{display:block}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:14px;border:1px solid var(--line)}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--acc2);color:var(--acc);font-size:13px}
+.tw{overflow-x:auto}
+.flash{animation:fl 1.6s}
+@keyframes fl{0%,40%{box-shadow:0 0 0 3px var(--acc)}100%{box-shadow:none}}
+.empty-msg{color:var(--mute);text-align:center;padding:40px}
+@media (max-width:600px){.grid{grid-template-columns:1fr}h1 small{display:none}}
+@media print{header,.chips,.hd label{display:none}.panel{display:none!important}.panel.active{display:block!important}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>高中生 LifeOS<small>200 壓力測試 × 30 策略</small></h1>
+    <input id="q" type="search" placeholder="搜尋（中英文皆可，空格分隔多個關鍵字）" autocomplete="off">
+    <button id="rand" title="從200個節點隨機抽一題">🎲 隨機抽一題</button>
+    <span id="stat"></span>
+    <span id="stat2" style="font-size:12px;color:var(--mute)">點 🔊 英文即可朗讀</span>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main id="main"></main>
+<div id="nores" class="empty-msg" hidden>找不到符合的內容</div>
+
+<script type="text/plain" id="d-nodes">
+被老師批評|情緒調節力|頂嘴|吸收有用資訊|Facing criticism: Talk back → Learn from feedback.|停三秒，找出一項值得改善的資訊。|Pause for three seconds and identify one useful piece of feedback.
+被同學誤解|內在穩定力|急著辯解|釐清事實|Being misunderstood: Get defensive → Clarify the facts.|用一句客觀的話說明事實。|Explain the facts in one clear sentence.
+被朋友拒絕|自我價值感|否定自己|接受差異|Facing rejection: Doubt yourself → Accept differences.|寫下另外兩種可行選擇。|Write down two alternative options.
+訊息被已讀不回|情緒獨立力|反覆查看|專注自己的生活|Being left on read: Keep checking → Focus on your own life.|放下手機，完成一項自己的任務。|Put your phone away and complete one task.
+被同學嘲笑|心理韌性|羞愧退縮|保護自己、尋求支持|Being laughed at: Withdraw in shame → Protect yourself and seek support.|練習說「請不要這樣對我」，必要時求助。|Say, “Please don't treat me like that,” and seek help if needed.
+被故意挑釁|反應選擇力|立即反擊|冷靜回應|Being provoked: Fight back immediately → Respond calmly.|先離開衝突現場，冷靜後再處理。|Step away and respond when you are calm.
+被老師冤枉|理性表達力|情緒爆發|提出事實|Being falsely accused: Lose your temper → Present the facts.|寫下三項可以確認的事實。|Write down three facts that can be verified.
+期待的活動取消|心理調適力|抱怨不休|重新安排|Facing disappointment: Keep complaining → Make a new plan.|安排一個替代活動。|Plan an alternative activity.
+上台報告很緊張|壓力調節力|逃避|練習與準備|Feeling nervous onstage: Avoid speaking → Practice and prepare.|提前練習一分鐘的開場白。|Practice your opening for one minute.
+生氣想罵人|衝動管理力|傷害別人|適當表達感受|Feeling angry: Hurt others → Express your feelings appropriately.|改用「我感到……因為……」表達。|Use “I feel... because...” to express your feelings.
+同學成績比自己好|比較轉化力|嫉妒|學習方法|Seeing others score higher: Feel jealous → Learn from their methods.|向他請教一個學習方法。|Ask a successful classmate for one study tip.
+考試拿第一名|自我校準力|自滿|持續精進|Ranking first: Become overconfident → Keep improving.|找出一個仍可改善的地方。|Identify one area you can still improve.
+不滿意自己的外貌|自我接納力|嫌棄自己|照顧自己|Disliking your appearance: Reject yourself → Care for yourself.|寫下三項與外貌無關的優點。|List three strengths unrelated to appearance.
+發現自己英文很弱|自我認識力|掩飾弱點|針對弱點訓練|Recognizing weaknesses: Hide them → Work on them.|選擇一項弱點，練習十分鐘。|Choose one weakness and practice for ten minutes.
+努力卻沒人稱讚|內在肯定力|失去動力|肯定自己的進步|Receiving no praise: Lose motivation → Recognize your progress.|記錄今天的一項進步。|Record one improvement you made today.
+不是班上受歡迎的人|人格獨立力|刻意討好|保持真實|Being unpopular: Please everyone → Be yourself.|勇敢表達一次自己的真實想法。|Express one honest opinion.
+沒有當選班級幹部|身分獨立力|否定能力|尋找其他貢獻方式|Losing an election: Doubt your ability → Find other ways to contribute.|主動完成一件對班級有益的事。|Do one useful thing for your class.
+發現自己不是天才|現實接納力|放棄努力|累積實力|Realizing you are not a genius: Give up → Build your skills.|完成一次扎實的基礎訓練。|Complete one session of basic skills practice.
+一個人吃飯|獨處能力|害怕孤單|自在獨處|Eating alone: Fear loneliness → Enjoy your own company.|放下手機，享受十分鐘獨處。|Put your phone away and enjoy ten minutes alone.
+缺點被別人發現|自我整合力|掩飾逃避|承認與改善|Having weaknesses exposed: Hide them → Accept and improve them.|承認一項不足，提出一個改善方法。|Accept one weakness and suggest one improvement.
+考試不及格|模型更新力|怪自己笨|修改讀書方法|Failing an exam: Blame yourself → Change your study method.|分析三道錯題，找出共同錯因。|Analyze three wrong answers and identify a common cause.
+英文文章看不懂|問題拆解力|直接放棄|拆解句子|Reading a difficult passage: Give up → Break down the sentences.|圈出主詞、動詞、受詞或補語。|Identify the subject, verb, object, or complement.
+同類型題目一直錯|根因分析力|重複訂正|找出錯因|Repeating mistakes: Copy corrections → Identify the root cause.|建立一張錯題分類卡。|Create a flashcard for one type of mistake.
+讀很久卻沒進步|策略調整力|盲目努力|測試新方法|Studying without progress: Work blindly → Test new methods.|更換一個學習方法並測試。|Change one study method and test it.
+國中讀書方法失效|策略重構力|固守舊方法|建立高中學習策略|When old methods fail: Stick to them → Develop new strategies.|比較新舊方法的正確率。|Compare the accuracy of your old and new methods.
+老師沒有教到|自主學習力|等待答案|主動研究|Having no direct instruction: Wait for answers → Explore independently.|自主查詢一個問題並整理答案。|Research one question and summarize the answer.
+背單字很無聊|持續學習力|停止學習|建立固定練習|Finding vocabulary boring: Stop learning → Practice regularly.|完成五個單字的提取練習。|Recall five vocabulary words without looking.
+背過的單字又忘記|記憶管理力|反覆死背|間隔複習|Forgetting vocabulary: Memorize blindly → Use spaced repetition.|安排今天、明天及三天後複習。|Review the words today, tomorrow, and in three days.
+文法懂卻不會寫作文|知行轉化力|只看講義|實際造句|Knowing grammar but not using it: Read notes → Write sentences.|使用同一文法造三個句子。|Write three sentences using the same grammar pattern.
+遇到英文高手|學習謙遜力|嫉妒對方|研究方法|Meeting a skilled learner: Feel jealous → Learn from their strategies.|模仿並測試對方的一個有效方法。|Try one effective method used by a skilled learner.
+讀書時想玩手機|自主管理力|立即滿足|優先完成目標|Wanting to use your phone: Seek instant pleasure → Prioritize your goals.|手機移開，專注25分鐘。|Put your phone away and focus for 25 minutes.
+父母不在家|自律力|放任自己|履行學習計畫|Being unsupervised: Ignore your plans → Keep your commitments.|自主完成一項原定任務。|Complete one planned task without supervision.
+短影音一直滑|注意力管理|被演算法控制|設定使用時間|Endless scrolling: Follow the algorithm → Set screen-time limits.|設定使用時間上限。|Set a time limit for short videos.
+半夜還想打電動|健康管理力|犧牲睡眠|保護睡眠|Gaming late at night: Sacrifice sleep → Protect your sleep.|設定停止娛樂與就寢時間。|Set a time to stop gaming and go to bed.
+想買流行商品|消費控制力|衝動購買|評估需求|Wanting trendy products: Buy impulsively → Check your needs.|等待24小時再決定。|Wait 24 hours before buying.
+壓力大想一直吃|飲食調節力|用食物處理情緒|辨識真正需求|Stress eating: Eat to cope → Identify your real needs.|辨識自己是飢餓、疲倦還是情緒不舒服。|Check whether you are hungry, tired, or emotionally upset.
+不想寫作業|行動維持力|拖延|先寫五分鐘|Avoiding homework: Procrastinate → Start with five minutes.|先寫五分鐘。|Start your homework for five minutes.
+想直接抄答案|誠信與學習力|追求方便|自己思考|Wanting to copy answers: Take shortcuts → Think independently.|先獨立思考三分鐘，再尋求提示。|Think independently for three minutes before asking for a hint.
+連假只想娛樂|生活平衡力|無限放鬆|安排學習與休息|Facing a long holiday: Play endlessly → Balance study and rest.|安排一項學習任務與合理休息。|Plan one learning task and enough rest.
+不想遵守自己的計畫|自我治理力|跟著心情走|調整並履行計畫|Losing motivation: Follow your mood → Adjust and follow your plan.|調整成今天可以完成的版本。|Adjust your plan to something achievable today.
+作業太多|優先排序力|忙亂|先做重要任務|Having too much homework: Panic → Prioritize important tasks.|列出今天最重要的三件事。|List your three most important tasks today.
+段考只剩三天|時間配置力|毫無計畫|集中高價值內容|Having limited exam time: Study randomly → Focus on key topics.|優先複習最需要加強的內容。|Review the topics that need the most improvement.
+讀書計畫被打亂|應變力|直接放棄|重新安排|Facing disrupted plans: Give up → Make a new schedule.|花三分鐘重新安排。|Spend three minutes making a new plan.
+心情不好不想讀書|最低行動力|全面停擺|完成可負擔的小任務|Feeling upset: Stop everything → Complete a manageable task.|完成一項能力範圍內的小任務。|Complete one manageable task.
+不知道如何準備考試|任務拆解力|持續拖延|找出第一步|Not knowing where to start: Delay → Identify the first step.|寫出第一個具體動作。|Write down the first specific action.
+學測範圍太大|系統整理力|亂讀|分類、排序、複習|Facing a large exam syllabus: Study randomly → Organize and review.|將考試內容分成五個模組。|Divide the exam content into five modules.
+努力很久才有成果|延遲滿足力|提早放棄|追蹤小進步|Waiting for results: Quit early → Track small improvements.|記錄今天的一項微小進步。|Record one small improvement today.
+讀書一直被打斷|專注恢復力|跟著干擾走|回到原任務|Being interrupted: Follow distractions → Return to the task.|寫下中斷位置，再回到原任務。|Note where you stopped and return to the task.
+作業做到一半想放棄|完成能力|追求新鮮感|完成收尾|Leaving tasks unfinished: Chase novelty → Finish what you started.|完成一個段落再休息。|Finish one section before taking a break.
+每天都要背單字|流程優化力|機械死背|建立有效複習流程|Studying vocabulary daily: Memorize mechanically → Improve your review system.|建立固定的學習、測驗、複習流程。|Build a routine of learning, testing, and reviewing.
+朋友洩漏秘密|信任辨識力|報復|重新設定信任界線|Having secrets revealed: Seek revenge → Reset trust boundaries.|重新設定分享私人資訊的界線。|Reset your boundaries for sharing personal information.
+好朋友逐漸疏遠|關係調適力|強迫挽留|尊重變化|Growing apart: Force closeness → Accept change.|主動認識一位新同學。|Get to know one new classmate.
+幫助同學卻被利用|互惠辨識力|繼續犧牲|調整付出方式|Being taken advantage of: Keep sacrificing → Adjust your support.|拒絕一次不合理的要求。|Say no to one unreasonable request.
+朋友情緒失控|情緒界線力|跟著失控|保持冷靜|Facing an upset friend: Lose control too → Stay calm.|傾聽，但不跟著情緒起舞。|Listen without losing control of your own emotions.
+與不喜歡的同學同組|合作能力|拒絕合作|完成共同任務|Working with someone you dislike: Refuse cooperation → Focus on shared goals.|確認一項共同目標。|Identify one shared goal.
+朋友得到獎學金|祝福與學習力|嫉妒|欣賞與學習|Seeing a friend win a scholarship: Feel jealous → Appreciate and learn.|真誠說出一句祝福。|Offer one sincere congratulations.
+被同學排擠|自我保護力|勉強融入|尋求安全支持|Being excluded: Force yourself to fit in → Seek safe support.|向可信任的師長說明情況。|Tell a trusted adult what happened.
+朋友只在需要時找你|關係辨識力|無限付出|建立界線|Being contacted only for favors: Overgive → Set boundaries.|觀察關係是否具有雙向付出。|Observe whether the relationship is mutual.
+聽到同學八卦|資訊判斷力|跟著傳播|查證、不擴散|Hearing gossip: Spread it → Check facts and avoid spreading it.|今天不轉傳未經證實的消息。|Avoid sharing unverified information today.
+遇到困難需要幫忙|求助能力|害怕丟臉|主動求助|Needing help: Fear embarrassment → Ask for support.|主動向一個適合的人求助。|Ask an appropriate person for help.
+同學要求抄作業|責任界線力|盲目答應|教方法、不給抄|Being asked for answers: Agree blindly → Teach without allowing copying.|教他一道題的解題方法。|Teach your classmate how to solve one problem.
+朋友要求陪玩|拒絕能力|勉強答應|清楚說明安排|Facing unwanted invitations: Agree reluctantly → Explain your priorities.|清楚說明自己的時間安排。|Clearly explain your schedule.
+組員不做報告|責任辨識力|全部接手|重新分工|Facing lazy group members: Do everything → Clarify responsibilities.|寫下每個人的任務與期限。|List everyone's tasks and deadlines.
+答應的事情做不完|承諾管理力|逃避失聯|提前溝通|Being unable to keep a promise: Disappear → Communicate early.|提前通知並協商新期限。|Communicate early and agree on a new deadline.
+作弊沒被發現|誠信力|隱瞞|承認並修正|Getting away with cheating: Hide it → Take responsibility.|停止作弊並尋求適當補救。|Stop cheating and take appropriate corrective action.
+打破教室物品|責任承擔力|推卸責任|主動報告與補救|Breaking classroom property: Shift blame → Report and repair the damage.|主動報告並協助補救。|Report the damage and help make things right.
+朋友說不幫忙就絕交|心理界線力|被迫服從|合理拒絕|Facing emotional pressure: Give in → Say no when necessary.|練習說「我尊重你，但我不能答應」。|Say, “I respect you, but I can't agree to that.”
+遭受言語霸凌|安全保護力|默默忍耐|保留證據、尋求師長協助|Facing verbal bullying: Suffer silently → Document it and seek help.|保留證據，告知可信任的成人。|Keep evidence and tell a trusted adult.
+家人要求過多家務|責任協商力|壓抑需求|協商合理分工|Facing excessive chores: Suppress your needs → Negotiate fair duties.|與家人協商一項合理分工。|Negotiate a fair division of one household duty.
+擔任班長|權力治理力|命令同學|公平服務|Becoming class leader: Boss others around → Lead fairly.|公平處理一件班級事務。|Handle one class matter fairly.
+新證據推翻答案|認知開放力|維護面子|修正答案|Facing new evidence: Protect your pride → Update your answer.|寫出修正後的答案與依據。|Write your revised answer and its supporting evidence.
+題目資訊不足|不確定性管理力|亂猜|尋找線索|Having limited information: Guess blindly → Look for clues.|標記已知與未知條件。|Mark what is known and what is unknown.
+全班都選不同答案|獨立思考力|盲目跟隨|檢查證據|Facing majority opinion: Follow the crowd → Check the evidence.|回到題目尋找證據。|Return to the question and look for evidence.
+網紅推薦學習方法|批判思考力|盲目相信|實際驗證|Following influencer advice: Believe blindly → Test it yourself.|實際測試一次效果。|Test the recommended method once.
+兩位老師說法不同|多角度思考力|只接受一方|比較依據|Hearing conflicting explanations: Pick a side blindly → Compare evidence.|列出雙方的理由。|List the reasons behind both explanations.
+發現自己相信假消息|信念修正力|拒絕承認|更新認知|Discovering misinformation: Deny mistakes → Update your beliefs.|查證並修正錯誤資訊。|Verify the facts and correct the misinformation.
+預估90分卻考60分|預測校準力|怪題目太難|分析30分落差|Scoring below expectations: Blame the exam → Analyze the gap.|計算落差並找出原因。|Calculate the score gap and identify its causes.
+英文成績長期低落|結構思考力|只怪單字量|分析多重原因|Struggling with English: Blame vocabulary alone → Analyze multiple causes.|檢查單字、文法、閱讀、時間四項能力。|Check your vocabulary, grammar, reading, and time management.
+同學價值觀不同|差異理解力|立即否定|理解對方背景|Facing different values: Reject them → Understand their background.|先詢問對方為什麼這樣想。|Ask why the other person thinks differently.
+老師提問卻不知道|認知謙遜力|假裝知道|承認未知、主動學習|Not knowing an answer: Pretend to know → Admit it and learn.|勇敢說「我不知道，但我會查證」。|Say, “I don't know, but I'll find out.”
+想參加很多社團|機會成本意識|全部參加|選擇核心方向|Facing many clubs: Join everything → Choose your priorities.|列出每項活動的時間成本。|List the time cost of each activity.
+補習很久卻沒效果|沉沒成本辨識力|不甘心停止|評估未來效益|Attending ineffective classes: Stay because of past costs → Evaluate future benefits.|比較補習前後的實際成果。|Compare your results before and after tutoring.
+娛樂與考試衝突|長期決策力|只看眼前|考量未來結果|Choosing fun over exams: Seek immediate pleasure → Consider long-term goals.|寫下兩種選擇的可能後果。|Write down the possible consequences of both choices.
+不知道新讀書方法是否有效|風險管理力|全面更換|小規模測試|Trying a new study method: Change everything → Test it on a small scale.|先用五道新題測試。|Test the new method with five unfamiliar questions.
+收到特殊競賽邀請|機會辨識力|衝動參加|評估價值與時間|Receiving an opportunity: Accept impulsively → Evaluate its value and cost.|評估興趣、時間與學習價值。|Evaluate your interest, time, and learning benefits.
+考試剩最後五分鐘|快速決策力|慌亂作答|優先完成有把握的題目|Running out of exam time: Panic → Answer manageable questions first.|優先完成有把握的題目。|Answer the questions you are most confident about first.
+沒有完美的選組方案|現實決策力|無限猶豫|選擇可行方向|Having no perfect option: Hesitate endlessly → Choose a workable path.|列出三項最重要的選擇標準。|List your three most important decision criteria.
+選錯讀書策略|復盤能力|逃避檢討|分析決策過程|Making a poor study decision: Avoid reflection → Review your reasoning.|寫下下次要避免的一個錯誤。|Write down one mistake to avoid next time.
+想挑戰高難度競賽|風險報酬判斷力|盲目樂觀|評估準備成本|Entering a difficult contest: Be blindly optimistic → Assess preparation costs.|制定一週的小規模準備計畫。|Create a one-week trial preparation plan.
+學測考試制度改變|策略迭代力|沿用舊方法|更新備考策略|Facing exam changes: Keep old methods → Update your preparation.|查閱官方資訊並更新讀書計畫。|Check official information and update your study plan.
+零用錢有限|預算管理力|隨意花費|區分需要與想要|Having limited pocket money: Spend randomly → Separate needs from wants.|記錄今天所有支出。|Record all your spending today.
+收到壓歲錢|財富管理力|立即花光|規劃儲蓄與支出|Receiving gift money: Spend it all → Plan savings and spending.|規劃儲蓄、學習與娛樂預算。|Plan your savings, learning, and entertainment budget.
+父母減少零用錢|財務適應力|抱怨|調整消費習慣|Receiving less pocket money: Complain → Adjust spending habits.|找出一項可減少的非必要支出。|Identify one unnecessary expense to reduce.
+買到不實用的東西|消費復盤力|繼續亂買|建立購買標準|Making a bad purchase: Repeat the mistake → Improve buying decisions.|建立三項購買標準。|Create three purchasing criteria.
+同學向你借錢|財務界線力|礙於人情|評估風險|Being asked for money: Agree under pressure → Consider the risks.|先確認金額、用途與還款安排。|Check the amount, purpose, and repayment plan.
+同學都買名牌|消費獨立力|盲目跟風|根據需求選擇|Seeing classmates buy brands: Follow trends → Buy according to your needs.|列出自己真正需要的功能。|List the features you actually need.
+遊戲推出限時優惠|行銷辨識力|害怕錯過|檢查真實價值|Facing limited-time offers: Fear missing out → Check real value.|關閉頁面，稍後再評估。|Close the page and reconsider later.
+零用錢提前花完|財務修正力|繼續借錢|重新編列預算|Running out of money: Keep borrowing → Revise your budget.|制定下週支出上限。|Set a spending limit for next week.
+網路出現快速賺錢機會|防詐能力|相信高報酬|查證合法性|Seeing easy-money offers: Believe promises → Check legitimacy.|不轉帳、不提供個資，先請成人協助查證。|Do not transfer money or share personal data; ask an adult to verify it.
+想買昂貴設備|長期儲蓄力|要求父母立即購買|建立儲蓄計畫|Wanting expensive equipment: Demand it now → Create a savings plan.|計算每週需要存多少錢。|Calculate how much you need to save each week.
+報告受到老師否定|成果改善力|情緒對抗|檢查品質|Receiving negative feedback: Argue emotionally → Improve your work.|修改一項內容並重新檢查。|Revise one part of your presentation and check it again.
+同學技能比自己強|能力升級力|嫉妒|學習技巧|Seeing stronger skills: Feel jealous → Learn new techniques.|練習一項新技巧。|Practice one new skill.
+申請社團幹部被拒絕|需求辨識力|否定自己|理解選拔標準|Being rejected for a position: Doubt yourself → Understand the criteria.|了解一項選拔標準。|Find out one selection criterion.
+學習成果沒有進展|學習模型更新力|重複舊方法|測試新策略|Facing stagnant progress: Repeat old methods → Test new strategies.|找出一項可以測量的改善指標。|Identify one measurable improvement target.
+同時準備多項活動|流程管理力|全部自己做|分工與排序|Handling many activities: Do everything alone → Delegate and prioritize.|取消或延後一項低優先任務。|Cancel or postpone one low-priority task.
+沒有錄取理想營隊|機會重建力|認為沒有希望|尋找替代機會|Missing a desired program: Lose hope → Find alternatives.|搜尋兩個替代學習機會。|Find two alternative learning opportunities.
+參加競賽失敗|經驗轉化力|只看名次|提取可用經驗|Losing a competition: Focus only on ranking → Learn from experience.|整理三項可重複使用的經驗。|List three lessons you can use again.
+作品被同學指出缺點|品質改善力|拒絕意見|修正作品|Receiving project feedback: Reject comments → Improve your work.|完成一個改良版本。|Create an improved version of your work.
+其他同學進步很快|差異化能力|盲目模仿|建立自己的優勢|Seeing others improve quickly: Copy blindly → Develop your strengths.|寫下自己的三項優勢。|List three of your own strengths.
+能力快速提升|成長治理力|過度自信|建立穩定訓練|Improving rapidly: Become overconfident → Maintain consistent practice.|建立下一階段的訓練目標。|Set a goal for your next stage of training.
+父母不同意選組|自主決策力|盲目服從或反抗|說明理由|Disagreeing with parents: Obey or rebel blindly → Explain your reasoning.|準備三項支持自己選擇的理由。|Prepare three reasons for your preferred academic track.
+父母發生爭吵|情緒界線力|認為是自己的責任|尋求適當支持|Witnessing parental conflict: Blame yourself → Seek appropriate support.|提醒自己不必承擔成人的衝突。|Remind yourself that adult conflicts are not your responsibility.
+父母因成績失望|溝通能力|逃避談話|提出改善計畫|Disappointing your parents: Avoid discussion → Present an improvement plan.|提出一份七天改善計畫。|Present a seven-day improvement plan.
+父母限制手機|規則協商力|偷偷違反|協商合理使用時間|Facing phone restrictions: Break rules secretly → Negotiate reasonable limits.|提出合理的使用時間表。|Suggest a reasonable phone-use schedule.
+家中長輩生病|同理與照顧力|不知所措|提供能力範圍內的幫助|Having an ill family member: Feel helpless → Offer manageable support.|完成一件能力範圍內的照顧任務。|Complete one manageable caregiving task.
+家人過度依賴自己|責任辨識力|承擔一切|尋求成年人協助|Facing excessive family demands: Carry everything → Seek adult support.|向可信任的成人說明自己的負擔。|Tell a trusted adult about the pressure you face.
+家庭經濟出現困難|資源適應力|羞愧比較|善用可取得的資源|Facing financial hardship: Feel ashamed → Use available resources.|了解一項可申請的學習補助。|Learn about one available form of educational support.
+父母不理解自己的夢想|差異溝通力|激烈對抗|提出具體計畫|Having misunderstood dreams: Fight emotionally → Present a concrete plan.|整理一份具體的探索計畫。|Create a practical plan to explore your dream.
+兄弟姊妹待遇不同|公平協商力|累積怨恨|表達需求|Facing unequal treatment: Build resentment → Express your needs.|用平靜語言表達自己的需求。|Express your needs calmly.
+家庭發生重大變故|生活重建力|獨自承受|整合師長與親友支持|Facing a family crisis: Suffer alone → Build a support network.|建立一份可信任的求助名單。|Make a list of trusted people you can ask for help.
+喜歡的人不理自己|情感獨立力|反覆追逐|尊重對方選擇|Being ignored by someone you like: Chase them → Respect their choice.|停止反覆傳訊息，完成自己的任務。|Stop sending repeated messages and focus on your own tasks.
+朋友不認同自己的想法|人格自主力|放棄自我|尊重差異|Facing disagreement: Lose yourself → Respect differences.|練習尊重差異而不放棄觀點。|Practice respecting differences without abandoning your views.
+交往對象情緒失控|安全界線力|忍受攻擊|保護自己、尋求協助|Facing an aggressive partner: Tolerate abuse → Protect yourself and seek help.|離開不安全情境並尋求支持。|Leave unsafe situations and seek support.
+朋友不再信任自己|信任修復力|空口保證|用行動修復|Losing someone's trust: Make empty promises → Rebuild trust through actions.|完成一項具體的補救行動。|Take one concrete action to repair trust.
+喜歡的人選擇別人|現實接納力|報復或糾纏|尊重選擇|Facing romantic rejection: Seek revenge or cling → Respect the decision.|尊重對方決定，不糾纏。|Respect their decision and avoid unwanted contact.
+好朋友興趣改變|關係更新力|強迫一致|接受不同方向|Having different interests: Force agreement → Accept different paths.|探索一項自己的新興趣。|Explore one new interest of your own.
+友誼只有自己付出|互惠辨識力|無限犧牲|重新評估關係|Facing one-sided friendship: Overgive → Reevaluate the relationship.|檢查雙方是否互相尊重。|Check whether the relationship involves mutual respect.
+經歷失戀|情感復原力|否定人生|重建生活節奏|Experiencing heartbreak: Lose your sense of worth → Rebuild daily routines.|完成一項照顧身心的活動。|Do one activity that supports your well-being.
+感情影響學業|目標管理力|放棄學習|重新安排優先順序|When romance affects studies: Neglect schoolwork → Reset priorities.|保留固定且不受干擾的讀書時間。|Protect a regular, uninterrupted study period.
+建立新的友誼|關係選擇力|複製舊模式|建立健康互動|Starting a new friendship: Repeat old patterns → Build healthy interactions.|觀察對方是否尊重承諾與界線。|Observe whether the person respects commitments and boundaries.
+身體不舒服|健康覺察力|忽略症狀|告知師長、適當就醫|Feeling unwell: Ignore symptoms → Tell an adult and seek care.|記錄症狀並告知師長或家人。|Record your symptoms and tell a trusted adult.
+上課一直疲倦|能量管理力|硬撐|檢查睡眠與健康狀況|Feeling tired in class: Push through → Check sleep and health.|記錄昨晚睡眠時間。|Record how much you slept last night.
+晚上睡不好|生活節律管理力|繼續熬夜|建立規律作息|Sleeping poorly: Stay up late → Build a regular routine.|睡前30分鐘停止非必要螢幕使用。|Avoid unnecessary screen use for 30 minutes before bed.
+對體重不滿意|身體照顧力|極端節食|建立健康習慣|Disliking your weight: Follow extreme diets → Build healthy habits.|今天專注規律飲食與健康活動。|Focus on regular meals and healthy activity today.
+運動受傷|健康決策力|勉強訓練|休息與適當評估|Getting injured: Keep pushing → Rest and seek assessment.|停止造成疼痛的活動，必要時就醫。|Stop activities that cause pain and seek care if needed.
+體育成績停滯|訓練更新力|盲目增加強度|調整訓練方法|Facing a fitness plateau: Train harder blindly → Adjust your training.|記錄訓練方式與恢復情況。|Record your training and recovery.
+健康檢查異常|風險辨識力|恐慌或忽略|尋求專業評估|Receiving abnormal test results: Panic or ignore them → Seek professional advice.|準備一個想詢問醫師的問題。|Prepare one question for your healthcare professional.
+需要規律服藥|健康管理力|自行停藥|遵循醫療指導|Needing regular medication: Stop on your own → Follow medical guidance.|依醫療指示設定用藥提醒。|Set medication reminders according to medical guidance.
+網路流傳健康偏方|證據判斷力|盲目相信|查證安全性|Seeing health claims online: Believe blindly → Check evidence and safety.|查詢一個可信任的醫療來源。|Check one reliable medical source.
+身體能力不如同學|個別化訓練力|過度比較|依自身條件進步|Having different physical abilities: Compare excessively → Improve at your own pace.|設定符合自身條件的運動目標。|Set a fitness goal appropriate for your abilities.
+段考前過度焦慮|壓力管理力|不斷擔心|拆解準備任務|Feeling exam anxiety: Worry endlessly → Break preparation into steps.|列出三項今天可以控制的準備工作。|List three preparation tasks you can control today.
+長期情緒低落|心理求助力|獨自忍耐|尋求可信任的成人或專業協助|Experiencing persistent low mood: Suffer alone → Seek trusted or professional support.|向輔導老師或可信任的成人求助。|Reach out to a counselor or trusted adult.
+讀書壓力大到失眠|恢復管理力|繼續熬夜|調整負荷、尋求協助|Losing sleep over schoolwork: Push harder → Reduce overload and seek help.|減少一項非必要任務。|Remove one unnecessary task from your schedule.
+考試時大腦一片空白|臨場調節力|陷入恐慌|穩定呼吸、先做簡單題|Going blank during an exam: Panic → Breathe steadily and start with easier questions.|放慢呼吸，先做一道簡單題。|Breathe slowly and start with an easier question.
+害怕上台演講|漸進訓練力|全面逃避|從小規模練習開始|Fearing public speaking: Avoid it completely → Practice in small steps.|對著鏡子練習30秒。|Practice speaking in front of a mirror for 30 seconds.
+課業壓力超過負荷|資源整合力|獨自硬撐|尋求老師與家人支持|Feeling academically overwhelmed: Struggle alone → Seek support.|向老師提出一個具體的求助需求。|Ask your teacher for one specific form of help.
+補習與作業排得太滿|負荷管理力|無限增加任務|重新安排休息|Having an overloaded schedule: Add more tasks → Make time for recovery.|保留30分鐘不安排任務的時間。|Leave 30 minutes free from scheduled tasks.
+朋友有嚴重心理困擾|支持與界線力|認為自己必須救他|陪伴並尋求成人協助|Supporting a struggling friend: Try to fix everything → Offer support and involve trusted adults.|陪伴並協助聯繫可信任的成人。|Offer support and help your friend contact a trusted adult.
+長期努力後感到耗竭|身心恢復力|責怪自己懶惰|降低負荷、適當休息|Feeling burned out: Blame yourself → Reduce overload and recover.|安排適當休息，不再額外增加負荷。|Make time for recovery without adding extra demands.
+遇到無法立即解決的困難|耐心與求助力|陷入絕望|尋求支持、分步處理|Facing unresolved difficulties: Lose hope → Seek support and take small steps.|寫下一個可行步驟及一個求助對象。|Identify one manageable step and one person who can help.
+剛進入高中|環境適應力|等待別人安排|主動認識環境|Entering high school: Wait passively → Explore actively.|認識一個校園資源。|Discover one useful school resource.
+重新編班|社交適應力|只依賴舊朋友|建立新連結|Changing classes: Cling to old friends → Build new connections.|主動與一位新同學交談。|Start a conversation with one new classmate.
+換了一位英文老師|教學適應力|抱怨不同|調整學習方式|Getting a new teacher: Complain about differences → Adapt your learning.|找出新老師重視的一項學習要求。|Identify one learning expectation of your new teacher.
+人工智慧快速發展|科技學習力|害怕被取代|學會善用工具|Facing rapid AI development: Fear replacement → Learn to use new tools.|學習一項新的AI應用技巧。|Learn one new way to use AI effectively.
+人工智慧能快速寫作文|高階思考力|直接複製|分析、修改、驗證|Using AI for essays: Copy directly → Analyze, revise, and verify.|找出並修正AI作文中的三個問題。|Identify and correct three problems in an AI-generated essay.
+網路資訊太多|資訊篩選力|無限瀏覽|集中可信資訊|Facing information overload: Browse endlessly → Focus on reliable information.|選擇三個可信任的資訊來源。|Choose three reliable information sources.
+學習APP突然故障|備援能力|停止學習|使用替代工具|Facing app failure: Stop studying → Use alternative tools.|使用紙本或其他替代工具完成任務。|Complete your task using an alternative tool.
+重要報告檔案遺失|資料治理力|依賴單一設備|建立備份|Losing a project file: Rely on one device → Create backups.|建立一份雲端或離線備份。|Create a cloud or offline backup.
+颱風地震影響生活|安全應變力|慌亂|遵循安全指引|Facing natural disasters: Panic → Follow safety instructions.|確認學校與家中的安全應變方式。|Review emergency procedures at school and home.
+未來職業快速改變|趨勢適應力|只依賴學歷|培養可轉移能力|Facing changing careers: Rely only on degrees → Build transferable skills.|研究一項可跨領域使用的能力。|Research one transferable skill.
+沒有昂貴補習資源|資源整合力|抱怨不公平|善用學校與免費資源|Having limited tutoring resources: Complain → Use available learning resources.|找到一項免費學習資源。|Find one free learning resource.
+聽不懂老師講解|需求表達力|默默放棄|提出具體問題|Not understanding a lesson: Give up silently → Ask specific questions.|提出一個具體問題。|Ask one specific question.
+組員能力不同|分工設計力|互相責怪|依優勢分配任務|Having teammates with different abilities: Blame others → Assign tasks by strengths.|找出每位組員的一項優勢。|Identify one strength in each teammate.
+組員突然退出|備援能力|全面停擺|重新安排人力|Losing a teammate: Stop working → Reorganize responsibilities.|重新分配尚未完成的任務。|Redistribute unfinished tasks.
+小組評分不公平|制度協商力|私下抱怨|提出合理證據|Facing unfair group grading: Complain privately → Present relevant evidence.|整理具體事實並向老師反映。|Collect relevant facts and discuss them with your teacher.
+遇到不會的題目|外部智慧整合力|獨自卡住|善用老師、同學與AI|Getting stuck on a question: Struggle alone → Use available support.|先自行思考，再利用AI或老師取得提示。|Think independently before seeking hints from AI or a teacher.
+小組工作都由自己完成|授權能力|控制一切|建立分工與檢核|Doing all group work: Control everything → Delegate and check progress.|交付一項明確任務給組員。|Assign one clear task to a teammate.
+組員意見不合|團隊協調力|互相攻擊|確認共同目標|Facing team disagreements: Attack each other → Clarify shared goals.|共同寫下一個團隊目標。|Write down one shared team goal.
+小組得到獎金|利益分配力|爭奪成果|公平協商|Winning a team prize: Fight over rewards → Share fairly.|協商一套公平分配方式。|Agree on a fair way to share the reward.
+獲得更多學習資源|資源槓桿力|囤積資料|轉化成實際能力|Receiving more resources: Collect materials → Turn them into skills.|將一份資料轉化成五道練習題。|Turn one learning resource into five practice questions.
+英文成績大幅進步|持續進化力|停止努力|建立下一階段目標|Making major progress: Stop trying → Set your next goal.|找出下一個需要突破的能力。|Identify the next skill you need to develop.
+獲得獎學金|資源治理力|立即揮霍|投資學習與未來|Winning a scholarship: Spend impulsively → Invest in learning and your future.|規劃一項長期學習用途。|Plan one long-term educational use for the money.
+成為班上風雲人物|人格穩定力|追求掌聲|維持核心價值|Becoming popular: Chase attention → Stay true to your values.|主動肯定一位較少受到注意的同學。|Recognize one classmate who receives less attention.
+很多社團邀請加入|聚焦能力|全部接受|選擇重要方向|Receiving many invitations: Accept everything → Focus on priorities.|選出最符合目標的一項。|Choose the invitation that best supports your goals.
+同學經常請你教英文|賦能能力|直接給答案|教會對方方法|Helping classmates: Give answers → Teach problem-solving methods.|教一個方法，再讓對方獨立作答。|Teach one method and let your classmate solve a problem independently.
+擔任社團社長|領導治理力|命令別人|建立公平制度|Leading a club: Give orders → Build fair systems.|建立一項透明的團隊規則。|Create one transparent team rule.
+老師給予特殊待遇|公平意識|濫用特權|尊重共同規則|Receiving special treatment: Abuse privileges → Respect shared rules.|確認自己沒有損害他人的權益。|Check that your privilege does not harm others' rights.
+能影響其他同學|倫理自律力|操控別人|尊重他人選擇|Having influence: Manipulate others → Respect their choices.|鼓勵對方自己做決定。|Encourage others to make their own decisions.
+曾經第一名卻退步|身分彈性|否定現實|重新檢查方法|Losing your top ranking: Deny reality → Review your methods.|分析三道錯題，不用排名否定自己。|Analyze three mistakes without judging yourself by your ranking.
+畢業即將交接社團|系統傳承力|只靠個人經驗|留下流程與方法|Handing over club leadership: Keep knowledge to yourself → Document useful processes.|寫下一份簡單的工作流程。|Write a simple guide for the next leader.
+失去重要親友|悲傷調適力|壓抑感受|允許哀傷、尋求支持|Losing a loved one: Suppress grief → Allow grief and seek support.|允許自己悲傷，與可信任的人談談。|Allow yourself to grieve and talk to someone you trust.
+遺失重要物品|損失處理力|持續自責|尋找、補救、預防|Losing important belongings: Blame yourself → Recover and prevent future loss.|完成尋找、補救與預防三個步驟。|Search for it, address the loss, and prevent recurrence.
+失去班級幹部身分|自我重建力|認為自己沒價值|尋找其他貢獻方式|Losing a leadership role: Feel worthless → Find new ways to contribute.|找出一項仍然可以貢獻的事情。|Find one way you can still contribute.
+好朋友轉學|關係轉換力|拒絕接受|維持適當聯繫、建立新關係|Having a friend transfer: Resist change → Stay connected and build new friendships.|表達祝福並尊重彼此的新生活。|Wish your friend well and respect your new paths.
+高中即將畢業|人生方向規劃力|害怕未來|探索下一階段|Approaching graduation: Fear the future → Explore your next steps.|探索一個科系或職業方向。|Explore one university major or career path.
+進入青春期|身心適應力|否定變化|理解與照顧自己|Experiencing adolescence: Reject changes → Understand and care for yourself.|了解一項正確的青春期健康知識。|Learn one accurate fact about adolescent health.
+學業陷入低谷|學習重建力|認為沒有希望|從基礎逐步重建|Facing academic setbacks: Lose hope → Rebuild from the basics.|完成五道基礎題，重新建立學習節奏。|Complete five basic questions to rebuild your learning routine.
+沒有錄取理想大學|目標重構力|認為人生結束|探索替代路線|Missing your dream university: Think life is over → Explore alternative paths.|整理三條替代升學路線。|List three alternative educational pathways.
+錯過重要報名期限|現實接納力|反覆懊悔|尋找補救與預防方法|Missing a deadline: Regret endlessly → Find solutions and prevent recurrence.|建立行事曆與提前提醒機制。|Create a calendar with advance reminders.
+發現人生不會永遠順利|生命韌性|害怕變化|培養適應與求助能力|Realizing life is unpredictable: Fear change → Build adaptability and seek support.|寫下三項可以依靠的支持資源。|List three sources of support you can rely on.
+原本相信的觀念被挑戰|信念更新力|拒絕思考|重新檢查證據|Having beliefs challenged: Refuse to think → Reexamine the evidence.|找出一項支持與一項反對的證據。|Find one piece of evidence for and one against your belief.
+不知道為什麼要讀書|目標建構力|被動學習|尋找個人意義|Questioning the purpose of studying: Learn passively → Find personal meaning.|寫下三項自己想擁有的未來能力。|List three abilities you want to develop for your future.
+生活只剩讀書與娛樂|生命創造力|追求刺激|發展興趣與貢獻|Feeling stuck in routine: Chase stimulation → Develop interests and contribute.|完成一件具有創造性或利他價值的事。|Do one creative activity or one thing that benefits others.
+發現選組方向不適合|路線修正力|因不甘心而堅持|重新評估方向|Choosing the wrong academic track: Stay out of regret → Reevaluate your path.|重新檢查興趣、能力與未來方向。|Reevaluate your interests, abilities, and future direction.
+個人利益與班級利益衝突|價值整合力|只顧自己|尋找共同利益|Facing personal and group conflicts: Think only of yourself → Seek shared benefits.|提出一個兼顧雙方需求的方案。|Suggest a solution that considers both personal and class needs.
+教同學卻讓他更依賴|高階利他力|直接給答案|培養自主能力|Creating dependency through help: Give answers → Build independence.|改用提問引導他找出答案。|Use guiding questions to help your classmate find the answer.
+無法控制別人的想法|控制邊界辨識力|強迫改變別人|改善自己的選擇|Being unable to control others: Force change → Improve your own choices.|列出三項自己可以控制的行動。|List three actions within your control.
+人生沒有標準答案|自主建構力|等待別人決定|建立判斷能力|Facing questions without clear answers: Wait for others → Develop your own judgment.|建立三項自己的決策標準。|Create three personal decision criteria.
+發現自己的思考方式有問題|高階學習力|只修改答案|更新思考規則|Discovering flawed thinking: Change answers only → Improve thinking processes.|修改一條原本的判斷規則。|Revise one of your existing thinking rules.
+世界持續快速變化|終身重構力|依賴過去經驗|持續學習、驗證與更新|Facing a changing world: Depend on old experience → Keep learning, testing, and updating.|學習一項新知識，實作一次並記錄結果。|Learn something new, apply it, and record the result.
+</script>
+
+<script type="text/plain" id="d-strat">
+G|第一組｜覺察與解構|Awareness and Analysis
+S|觸發點辨識法|Trigger Identification
+策|找出什麼情境最容易啟動舊模式。|Identify what triggers your old patterns.
+核|找出什麼情境容易啟動舊模式。|Identify what triggers your old patterns.
+舊|老師一批評，我就想頂嘴。|I talk back whenever my teacher criticizes me.
+新|辨識觸發點，再選擇反應。|Identify the trigger before choosing a response.
+任|記錄今天的一個情緒觸發點。|Record one emotional trigger today.
+例|老師糾正我的答案|老師就是故意找我麻煩。|My teacher is picking on me.|我先確認老師指出了什麼問題。|I'll first identify the problem my teacher pointed out.
+例|媽媽詢問考試成績|她每次問成績，我就很煩。|I get annoyed whenever she asks about my grades.|我注意到成績是我的情緒觸發點。|I notice that questions about grades trigger my emotions.
+例|同學拿到比我高的分數|看到他考得好，我就不開心。|I feel upset whenever he scores higher than I do.|我需要辨識自己為什麼害怕比較。|I need to understand why comparisons bother me.
+練|記錄一個觸發點與自己的反應。|Record one trigger and your response.
+驗|下次遇到相同情境，能否更早發現舊模式？|Can I recognize the old pattern earlier next time?
+S|自動反應記錄法|Automatic Response Tracking
+策|記錄壓力出現後的想法、情緒與行動。|Track your thoughts, emotions, and actions under pressure.
+核|看見刺激、想法、情緒與行動之間的連結。|Recognize the connection between triggers, thoughts, emotions, and actions.
+舊|考不好→自責→放棄。|Poor grades → Self-blame → Giving up.
+新|考不好→分析→改善。|Poor grades → Analysis → Improvement.
+任|寫下一條自己的自動反應鏈。|Write down one automatic response chain.
+例|英文考不及格|我考不好，所以不想再讀了。|I failed, so I don't want to study anymore.|我發現失敗會讓我產生逃避行為。|I notice that failure makes me want to avoid studying.
+例|朋友沒有回訊息|他一定不喜歡我。|He must dislike me.|我正在把沒有回覆解讀成拒絕。|I'm interpreting silence as rejection.
+例|作業太多|反正寫不完，乾脆不寫。|I can't finish everything, so why bother?|我發現任務太多時，自己容易全面放棄。|I notice that I tend to give up when I feel overwhelmed.
+練|寫下一條「事件→想法→情緒→行動」。|Write down one event-thought-emotion-action chain.
+驗|能否辨識自己的自動反應順序？|Can I identify my automatic response sequence?
+S|底層信念挖掘法|Core Belief Exploration
+策|找出反應背後的真正信念。|Discover the belief behind your reaction.
+核|找出行為背後的隱藏信念。|Discover the hidden beliefs behind your behavior.
+舊|犯錯代表我沒有價值。|Making mistakes means I am worthless.
+新|犯錯提供改善的資訊。|Mistakes provide information for improvement.
+任|問自己「我為什麼會這樣想？」|Ask yourself, “Why do I think this way?”
+例|害怕上台報告|我不能出錯，大家會笑我。|I must not make mistakes, or everyone will laugh at me.|我不需要完美才能完成報告。|I don't have to be perfect to give a presentation.
+例|不敢問老師問題|問問題代表我很笨。|Asking questions means I'm stupid.|問問題可以幫助我消除理解上的缺口。|Asking questions helps me close gaps in my understanding.
+例|不敢拒絕朋友|拒絕別人就不是好朋友。|Saying no makes me a bad friend.|健康的友誼容許彼此擁有界線。|Healthy friendships allow both people to have boundaries.
+練|找出一個限制自己的底層信念。|Identify one limiting belief.
+驗|能否提出一個更符合事實的新信念？|Can I develop a more realistic belief?
+S|預測誤差辨識法|Prediction Error Detection
+策|比較原本的預測與實際結果。|Compare your predictions with actual results.
+核|比較自己原本的預測與真實結果。|Compare your predictions with actual outcomes.
+舊|拒絕別人一定會失去朋友。|Saying no will definitely cost me my friendships.
+新|合理拒絕也可能維持健康關係。|Setting reasonable boundaries can support healthy relationships.
+任|記錄一次「我以為……結果卻……」。|Record one example of “I expected..., but what happened was...”
+例|害怕英文演講|我一定會忘詞。|I'm definitely going to forget my lines.|我先練習，再用實際結果檢查預測。|I'll practice and test my prediction against the actual result.
+例|認為自己背不起單字|這十個單字我一定記不住。|I'll never remember these ten words.|我先測試間隔複習是否有效。|I'll test whether spaced repetition helps.
+例|害怕向老師求助|老師一定覺得我很麻煩。|My teacher will definitely think I'm annoying.|我可以先問一個具體問題，觀察實際回應。|I can ask one specific question and observe the actual response.
+練|記錄一次「原本預測→實際結果」。|Record one prediction and its actual outcome.
+驗|能否根據結果調整原本的預測？|Can I adjust my prediction based on the outcome?
+S|模式成本分析法|Pattern Cost Analysis
+策|計算舊模式消耗的時間、精力與資源。|Calculate the time, energy, and resources consumed by old patterns.
+核|看見舊模式消耗了哪些人生資源。|Recognize the resources consumed by old patterns.
+舊|滑手機只是放鬆一下。|I'm just relaxing on my phone.
+新|了解娛樂時間與機會成本。|Understand screen time and opportunity costs.
+任|計算今天花在非必要手機使用上的時間。|Calculate today's unnecessary screen time.
+例|每天滑手機三小時|滑手機只是放鬆而已。|I'm just relaxing on my phone.|我需要知道娛樂占用了多少學習與睡眠時間。|I need to know how much screen time affects my study and sleep.
+例|半夜打電動|少睡一點沒關係。|A little less sleep won't hurt.|熬夜可能降低明天的注意力與學習效率。|Staying up late may reduce tomorrow's focus and learning efficiency.
+例|一直抱怨同學|我要一直想他做錯了什麼。|I need to keep thinking about what he did wrong.|我可以把部分時間用來處理真正的問題。|I can use some of that time to address the actual problem.
+練|計算一個舊習慣消耗的時間。|Calculate the time consumed by one old habit.
+驗|能否將部分時間重新配置到重要目標？|Can I redirect some of that time toward an important goal?
+G|第二組｜中斷舊模式|Interrupting Old Patterns
+S|三秒暫停法|Three-Second Pause
+策|在刺激與反應之間創造選擇空間。|Create space between a stimulus and your response.
+核|在刺激與反應之間建立選擇空間。|Create space between a stimulus and your response.
+舊|被挑釁→立即反擊。|Get provoked → Fight back immediately.
+新|被挑釁→暫停→選擇回應。|Get provoked → Pause → Choose a response.
+任|情緒出現時，先停三秒。|Pause for three seconds before reacting.
+例|被同學挑釁|你再說一次試試看！|Say that again if you dare!|我不需要立即回擊。|I don't need to fight back immediately.
+例|被父母責備|你們根本不懂我！|You don't understand me at all!|我先冷靜，再說明我的想法。|I'll calm down before explaining my thoughts.
+例|考試看到難題|完蛋了，我一定不會。|I'm doomed. I can't solve this.|先停一下，找出已知線索。|Pause and identify the available clues.
+練|遇到刺激時，先停三秒。|Pause for three seconds before reacting.
+驗|能否避免一次不必要的衝動反應？|Can I avoid one unnecessary impulsive reaction?
+S|情緒命名法|Emotion Labeling
+策|將模糊的感受轉化成可以辨識的資訊。|Turn unclear feelings into identifiable information.
+核|將情緒轉化成可以理解的資訊。|Turn emotions into understandable information.
+舊|我就是討厭英文。|I simply hate English.
+新|我可能害怕再次失敗。|I may be afraid of failing again.
+任|說出今天最明顯的一種情緒。|Name your strongest emotion today.
+例|不想上英文課|我討厭英文。|I hate English.|我可能是害怕聽不懂。|I may be afraid of not understanding the lesson.
+例|看到朋友與別人聊天|我討厭他們。|I hate them.|我可能感到被忽略或孤單。|I may be feeling ignored or lonely.
+例|段考前很煩躁|所有事情都很討厭。|Everything is annoying.|我現在感到焦慮與疲倦。|I'm feeling anxious and tired right now.
+練|說出一種情緒及可能原因。|Name one emotion and its possible cause.
+驗|能否更準確地辨識自己的需求？|Can I identify my needs more accurately?
+S|身體調節法|Physical Regulation
+策|先調節身體的壓力反應，再處理問題。|Regulate your physical stress response before solving the problem.
+核|先調節身體狀態，再進行判斷。|Regulate your physical state before making decisions.
+舊|越緊張越慌亂。|The more nervous I get, the more I panic.
+新|放慢呼吸，重新集中注意力。|Slow my breathing and regain focus.
+任|進行一分鐘舒適而緩慢的呼吸。|Breathe slowly and comfortably for one minute.
+例|考試時心跳加快|我完蛋了，完全不能思考。|I'm doomed. I can't think at all.|我先放慢呼吸，再看下一題。|I'll slow my breathing and look at the next question.
+例|上台報告前手發抖|我一定做不到。|I definitely can't do this.|緊張是身體反應，我可以逐步開始。|Nervousness is a physical response. I can start gradually.
+例|讀書讀到很疲倦|我一定要繼續硬撐。|I must keep pushing myself.|適當休息可能幫助我恢復專注。|A proper break may help me regain focus.
+練|練習一分鐘舒適、緩慢的呼吸。|Practice slow, comfortable breathing for one minute.
+驗|調節後是否比較能專注或清楚思考？|Can I focus or think more clearly afterward?
+S|情境離開法|Strategic Withdrawal
+策|暫時離開容易引發失控的情境。|Step away from situations that may trigger harmful reactions.
+核|離開有害情境也是一種自主能力。|Leaving a harmful situation is also an act of agency.
+舊|一定要吵到自己贏。|I must win the argument.
+新|先保護自己，適當時再溝通。|Protect myself first and communicate when appropriate.
+任|辨識一個應該暫停或離開的情境。|Identify one situation where stepping away would help.
+例|同學一直挑釁|我一定要跟他吵到底。|I must argue until I win.|我可以離開，不必參與無效衝突。|I can walk away instead of joining a pointless conflict.
+例|網路留言互罵|我要證明他是錯的。|I need to prove him wrong.|我可以停止這場沒有價值的爭論。|I can stop this unproductive argument.
+例|朋友施加不合理壓力|我只能忍耐。|I have no choice but to tolerate it.|我可以離開並尋求可信任的人協助。|I can leave and seek help from someone I trust.
+練|辨識一個值得暫停或離開的情境。|Identify one situation worth stepping away from.
+驗|能否保護自己的安全與注意力？|Can I protect my safety and attention?
+S|刺激阻斷法|Trigger Reduction
+策|減少反覆啟動舊習慣的刺激。|Reduce cues that repeatedly trigger old habits.
+核|減少啟動舊模式的環境刺激。|Reduce environmental cues that trigger old patterns.
+舊|手機通知一響就查看。|Check my phone whenever it rings.
+新|關閉通知，保護專注力。|Turn off notifications and protect my attention.
+任|移除一項學習干擾。|Remove one distraction from your study environment.
+例|手機一直跳通知|我只看一下就好。|I'll just check it for a second.|我先關閉通知，完成學習。|I'll turn off notifications and finish studying.
+例|桌面堆滿雜物|我根本無法專心。|I can't concentrate at all.|我可以先整理桌面，減少干擾。|I can clear my desk to reduce distractions.
+例|睡前一直看短影音|再看最後一部。|Just one more video.|我設定停止時間，保護睡眠。|I'll set a stopping time to protect my sleep.
+練|移除一項容易啟動舊習慣的刺激。|Remove one cue that triggers an old habit.
+驗|干擾次數是否減少？|Have my distractions decreased?
+G|第三組｜重新建模|Mental Model Reconstruction
+S|語言重構法|Language Reframing
+策|用具有行動方向的語言取代自我否定。|Replace self-defeating language with action-oriented language.
+核|將限制性語言轉換成行動性語言。|Replace limiting language with action-oriented language.
+舊|我就是不會英文。|I'm just bad at English.
+新|我正在尋找更有效的學習方法。|I'm looking for more effective ways to learn English.
+任|改寫一句限制自己的語言。|Rewrite one self-limiting statement.
+例|英文閱讀看不懂|我的英文太爛了。|My English is terrible.|我需要練習長句拆解。|I need to practice breaking down long sentences.
+例|數學題目不會|我沒有數學天分。|I'm not talented at math.|我需要找出自己卡在哪個步驟。|I need to identify the step I'm struggling with.
+例|學測模考退步|我的未來完蛋了。|My future is ruined.|這次成績提醒我需要調整準備策略。|This result shows me that I need to adjust my preparation.
+練|改寫三句限制性語言。|Rewrite three self-limiting statements.
+驗|新語言是否帶出具體行動？|Does my new language lead to concrete action?
+S|事件重新定義法|Event Reframing
+策|改變自己對事件的解釋。|Change how you interpret an event.
+核|改變事件的解釋，而不是否認事件。|Change your interpretation without denying what happened.
+舊|考試失敗是羞辱。|Failing an exam is humiliating.
+新|考試失敗提供學習回饋。|Exam failure provides learning feedback.
+任|重新定義今天的一次挫折。|Reframe one setback today.
+例|考試答錯|錯題是失敗。|Wrong answers are failures.|錯題是能力缺口的線索。|Wrong answers are clues to gaps in my skills.
+例|老師要求重寫作文|老師否定我的能力。|My teacher is rejecting my ability.|重寫是改善文章品質的機會。|Rewriting is an opportunity to improve my essay.
+例|競賽沒有得獎|這次努力全部浪費了。|All my effort was wasted.|我可以保留經驗，改善下一次表現。|I can learn from this experience and improve next time.
+練|重新定義今天的一次挫折。|Reframe one setback today.
+驗|能否從挫折中提取一項有用資訊？|Can I extract one useful lesson from the setback?
+S|反例搜尋法|Counterexample Search
+策|尋找能挑戰舊信念的真實證據。|Find real evidence that challenges your old beliefs.
+核|尋找能挑戰舊信念的證據。|Find evidence that challenges your old beliefs.
+舊|我永遠背不起單字。|I will never remember vocabulary.
+新|不同方法可能產生不同結果。|Different methods may produce different results.
+任|找出一個不符合舊信念的真實例子。|Find one real counterexample to an old belief.
+例|認為自己記憶力很差|我什麼都記不住。|I can't remember anything.|我曾經記住歌詞，代表我在某些條件下可以記得很好。|I've memorized song lyrics before, so I can remember things under certain conditions.
+例|認為沒有人喜歡自己|所有人都討厭我。|Everyone hates me.|昨天有同學主動幫助我，事情可能沒有那麼絕對。|A classmate helped me yesterday, so things may not be that absolute.
+例|認為英文永遠不會進步|我永遠學不好英文。|I'll never get better at English.|我上次的單字測驗進步了五分。|My vocabulary test score improved by five points last time.
+練|找出一個挑戰舊信念的真實反例。|Find one real counterexample to an old belief.
+驗|是否願意降低對錯誤信念的確信程度？|Am I willing to become less certain about an inaccurate belief?
+S|多模型思考法|Multiple-Model Thinking
+策|同一件事情提出三種可能解釋。|Generate three possible explanations for the same event.
+核|同一事件可以有多種合理解釋。|One event can have several reasonable explanations.
+舊|朋友沒回訊息，就是討厭我。|My friend didn't reply because they dislike me.
+新|對方可能在忙、沒看到，或需要空間。|They may be busy, have missed the message, or need space.
+任|為一件不愉快的事提出三種解釋。|Generate three explanations for one unpleasant event.
+例|朋友沒有回訊息|他一定討厭我。|He must dislike me.|他可能在忙、沒看到，或需要自己的空間。|He may be busy, have missed the message, or need space.
+例|考試成績下降|我變笨了。|I've become less intelligent.|可能是睡眠不足、方法不對，或練習不夠。|It may be due to poor sleep, ineffective methods, or insufficient practice.
+例|老師今天表情嚴肅|老師一定對我不滿。|My teacher must be unhappy with me.|老師可能很累、正在思考，或有其他事情需要處理。|My teacher may be tired, thinking, or dealing with something else.
+練|為一件事情提出三種可能解釋。|Generate three possible explanations for one event.
+驗|是否能避免過早下結論？|Can I avoid jumping to conclusions?
+S|身分重構法|Identity Reframing
+策|將固定人格標籤轉換成可訓練的能力。|Replace fixed identity labels with trainable abilities.
+核|把固定標籤轉換成可以訓練的能力。|Replace fixed labels with trainable abilities.
+舊|我是一個懶惰的人。|I am a lazy person.
+新|我正在訓練行動啟動能力。|I am developing my ability to get started.
+任|改寫一個負面的自我標籤。|Rewrite one negative identity label.
+例|經常拖延|我就是懶惰。|I'm just lazy.|我需要訓練開始行動的能力。|I need to develop my ability to get started.
+例|英文口說不好|我不是學語言的料。|I'm not cut out for learning languages.|我正在訓練英文表達能力。|I'm developing my English-speaking skills.
+例|不擅長交朋友|我就是不合群。|I just don't fit in.|我可以逐步學習如何與人建立連結。|I can gradually learn how to connect with others.
+練|改寫一個負面自我標籤。|Rewrite one negative self-label.
+驗|是否開始訓練對應的能力？|Have I started developing the corresponding skill?
+G|第四組｜行動替換|Behavioral Replacement
+S|最小行動法|Smallest Action
+策|把新行為縮小到容易開始。|Make the new behavior small enough to begin easily.
+核|把任務縮小到現在就能開始。|Make the task small enough to start now.
+舊|等有動力再讀書。|Wait until I feel motivated.
+新|先開始，再培養動力。|Start first and build motivation.
+任|完成五分鐘的學習。|Study for five minutes.
+例|不想背單字|今天完全不想讀英文。|I don't feel like studying English today.|我先複習三個單字。|I'll start by reviewing three words.
+例|作文不知道怎麼寫|我根本寫不出來。|I can't write anything.|我先寫第一個句子。|I'll write the first sentence.
+例|房間太亂|東西太多，我不想整理。|There's too much stuff. I don't want to clean up.|我先整理書桌的一個角落。|I'll start with one corner of my desk.
+練|完成一個五分鐘內能開始的任務。|Start one task that takes no more than five minutes to begin.
+驗|是否縮短了從想做到開始做的時間？|Have I reduced the time between intention and action?
+S|如果—就公式|If-Then Planning
+策|預先設計壓力出現時的新反應。|Plan your response before a challenge occurs.
+核|預先設計觸發情境與新行動的連結。|Connect a future trigger with a planned action.
+舊|想滑手機就滑。|Use my phone whenever I feel like it.
+新|如果想滑手機，我就先完成一道題。|If I want to check my phone, then I will finish one question first.
+任|建立一條自己的如果—就規則。|Create one personal if-then rule.
+例|想滑手機|想滑就滑。|I'll use my phone whenever I want.|如果我想滑手機，我就先完成一道題。|If I want to check my phone, I'll finish one question first.
+例|遇到英文生字|看到生字就放棄閱讀。|I give up reading when I see unfamiliar words.|如果遇到生字，我就先找上下文線索。|If I see an unfamiliar word, I'll look for context clues.
+例|被同學批評|被批評就反擊。|I fight back whenever I'm criticized.|如果被批評，我就先確認對方的意思。|If I'm criticized, I'll first clarify what the person means.
+練|建立三條如果—就規則。|Create three personal if-then rules.
+驗|觸發點出現時，是否能執行預定行動？|Can I follow my planned action when the trigger appears?
+S|替代行為法|Behavior Substitution
+策|用具體的新行為取代舊行為。|Replace an old behavior with a specific new one.
+核|不是只停止舊行為，而是提供新行為。|Don't just stop an old behavior. Replace it with a better one.
+舊|遇到問題就抱怨。|Complain whenever problems arise.
+新|遇到問題就提出改善方案。|Suggest improvements whenever problems arise.
+任|把一次抱怨轉換成一個可行方案。|Turn one complaint into a practical solution.
+例|想抱怨作業太多|老師真的很煩。|My teacher is so annoying.|我先排列作業的優先順序。|I'll prioritize my assignments first.
+例|想抄同學答案|直接抄比較快。|Copying is faster.|我先請同學提供解題提示。|I'll ask my classmate for a hint instead.
+例|考不好想撕掉考卷|我不想再看到這張考卷。|I never want to see this test again.|我先找出三道值得分析的錯題。|I'll identify three mistakes worth analyzing.
+練|用一個有效行動替換一個無效行動。|Replace one unhelpful action with a useful one.
+驗|新行為是否實際改善問題？|Does the replacement behavior help solve the problem?
+S|習慣堆疊法|Habit Stacking
+策|把新習慣接在既有習慣後面。|Attach a new habit to an existing habit.
+核|利用既有習慣啟動新習慣。|Use existing routines to trigger new habits.
+舊|想到才背單字。|Study vocabulary only when I remember.
+新|刷牙後固定複習單字。|Review vocabulary after brushing my teeth.
+任|將一個新習慣連接到舊習慣。|Attach one new habit to an existing routine.
+例|經常忘記背單字|想到再背。|I'll study vocabulary when I remember.|刷牙後，我複習五個單字。|After brushing my teeth, I'll review five words.
+例|忘記整理錯題|有空再訂正。|I'll review my mistakes when I have time.|收到考卷後，我先分類三道錯題。|After receiving my test paper, I'll classify three mistakes.
+例|忘記準備隔天用品|明天早上再找。|I'll look for everything tomorrow morning.|睡前整理書包。|I'll pack my schoolbag before bed.
+練|建立一組舊習慣＋新習慣。|Connect one existing habit with a new one.
+驗|是否減少忘記執行的次數？|Do I forget the new habit less often?
+S|環境設計法|Environment Design
+策|讓新模式容易發生，讓舊模式不容易發生。|Make helpful behaviors easier and unhelpful behaviors harder.
+核|讓有效行動更容易發生。|Make effective actions easier to perform.
+舊|手機放桌上，依靠意志力。|Keep my phone nearby and rely on willpower.
+新|手機放遠，降低干擾。|Put my phone away to reduce distractions.
+任|改善一個學習環境的設計。|Improve one part of your study environment.
+例|讀書一直玩手機|我要靠意志力忍住。|I must resist using my willpower.|我把手機放到另一個房間。|I'll put my phone in another room.
+例|經常忘記複習英文|我必須努力記住要複習。|I must try harder to remember to review.|我把單字卡放在每天會看到的位置。|I'll put vocabulary cards somewhere I see every day.
+例|回家就想躺床|躺一下再讀書。|I'll lie down for a while before studying.|我先到書桌完成一個小任務。|I'll go to my desk and complete one small task first.
+練|重新設計一個生活環境。|Redesign one part of your environment.
+驗|新行動是否更容易開始與維持？|Is the new action easier to start and maintain?
+G|第五組｜壓力測試|Stress Testing
+S|情境模擬法|Scenario Simulation
+策|在真實挑戰到來前，先練習新反應。|Practice new responses before real challenges occur.
+核|先在安全環境練習，再面對真實挑戰。|Practice in a safe setting before facing real challenges.
+舊|遇到事情才臨時反應。|React without preparation.
+新|預先練習適當的回應方式。|Rehearse appropriate responses in advance.
+任|模擬一次安全的困難情境。|Rehearse one challenging situation in a safe setting.
+例|英文口試|考試當天再想辦法。|I'll figure it out on exam day.|我先和同桌模擬英文口試。|I'll practice a mock English interview with my partner.
+例|同學要求抄作業|到時候再決定怎麼拒絕。|I'll figure out how to refuse when it happens.|我先練習說「我可以教你，但不能讓你抄」。|I'll practice saying, “I can help you, but I can't let you copy.”
+例|大學面試|我不知道教授會問什麼。|I don't know what the professors will ask.|我先練習回答三個常見問題。|I'll practice answering three common questions.
+練|與同學模擬一個困難情境。|Rehearse one challenging situation with a classmate.
+驗|真實情境出現時，是否更有準備？|Am I better prepared when the real situation occurs?
+S|漸進式壓力測試法|Gradual Challenge Training
+策|從低難度開始，逐步提高挑戰。|Start with easy challenges and gradually increase difficulty.
+核|逐步增加難度，而不是直接承受最大壓力。|Increase difficulty gradually instead of facing maximum pressure immediately.
+舊|害怕英文演講，所以完全逃避。|Avoid English presentations because of fear.
+新|自己練習→同桌練習→小組報告→全班報告。|Practice alone → With a partner → In a group → In front of the class.
+任|完成一個比昨天稍具挑戰性的任務。|Complete a task that is slightly more challenging than yesterday's.
+例|害怕英文演講|我不敢在任何人面前說英文。|I'm afraid to speak English in front of anyone.|我先對自己朗讀，再對同桌說英文。|I'll read aloud alone before speaking to my partner.
+例|英文閱讀速度太慢|我一定要立刻達到學測速度。|I must immediately reach the required exam speed.|我先提高理解正確率，再逐步縮短時間。|I'll improve comprehension first, then gradually reduce reading time.
+例|無法長時間專注|我一定要一次讀兩小時。|I must study for two hours at once.|我先從十分鐘開始，再逐步延長。|I'll start with ten minutes and gradually increase the duration.
+練|選擇一個適度增加難度的任務。|Choose one task with a manageable increase in difficulty.
+驗|難度提高後，是否仍能維持有效表現？|Can I maintain effective performance as difficulty increases?
+S|相同情境重測法|Repeated Scenario Testing
+策|在相似情境中比較新舊反應。|Compare old and new responses in similar situations.
+核|用相似條件驗證新模式是否有效。|Test new patterns under comparable conditions.
+舊|每次被批評都立即反擊。|Fight back whenever criticized.
+新|先聽完，再判斷如何回應。|Listen first, then decide how to respond.
+任|記錄相似情境下的反應差異。|Record how your responses differ in similar situations.
+例|再次被老師糾正|上次我立即頂嘴。|Last time, I talked back immediately.|這次我先聽完，再提出問題。|This time, I'll listen first and then ask a question.
+例|再次遇到詞性題|上次我只看中文意思。|Last time, I only looked at the Chinese meaning.|這次我先判斷空格需要什麼詞性。|This time, I'll identify the required part of speech first.
+例|再次面對手機誘惑|上次我滑了半小時。|Last time, I scrolled for half an hour.|這次我先完成原定任務。|This time, I'll finish my planned task first.
+練|比較一次新舊反應。|Compare one old response with a new response.
+驗|在相似條件下，新模式的表現是否改善？|Does the new pattern perform better under similar conditions?
+S|陌生情境遷移法|Transfer Testing
+策|驗證新能力能否應用於不同環境。|Test whether a new ability works in different situations.
+核|驗證能力是否能跨人物、跨環境、跨領域使用。|Test whether skills transfer across people, environments, and domains.
+舊|只在老師面前能控制情緒。|Manage my emotions only in front of teachers.
+新|在家庭與人際關係中也能適當回應。|Respond appropriately in family and social situations too.
+任|將一項新能力應用到另一個生活領域。|Apply one new ability to another area of life.
+例|在學校學會冷靜|我只在老師面前控制情緒。|I only manage my emotions in front of teachers.|在家中，我也能冷靜表達需求。|I can express my needs calmly at home too.
+例|學會分析英文錯題|我只會訂正英文。|I only know how to review English mistakes.|我也能用錯因分析改善數學。|I can use error analysis to improve my math skills too.
+例|學會管理讀書時間|我只會安排考試準備。|I only know how to schedule exam preparation.|我也能規劃社團活動與休息時間。|I can also plan club activities and rest.
+練|把一項能力應用到另一個領域。|Apply one skill to a different area of life.
+驗|換了情境之後，能力是否仍然有效？|Does the skill remain effective in a different context?
+S|低監督測試法|Independent Performance Testing
+策|驗證沒有提醒與監督時，是否仍能自主行動。|Test whether you can act without reminders or supervision.
+核|驗證外部監督減少後，能力是否仍能自主運作。|Test whether skills remain effective with less external supervision.
+舊|老師不檢查就不背單字。|Skip vocabulary practice when the teacher does not check.
+新|為自己的目標主動學習。|Study independently for my own goals.
+任|完成一項沒有人要求的學習任務。|Complete one learning task without being told.
+例|老師沒有檢查單字|不檢查就不用背。|If there's no check, I don't need to study.|我背單字是為了自己的能力。|I study vocabulary to improve my own ability.
+例|父母不在家|終於可以一直玩手機。|Now I can use my phone all day.|我可以自主安排學習與娛樂。|I can manage my study and leisure time independently.
+例|假日沒有作業|沒有作業就不必學習。|No homework means no learning.|我可以安排自己感興趣的學習任務。|I can plan a learning activity that interests me.
+練|完成一項沒有人要求的任務。|Complete one task without being told.
+驗|沒有提醒與獎勵時，是否仍能自主行動？|Can I act independently without reminders or rewards?
+G|第六組｜回饋與內化|Feedback and Internalization
+S|量化回饋法|Measurable Feedback
+策|用具體數據觀察新模式是否有效。|Use measurable results to evaluate new patterns.
+核|用可觀察的結果驗證能力。|Use observable results to evaluate your abilities.
+舊|感覺自己有進步。|I feel that I have improved.
+新|用新題正確率驗證進步。|Measure improvement through accuracy on unfamiliar questions.
+任|記錄一項可以量化的成果。|Record one measurable result.
+例|覺得單字背熟了|我看過很多次，應該會了。|I've seen these words many times, so I probably know them.|我用不看答案的測驗檢查記憶。|I'll test my recall without looking at the answers.
+例|覺得閱讀能力進步|我感覺英文變好了。|I feel that my English has improved.|我比較同等難度文章的正確率與閱讀時間。|I'll compare accuracy and reading time on passages of similar difficulty.
+例|覺得自己更自律|我最近好像比較認真。|I seem to be more disciplined lately.|我記錄計畫完成率與實際專注時間。|I'll track task completion and actual focus time.
+練|記錄一項可以量化的成果。|Record one measurable result.
+驗|數據是否支持自己對進步的判斷？|Does the data support my judgment of improvement?
+S|錯誤復盤法|Error Review
+策|找出新模式失效的條件。|Identify the conditions under which a new pattern fails.
+核|找出模式失效的條件，再重新設計。|Identify when a pattern fails and redesign it.
+舊|又失敗了，我果然不行。|I failed again. I must be incapable.
+新|找出失效原因，再調整方法。|Identify the cause and adjust my method.
+任|分析一次失敗背後的兩個因素。|Identify two factors behind one failure.
+例|讀書計畫再次失敗|我果然沒有自律能力。|I really have no self-discipline.|我需要檢查任務量、睡眠與環境干擾。|I need to examine my workload, sleep, and distractions.
+例|英文閱讀又答錯|我就是看不懂。|I simply can't understand English.|我需要區分單字、句構與推論錯誤。|I need to distinguish vocabulary, sentence structure, and inference errors.
+例|再次與父母爭吵|我們永遠無法溝通。|We'll never be able to communicate.|我可以檢查溝通時間、語氣與雙方需求。|I can examine the timing, tone, and needs of both sides.
+練|找出一次失敗的兩個影響因素。|Identify two contributing factors behind one failure.
+驗|下次是否能調整至少一個失效條件？|Can I change at least one condition that contributed to the failure?
+S|即時正向回饋法|Immediate Positive Feedback
+策|完成新行為後，立即記錄成果。|Record your progress immediately after completing a new behavior.
+核|讓大腦看見新行動帶來的有效結果。|Recognize the benefits produced by new actions.
+舊|只注意自己做不好的地方。|Focus only on what I did wrong.
+新|同時辨識進步與不足。|Recognize both progress and areas for improvement.
+任|記錄今天的一項有效行動。|Record one effective action today.
+例|今天背了五個單字|才五個，根本沒什麼。|Only five words. That's nothing.|我完成了一次有效的記憶練習。|I completed one effective vocabulary practice session.
+例|考試從40分進步到55分|還是不及格，沒有用。|I still failed, so it doesn't matter.|我進步了15分，也知道下一步需要加強什麼。|I improved by 15 points and know what to work on next.
+例|成功拒絕不合理要求|這只是一件小事。|It was just a small thing.|我成功保護了一次自己的界線。|I successfully protected one of my boundaries.
+練|記錄一個有效行動及其結果。|Record one effective action and its outcome.
+驗|是否知道哪些新行為值得保留？|Do I know which new behaviors are worth keeping?
+S|間隔重測法|Spaced Retesting
+策|隔一段時間重新驗證能力是否保留。|Retest your ability after a period of time.
+核|驗證能力是否能在時間過後繼續保留。|Test whether skills remain available over time.
+舊|今天會做，就以為永遠會做。|Assume that knowing something today means knowing it forever.
+新|隔天、一週後、一個月後重新測試。|Retest after one day, one week, and one month.
+任|重測一項以前學過的能力。|Retest one previously learned skill.
+例|今天背完單字|今天會了，以後就會了。|I know them today, so I'll always know them.|我明天與一週後重新測驗。|I'll test myself tomorrow and again in a week.
+例|今天學會文法|老師講完，我就學會了。|The teacher explained it, so I've mastered it.|我三天後用陌生題目重新測試。|I'll test myself with unfamiliar questions in three days.
+例|今天成功控制情緒|我已經完全改變了。|I've completely changed.|我需要觀察未來幾次相似情境的反應。|I need to observe my responses in similar future situations.
+練|重測一項之前學過的能力。|Retest one previously learned skill.
+驗|隔了一段時間，是否仍能獨立完成？|Can I still perform the skill independently after some time?
+S|更新規則再更新法|Updating the Update Rules
+策|連原本的改善方法與評估標準也能重新檢查。|Reevaluate your improvement methods and evaluation criteria.
+核|連原本的目標、方法與評估標準都能重新檢查。|Reevaluate your goals, methods, and evaluation criteria.
+舊|每天背越多單字越好。|The more words I memorize, the better.
+新|重視提取率、理解力與應用能力。|Focus on recall, understanding, and application.
+任|找出一條需要修改的學習規則。|Identify one learning rule that needs revision.
+例|每天背很多單字卻不會用|背得越多就越厲害。|The more words I memorize, the better I become.|我應該重視提取率、詞性與實際應用。|I should focus on recall, word forms, and practical application.
+例|每天讀書時間很長|讀得越久，成績一定越好。|The longer I study, the better my grades will be.|我需要衡量理解程度、正確率與記憶保留。|I need to measure understanding, accuracy, and retention.
+例|只追求班級排名|只要超過別人，我就成功了。|As long as I outperform others, I'm successful.|我也需要培養自主學習、解決問題與持續更新的能力。|I also need to develop independent learning, problem-solving, and continuous improvement skills.
+練|修改一條已經不適用的學習規則。|Revise one learning rule that no longer works.
+驗|新的規則是否更能反映真正的能力？|Does the new rule better reflect my actual ability?
+</script>
+
+<script type="text/plain" id="d-daily">
+## 每日壓力測試｜六句雙語自我提問|Six Daily Self-Check Questions
+- ① 今天發生了什麼事？|What happened today?
+- ② 我原本的反應是什麼？|How did I usually respond?
+- ③ 我的反應造成什麼結果？|What result did my response produce?
+- ④ 哪個舊模式需要更新？|Which old pattern needs to change?
+- ⑤ 我現在能做什麼？|What can I do now?
+- ⑥ 我如何知道新方法更有效？|How can I tell whether the new method works better?
+## 每日LifeOS｜十大固定訓練|Ten Daily LifeOS Practices
+> 每天不需要完成200項任務，只需要從真實生活中選擇適合的壓力節點進行練習。
+- 01｜情緒訓練：停三秒。|Pause for three seconds before reacting.
+- 02｜認知訓練：查一項證據。|Check one piece of evidence.
+- 03｜學習訓練：分析一道錯題。|Analyze one mistake.
+- 04｜記憶訓練：不看答案回想五個單字。|Recall five words without looking at the answers.
+- 05｜專注訓練：遠離手機25分鐘。|Stay away from your phone for 25 minutes.
+- 06｜行動訓練：完成一件重要任務。|Complete one important task.
+- 07｜關係訓練：說一句尊重且真實的話。|Say something honest and respectful.
+- 08｜利他訓練：幫助一個人提升能力。|Help someone develop an ability.
+- 09｜健康訓練：安排適當運動、飲食與睡眠。|Make time for exercise, regular meals, and sleep.
+- 10｜更新訓練：找出一個需要改善的舊模式。|Identify one old pattern that needs improvement.
+## 每日四層自我更新卡|Daily Four-Level Update Card
+### ① 本體層｜我是誰？|Who am I?
+- 我是一個可以持續學習、選擇與更新的人。|I am someone who can keep learning, choosing, and growing.
+### ② 結構層｜問題出在哪裡？|Where is the problem?
+- □ 信念 Beliefs　□ 情緒 Emotions　□ 習慣 Habits　□ 方法 Methods　□ 環境 Environment　□ 關係 Relationships　□ 資源 Resources
+### ③ 機制層｜為什麼會產生這個結果？|Why did this happen?
+- 舊模式→舊行動→舊結果。|Old patterns → Old actions → Old results.
+- 新模式→新行動→新結果。|New patterns → New actions → New results.
+### ④ 行動層｜我現在可以做什麼？|What can I do now?
+- 找出一個可以立即執行的最小行動。|Identify one small action you can take now.
+## 107班｜每日放學前 Exit Ticket（30秒人生更新檢核）|Daily Exit Ticket
+- 日期 Date：＿＿＿＿　姓名 Name：＿＿＿＿
+- ① 今天遇到的壓力事件是什麼？|What challenge did I face today?
+- ② 我的舊反應模式是什麼？|What was my old response pattern?
+- ③ 我選擇了什麼新模式？|What new pattern did I choose?
+- ④ 我完成了什麼最小行動？|What small action did I take?
+- ⑤ 新行動產生了什麼結果？|What result did my new action produce?
+- ⑥ 明天我要更新什麼？|What will I improve tomorrow?
+## 107班｜每日 Exit Ticket（30秒更新檢核・勾選版）|Daily 30-Second Exit Ticket
+- □ 我今天發現了一個舊模式。|I identified one old pattern today.
+- □ 我今天中斷了一次不必要的自動反應。|I interrupted one unhelpful automatic response.
+- □ 我今天嘗試了一個新方法。|I tried one new method.
+- □ 我今天觀察了新方法的結果。|I observed the result of my new method.
+- □ 我知道下一次如何改善。|I know how to improve next time.
+> 每日任務是為了自我成長，不是為了公開比較或揭露私人問題。|These tasks support personal growth, not public comparison or disclosure of private problems.
+## 每日 Exit Ticket｜新模式更新實證卡|Daily Exit Ticket: Evidence of Pattern Updating
+- 日期 Date：＿＿＿＿
+- ① 壓力情境 Challenge：＿＿＿＿
+- ② 舊模式 Old Pattern：＿＿＿＿
+- ③ 舊信念 Old Belief：＿＿＿＿
+- ④ 新語法 New Self-Talk：＿＿＿＿
+- ⑤ 更新策略 Updating Strategy：＿＿＿＿
+- ⑥ 最小行動 Small Action：＿＿＿＿
+- ⑦ 原本預測 Expected Result：＿＿＿＿
+- ⑧ 實際結果 Actual Result：＿＿＿＿
+- ⑨ 預測誤差 Prediction Error：＿＿＿＿
+- ⑩ 下次修正 Next Adjustment：＿＿＿＿
+- ⑪ 新模式使用次數 Successful Applications：＿＿＿＿
+- ⑫ 下次重測時間 Next Retest：＿＿＿＿
+## 每日壓力測試更新卡（12問）|Daily Stress Test & Pattern Update Card
+- ① 今天發生了什麼事？|What happened today?
+- ② 什麼觸發了我的舊模式？|What triggered my old pattern?
+- ③ 我的自動反應是什麼？|What was my automatic response?
+- ④ 背後的舊信念是什麼？|What belief was behind my response?
+- ⑤ 我原本預測什麼結果？|What result did I expect?
+- ⑥ 實際發生了什麼結果？|What actually happened?
+- ⑦ 我要建立什麼新模式？|What new pattern do I want to develop?
+- ⑧ 我採用了什麼更新策略？|What updating strategy did I use?
+- ⑨ 我完成了什麼最小行動？|What small action did I take?
+- ⑩ 新模式產生了什麼結果？|What result did the new pattern produce?
+- ⑪ 我的新能力成熟度是第幾級？|What is my current level of mastery?
+- ⑫ 下一次我要如何測試與改善？|How will I test and improve next time?
+## 每日五軸能力評分|Five-Axis Daily Self-Assessment
+> 每軸0～2分，滿分10分。0分＝尚未練習；1分＝已經嘗試；2分＝完成行動並觀察結果。
+- ① 目標軸｜今天有沒有完成重要任務？|Goal｜Did I complete an important task?
+- ② 認知軸｜今天有沒有發現並修正錯誤？|Cognition｜Did I identify and correct a mistake?
+- ③ 價值軸｜今天有沒有創造對自己或他人有益的結果？|Value｜Did I create value for myself or others?
+- ④ 成長軸｜今天有沒有建立一項新能力？|Growth｜Did I develop a new ability?
+- ⑤ 自控軸｜今天有沒有自主選擇自己的行動？|Self-Control｜Did I make conscious choices about my actions?
+- 今日得分：＿＿／10
+> 分數只用來觀察成長，不用來評價人格或公開排名。
+## 107班｜每日五分鐘新模式訓練|Five-Minute Daily Pattern Training
+- ① 第1分鐘｜記錄一個壓力情境。|Minute 1: Record one challenging situation.
+- ② 第2分鐘｜辨識一個舊反應。|Minute 2: Identify one old response.
+- ③ 第3分鐘｜寫出一句新語法。|Minute 3: Write one new self-talk statement.
+- ④ 第4分鐘｜設計一個最小行動。|Minute 4: Design one small action.
+- ⑤ 第5分鐘｜設定下一次驗證標準。|Minute 5: Set a criterion for the next test.
+## 每週七天能力訓練|Seven-Day Life Skills Training
+- 星期一｜情緒日：練習一次冷靜回應。|Monday｜Practice one calm response.
+- 星期二｜學習日：分析三道錯題。|Tuesday｜Analyze three mistakes.
+- 星期三｜自律日：完成一次25分鐘專注訓練。|Wednesday｜Complete one 25-minute focus session.
+- 星期四｜關係日：練習一次有效溝通。|Thursday｜Practice one effective conversation.
+- 星期五｜認知日：根據證據修正一個觀點。|Friday｜Update one belief based on evidence.
+- 星期六｜創造日：完成一項自主學習或創作任務。|Saturday｜Complete one independent learning or creative task.
+- 星期日｜重構日：檢查本週成果，更新下週策略。|Sunday｜Review your progress and update next week's strategy.
+## 21天新模式訓練計畫|21-Day Pattern Updating Program
+- 第1～3天｜觀察舊模式。|Days 1–3｜Observe old patterns.
+- 第4～6天｜解構觸發點、信念與預測。|Days 4–6｜Analyze triggers, beliefs, and predictions.
+- 第7～9天｜建立新語言、新反應與新行動。|Days 7–9｜Develop new language, responses, and actions.
+- 第10～12天｜進行低壓實踐。|Days 10–12｜Practice under low pressure.
+- 第13～15天｜進行漸進式壓力測試。|Days 13–15｜Gradually increase the challenge.
+- 第16～18天｜進行跨情境能力測試。|Days 16–18｜Test abilities in different situations.
+- 第19～21天｜比較成果、修正方法、重新建模。|Days 19–21｜Review results, adjust methods, and rebuild models.
+> 21天是一個訓練週期，不代表所有習慣都能在21天內完成內化。|Twenty-one days is a training cycle, not a guarantee of habit mastery.
+</script>
+
+<script type="text/plain" id="d-quotes">
+## High Agency 高中生｜20句核心人生金句|20 Core Life Quotes
+- 01｜不要只證明自己，要持續提升自己。|Don't just prove yourself. Improve yourself.
+- 02｜不要害怕犯錯，要學會從錯誤中成長。|Don't fear mistakes. Learn from them.
+- 03｜情緒是訊號，不是命令。|Emotions are signals, not commands.
+- 04｜分數是回饋，不是人格判決。|Grades are feedback, not judgments of your worth.
+- 05｜方法不對，努力就需要重新配置。|When your method fails, redirect your effort.
+- 06｜不要重複舊方法，期待新結果。|Don't expect new results from old methods.
+- 07｜不要只靠意志力，要設計環境。|Don't rely only on willpower. Design your environment.
+- 08｜不要等待動力，先開始最小行動。|Don't wait for motivation. Start small.
+- 09｜不要嫉妒高手，要研究高手。|Don't envy skilled people. Learn from them.
+- 10｜不要為了面子，拒絕更新自己。|Don't let pride prevent you from growing.
+- 11｜不要為了討好別人，放棄自己。|Don't lose yourself trying to please others.
+- 12｜真正的自由，是能夠選擇自己的行動。|True freedom is the ability to choose your actions.
+- 13｜真正的自律，是對自己的未來負責。|True self-discipline means taking responsibility for your future.
+- 14｜真正的合作，是讓彼此都變得更好。|True cooperation helps everyone improve.
+- 15｜真正的利他，是培養別人的自主能力。|True generosity helps others become independent.
+- 16｜真正的聰明，是願意根據證據修正自己。|True intelligence means changing your mind when evidence requires it.
+- 17｜真正的成長，是讓判斷與行動越來越有效。|True growth means improving your judgment and actions.
+- 18｜真正的韌性，也包括懂得休息與求助。|True resilience includes knowing when to rest and seek help.
+- 19｜不要只累積知識，要累積解決問題的能力。|Don't just collect knowledge. Build problem-solving skills.
+- 20｜真正的強大，是世界改變時，仍然具有重新學習、重新選擇、重新建構的能力。|True strength is the ability to learn, choose, and rebuild when the world changes.
+## 高中生每日必背十句|Ten Daily Sayings
+- 01｜每天進步一點，不必每天完美。|Improve a little every day. You don't have to be perfect.
+- 02｜先管理情緒，再處理事情。|Manage your emotions before dealing with the problem.
+- 03｜先找出錯因，再增加努力。|Find the cause before increasing your effort.
+- 04｜先確認目標，再分配時間。|Set your goals before allocating your time.
+- 05｜先檢查證據，再形成判斷。|Check the evidence before making a judgment.
+- 06｜先建立界線，再進行合作。|Set boundaries before cooperating.
+- 07｜先採取行動，再等待動力。|Take action instead of waiting for motivation.
+- 08｜先測試方法，再決定是否長期使用。|Test a method before adopting it long-term.
+- 09｜幫助別人提升能力，也讓自己累積智慧。|Help others grow while building your own wisdom.
+- 10｜每天更新一個舊模式，就是在創造新的未來。|Updating one old pattern each day helps create a new future.
+## 模式更新30句雙語核心金句|30 Pattern-Updating Quotes
+- 01｜知道，不等於做到。|Knowing is not doing.
+- 02｜做到一次，不等於形成能力。|Doing something once does not mean mastering it.
+- 03｜理解是入口，實踐是訓練。|Understanding is the beginning; practice is the training.
+- 04｜壓力測試讓舊模式浮現。|Pressure reveals old patterns.
+- 05｜實際行動讓新模式接受驗證。|Real actions put new patterns to the test.
+- 06｜平常說得很好，不代表壓力下做得到。|Talking well does not guarantee performing well under pressure.
+- 07｜真正的改變，是相似情境下出現不同反應。|Real change means responding differently in similar situations.
+- 08｜覺察讓你看見舊模式。|Awareness helps you recognize old patterns.
+- 09｜選擇讓你有機會離開舊模式。|Choice gives you a chance to break old patterns.
+- 10｜語言提供新方向，行動提供新證據。|Language provides direction; action provides evidence.
+- 11｜不要用新語言包裝舊行為。|Don't disguise old behaviors with new words.
+- 12｜不要只累積知識，要累積經過驗證的能力。|Don't just collect knowledge. Build tested abilities.
+- 13｜不要只增加努力，要更新努力的方法。|Don't just work harder. Improve how you work.
+- 14｜舊模式失效，是重新建模的入口。|When old patterns fail, rebuilding can begin.
+- 15｜每一次預測誤差，都可能提供更新資訊。|Every prediction error can provide information for improvement.
+- 16｜每一次有效行動，都能提供新的學習經驗。|Every effective action can provide a new learning experience.
+- 17｜環境設計可以降低自律的成本。|Environment design can reduce the cost of self-discipline.
+- 18｜真正的自律，是沒有人監督時仍能自主選擇。|True self-discipline means making conscious choices without supervision.
+- 19｜真正的開放，是證據推翻自己時仍願意修正。|True open-mindedness means changing your mind when evidence requires it.
+- 20｜真正的能力，是換了環境仍能有效運用。|True ability works across different situations.
+- 21｜真正的自由，是舊模式出現時仍然具有選擇權。|True freedom means having choices even when old patterns arise.
+- 22｜真正的成長，是判斷、預測與修正能力持續提升。|True growth means improving judgment, prediction, and correction.
+- 23｜真正的智慧，是具有持續更新模型的能力。|True wisdom is the ability to keep updating your models.
+- 24｜不要害怕錯誤，要學會從錯誤提取資訊。|Don't fear mistakes. Learn to extract information from them.
+- 25｜不要只追求成功，要研究成功的生成機制。|Don't just pursue success. Understand how success is created.
+- 26｜不要只改變結果，要改變產生結果的結構。|Don't just change the outcome. Change the structure that produces it.
+- 27｜不要只訓練反應，要訓練選擇反應的能力。|Don't just train responses. Train your ability to choose responses.
+- 28｜不要只學會適應規則，也要學會改善規則。|Don't just learn to follow rules. Learn to improve them.
+- 29｜不要把一次失敗變成人格定義。|Don't turn one failure into your identity.
+- 30｜真正的強大，是環境改變時仍能重新學習、重新選擇與重新建構。|True strength is the ability to relearn, choose again, and rebuild when circumstances change.
+## 高中生20句新模式更新速背金句|20 New-Pattern Quick Quotes
+- 01｜不是我不會，而是我還需要訓練。|It's not that I can't do it. I still need practice.
+- 02｜不是我很笨，而是我需要找出錯因。|I'm not stupid. I need to identify the cause of my mistakes.
+- 03｜不是題目太難，而是我要找出突破口。|Instead of focusing only on difficulty, I'll look for a way forward.
+- 04｜不是沒有方法，而是我還沒有找到有效的方法。|I may not have found an effective method yet.
+- 05｜不是等待動力，而是開始最小行動。|Don't wait for motivation. Start with a small action.
+- 06｜不是消滅情緒，而是學會管理情緒。|Don't eliminate emotions. Learn to manage them.
+- 07｜不是逃避錯誤，而是從錯誤中提取資訊。|Don't avoid mistakes. Learn from them.
+- 08｜不是害怕高手，而是研究高手的方法。|Don't fear skilled people. Learn from their methods.
+- 09｜不是盲目努力，而是持續優化策略。|Don't work blindly. Keep improving your strategies.
+- 10｜不是證明自己正確，而是找出更好的答案。|Don't just prove yourself right. Find a better answer.
+- 11｜不是控制別人，而是管理自己的選擇。|Don't control others. Manage your own choices.
+- 12｜不是依賴監督，而是建立自主能力。|Don't depend on supervision. Develop independence.
+- 13｜不是壓抑需求，而是清楚表達需求。|Don't suppress your needs. Express them clearly.
+- 14｜不是討好所有人，而是建立健康界線。|Don't try to please everyone. Build healthy boundaries.
+- 15｜不是追求完美，而是追求持續改善。|Don't chase perfection. Pursue continuous improvement.
+- 16｜不是記住答案，而是掌握解題機制。|Don't just memorize answers. Understand how to solve problems.
+- 17｜不是做對一次，而是能夠反覆做到。|Don't settle for one success. Build consistency.
+- 18｜不是只在熟悉情境成功，而是能夠跨情境應用。|Don't succeed only in familiar situations. Learn to transfer your skills.
+- 19｜不是用新語言包裝舊行為，而是用新行動驗證新模式。|Don't disguise old behavior with new words. Test new patterns through action.
+- 20｜不是讓自己永遠不失敗，而是讓自己具備持續更新的能力。|Don't aim to avoid every failure. Develop the ability to keep updating.
+</script>
+
+<script type="text/plain" id="d-theory">
+## 導言｜考試測試知識，生活測試能力|Introduction
+- 考試測試知識，生活測試能力，壓力測試內在操作系統。|Exams test knowledge, life tests abilities, and pressure tests your inner operating system.
+- 以下將成人的財務、職場、婚姻等情境，轉換成高中生的校園、家庭、學習、人際、升學與未來發展情境。每個節點：壓力情境→測試能力｜舊模式→新模式。
+- 每天選擇一個生活情境，更新一個舊模式，完成一個最小行動，驗證一次新結果。|Choose one challenge, update one pattern, take one small action, and test the result.
+- 真正的更新，不是聽懂新的道理，而是在相似的壓力情境下，能夠產生不同的反應、行動與結果。|True change means responding, acting, and achieving different results under similar pressure.
+- 知道新模式，不等於擁有新模式。|Knowing a new pattern does not mean mastering it.
+- 理解是入口，實踐是訓練，驗證是證據。|Understanding is the beginning, practice is the training, and verification provides the evidence.
+- 壓力測試讓舊模式浮現，也讓新能力接受驗證。|Stress tests reveal old patterns and put new abilities to the test.
+- 壓力本身不會自動生成智慧，有效的回饋與修正才可能帶來成長。|Pressure alone does not create wisdom. Effective feedback and adjustment make growth possible.
+- 核心訓練：壓力情境→舊語法→新語法→最小行動→實證驗證。|Core Training: Challenge → Old Self-Talk → New Self-Talk → Action → Verification.
+- 真正的更新，不是背熟新的語言，而是在壓力出現時，能夠使用新語言引導新行動。|True change means using new language to guide new actions under pressure.
+## 高中生四層人生操作系統|Four-Layer Life Operating System
+- 本體層｜我的價值不等於我的成績。|Identity: My worth is not defined by my grades.
+- 結構層｜我的信念、習慣、方法與環境共同影響結果。|Structure: My beliefs, habits, methods, and environment shape my results.
+- 機制層｜觀察、預測、行動、回饋、修正、驗證。|Mechanism: Observe, predict, act, receive feedback, adjust, and verify.
+- 行動層｜每天更新一個舊模式，建立一個新能力。|Action: Update one old pattern and build one new ability every day.
+## 四層解構|Four Levels of Transformation
+### ① 本體層|Identity
+- 我不是我的情緒。|I am not my emotions.
+- 我不是我的過去。|I am not my past.
+- 我不是我的習慣。|I am not my habits.
+- 我不是我的考試成績。|I am not my grades.
+- 我是一個具有持續學習、選擇與更新能力的人。|I am someone who can keep learning, choosing, and growing.
+### ② 結構層|Structure
+- 過去經驗→信念→預測→情緒→行動→結果→強化信念。|Past experiences → Beliefs → Predictions → Emotions → Actions → Results → Reinforced beliefs.
+- 舊信念產生舊預測，舊預測引導舊行動，舊行動容易產生舊結果。|Old beliefs create old predictions, which guide old actions and often produce old results.
+- 例如：英文考不好→認為自己笨→害怕英文→逃避學習→成績繼續下降。|Poor English grades → Self-doubt → Fear → Avoidance → Lower grades.
+### ③ 機制層|Mechanism
+- 壓力事件→發現舊模式→辨識預測誤差→建立新模式→實際行動→取得回饋→修正模型。|Challenge → Old pattern → Prediction error → New pattern → Action → Feedback → Model adjustment.
+- 例如：英文考不好→分析錯因→發現詞性弱點→針對訓練→陌生題重測→更新認知。|Poor English grades → Error analysis → Identify grammar weaknesses → Targeted practice → Retesting → Updated understanding.
+### ④ 行動層|Action
+- 不是說我要冷靜，而是被批評時能夠選擇適當回應。|Don't just say you will stay calm. Practice responding appropriately to criticism.
+- 不是說我要自律，而是沒有人監督時仍能自主行動。|Don't just talk about discipline. Act independently without supervision.
+- 不是說我要開放，而是新證據推翻自己時，願意修正答案。|Don't just claim to be open-minded. Change your answer when new evidence proves you wrong.
+## 新模式生成八階段|Eight Stages of Pattern Updating
+- 01｜暴露：透過生活事件，看見舊模式。|Exposure: Recognize old patterns through real-life challenges.
+- 02｜覺察：辨識自己的情緒、信念與反應。|Awareness: Identify your emotions, beliefs, and reactions.
+- 03｜解構：找出舊模式形成的原因。|Analysis: Discover what created and maintains the old pattern.
+- 04｜中斷：阻止舊模式直接控制行動。|Interruption: Stop the old pattern from automatically controlling your actions.
+- 05｜替換：建立具體的新反應。|Replacement: Develop a specific new response.
+- 06｜實踐：在適當壓力下使用新模式。|Practice: Apply the new pattern under manageable pressure.
+- 07｜驗證：比較新舊模式的結果。|Verification: Compare the results of old and new patterns.
+- 08｜內化：反覆練習，形成穩定且可遷移的能力。|Internalization: Practice repeatedly until the ability becomes stable and transferable.
+## 新模式內化七級成熟度|Seven Levels of Pattern Internalization
+- 第0級｜無覺察：完全沒有發現舊模式。|Level 0｜Unaware: I do not recognize my old pattern.
+- 第1級｜事後覺察：事情結束後才發現。|Level 1｜Reflection: I recognize the pattern afterward.
+- 第2級｜當下覺察：舊模式啟動時就能發現。|Level 2｜Awareness: I recognize the pattern as it happens.
+- 第3級｜反應中斷：能暫停舊反應。|Level 3｜Interruption: I can interrupt the old response.
+- 第4級｜主動替換：能選擇新的行動。|Level 4｜Replacement: I can choose a new action.
+- 第5級｜穩定運作：多次適當壓力下仍能使用新模式。|Level 5｜Stability: I can use the new pattern consistently under manageable pressure.
+- 第6級｜自主重構：能跨情境應用，並持續更新模式。|Level 6｜Adaptive Mastery: I can transfer and continuously update the pattern.
+> 這是教學用的自我觀察框架，不是標準化心理測驗。|This is an educational self-observation framework, not a standardized psychological test.
+## 七級成熟度｜情境實例：被老師指出英文錯誤|Example: Receiving feedback on an English mistake
+- 第0級｜無覺察 Unaware：我直接頂嘴，完全沒有發現自己的反應模式。|I talk back without noticing my response pattern.
+- 第1級｜事後覺察 Reflection：事情結束後，我才發現自己太衝動。|Afterward, I realize that I reacted impulsively.
+- 第2級｜當下覺察 Awareness：我注意到自己現在很想反擊。|I notice that I want to fight back right now.
+- 第3級｜反應中斷 Interruption：我先停三秒，不立即回應。|I pause for three seconds instead of reacting immediately.
+- 第4級｜主動替換 Replacement：我詢問老師：「請問我錯在哪裡？」|I ask my teacher, “Could you tell me where I went wrong?”
+- 第5級｜穩定運作 Stability：多次被糾正時，我都能先檢查資訊，再適當回應。|When corrected repeatedly, I can examine the feedback before responding.
+- 第6級｜自主遷移與重構 Adaptive Mastery：在家庭、人際與其他科目中，我也能根據有效回饋更新自己。|I can also use constructive feedback to improve in family life, relationships, and other subjects.
+## 高中生十大壓力測試×實證驗證|Ten Student Stress Tests and Performance Indicators
+### 01｜被老師批評|Facing Criticism
+- 舊：頂嘴、否定自己。|Old: Talk back or criticize myself.
+- 新：分辨事實與情緒。|New: Separate facts from emotions.
+- 策略：暫停＋情緒命名＋語言重構。|Strategy: Pause + Label emotions + Reframe language.
+- 驗證：能否聽完意見，提出一項改善行動？|Test: Can I listen and identify one improvement?
+### 02｜考試失敗|Failing an Exam
+- 舊：否定能力。|Old: Doubt my ability.
+- 新：更新方法。|New: Improve my method.
+- 策略：錯因分析＋陌生題重測。|Strategy: Error analysis + Unfamiliar-question testing.
+- 驗證：同類新題的正確率是否提高？|Test: Has my accuracy on similar new questions improved?
+### 03｜手機誘惑|Digital Temptation
+- 舊：立即滿足。|Old: Seek instant gratification.
+- 新：自主選擇。|New: Make conscious choices.
+- 策略：環境設計＋如果—就公式。|Strategy: Environment design + If-then planning.
+- 驗證：能否自主完成25分鐘專注學習？|Test: Can I study independently for 25 minutes?
+### 04｜同學要求抄作業|Pressure to Share Answers
+- 舊：害怕拒絕。|Old: Fear saying no.
+- 新：教方法，不提供抄襲機會。|New: Teach the method without enabling cheating.
+- 策略：界線語言＋情境模擬。|Strategy: Boundary-setting language + Scenario practice.
+- 驗證：能否拒絕不合理要求？|Test: Can I say no to an unreasonable request?
+### 05｜新證據推翻答案|Facing Contradictory Evidence
+- 舊：維護面子。|Old: Protect my pride.
+- 新：更新認知。|New: Update my understanding.
+- 策略：反例搜尋＋認知重構。|Strategy: Counterexample search + Mental reframing.
+- 驗證：能否根據證據修正答案？|Test: Can I revise my answer based on evidence?
+### 06｜同學比自己優秀|Facing Comparison
+- 舊：嫉妒、自卑。|Old: Feel jealous or inferior.
+- 新：欣賞、學習。|New: Appreciate and learn.
+- 策略：比較轉化＋方法模仿。|Strategy: Reframe comparison + Learn effective methods.
+- 驗證：是否學到並測試一個新方法？|Test: Have I learned and tested a new method?
+### 07｜讀書沒有動力|Lack of Motivation
+- 舊：等待心情變好。|Old: Wait until I feel better.
+- 新：開始最小行動。|New: Take the smallest action.
+- 策略：五分鐘啟動＋習慣堆疊。|Strategy: Five-minute start + Habit stacking.
+- 驗證：沒有動力時，是否仍能開始適量任務？|Test: Can I start a manageable task without motivation?
+### 08｜考試時間不足|Time Pressure
+- 舊：慌亂作答。|Old: Answer in panic.
+- 新：優先排序。|New: Prioritize questions.
+- 策略：限時模擬＋時間配置。|Strategy: Timed practice + Time allocation.
+- 驗證：相同時間內的正確作答數是否增加？|Test: Can I answer more questions correctly within the same time?
+### 09｜分組報告衝突|Team Conflict
+- 舊：互相責怪。|Old: Blame each other.
+- 新：確認目標與責任。|New: Clarify goals and responsibilities.
+- 策略：多角度思考＋分工設計。|Strategy: Multiple perspectives + Task allocation.
+- 驗證：能否建立合理分工並完成任務？|Test: Can we divide responsibilities fairly and complete the task?
+### 10｜沒有人監督|Lack of Supervision
+- 舊：沒人管就不做。|Old: Do nothing without supervision.
+- 新：自主負責。|New: Take responsibility independently.
+- 策略：自主承諾＋低監督測試。|Strategy: Personal commitment + Independent testing.
+- 驗證：能否主動完成原定任務？|Test: Can I complete my planned task without reminders?
+## 真正更新的八大實證指標|Eight Indicators of Real Change
+- 01｜覺察速度：從事後發現，到當下辨識。|Awareness speed: From noticing afterward to noticing in real time.
+- 02｜反應選擇：從只有一種反應，到具有多種選擇。|Response flexibility: From one automatic reaction to multiple choices.
+- 03｜恢復速度：從長時間失控，到逐漸恢復穩定。|Recovery speed: From prolonged distress to faster recovery.
+- 04｜行為改變：從只會說，到真的做到。|Behavioral change: From talking about change to taking action.
+- 05｜結果改善：從重複舊結果，到產生更有效的結果。|Outcome improvement: From repeated old results to better outcomes.
+- 06｜穩定程度：從偶爾成功，到多次成功。|Consistency: From occasional success to repeated success.
+- 07｜自主程度：從需要提醒，到自主執行。|Independence: From needing reminders to acting independently.
+- 08｜遷移能力：從單一情境，到跨領域應用。|Transferability: From one situation to multiple areas of life.
+> 一次成功不代表完全內化，一次失敗也不代表沒有更新。|One success does not prove mastery, and one failure does not erase progress.
+## 八階更新能力|Eight Levels of Updating
+- 第一階｜更新答案。|Level 1｜Update your answers.
+- 第二階｜更新行為。|Level 2｜Update your behaviors.
+- 第三階｜更新習慣。|Level 3｜Update your habits.
+- 第四階｜更新方法。|Level 4｜Update your methods.
+- 第五階｜更新信念。|Level 5｜Update your beliefs.
+- 第六階｜更新環境與關係結構。|Level 6｜Redesign your environment and relationships.
+- 第七階｜更新目標與價值排序。|Level 7｜Update your goals and priorities.
+- 第八階｜更新產生判斷與學習的規則。|Level 8｜Update the rules that guide your judgment and learning.
+- 低階學習：記住正確答案。|Basic learning: Remember the correct answer.
+- 中階學習：掌握解決同類問題的方法。|Intermediate learning: Learn how to solve similar problems.
+- 高階學習：建立能夠自主發現與修正錯誤的系統。|Advanced learning: Build a system that independently detects and corrects errors.
+- 最高階學習：連自己的目標、方法、標準與更新規則都能重新檢查。|Higher-order learning: Reevaluate your goals, methods, standards, and updating rules.
+## 高中生人生智慧生成循環|Life Wisdom Cycle
+- 壓力事件→發現舊模式→辨識預測誤差→更新方法→最小行動→實際驗證→能力升級→智慧複利。|Challenges → Old Patterns → Prediction Errors → Better Methods → Small Actions → Verification → New Skills → Compounding Wisdom.
+- 壓力不是成長本身，從壓力中提取資訊、獲得支持、修正方法，才可能帶來成長。|Pressure itself is not growth. Learning, support, and effective adjustments make growth possible.
+- 不要只追求更高的分數，更要建立讓自己一生都能持續進步的操作系統。|Don't just aim for higher scores. Build a system that helps you keep improving throughout your life.
+## 高中生智慧生成循環（八步）|The Wisdom-Building Cycle
+- 壓力事件→觀察發生了什麼。|Challenge → Observe what happened.
+- 舊模式→辨識自己原本的反應。|Old pattern → Identify your usual response.
+- 預測誤差→比較預期與實際結果。|Prediction error → Compare expectations with actual results.
+- 模型更新→建立更有效的方法。|Model updating → Develop a better method.
+- 最小行動→立即進行可負擔的實踐。|Small action → Take a manageable step.
+- 實證驗證→檢查新方法是否有效。|Verification → Check whether the new method works.
+- 能力累積→將有效方法轉化為習慣。|Skill building → Turn effective methods into habits.
+- 智慧複利→將有效能力應用到其他生活領域。|Compounding wisdom → Apply effective skills to other areas of life.
+## 智慧生成閉環|The Wisdom-Building Loop
+- 差異資訊輸入|Receive new information.
+- 舊模型產生預測|Generate predictions using existing models.
+- 真實情境壓力測試|Test predictions through real-life challenges.
+- 預期與結果產生落差|Detect gaps between expectations and outcomes.
+- 辨識預測誤差|Identify prediction errors.
+- 解構舊模式|Analyze old patterns.
+- 中斷自動反應|Interrupt automatic responses.
+- 建立新模型|Build new models.
+- 執行最小行動|Take small actions.
+- 取得實際回饋|Receive real feedback.
+- 修正新模型|Refine new models.
+- 反覆壓力測試|Repeat manageable stress tests.
+- 能力逐漸穩定|Develop stable abilities.
+- 跨領域遷移|Transfer abilities across domains.
+- 智慧壓縮|Extract reusable principles.
+- 智慧複利|Build compounding wisdom.
+- 進入下一輪更新|Begin the next cycle of growth.
+## 真正的能力生成公式|The Skill Development Model
+- 知道→理解→模擬→實踐→壓力測試→回饋→修正→重測→內化→遷移。|Knowing → Understanding → Simulation → Practice → Stress Testing → Feedback → Adjustment → Retesting → Internalization → Transfer.
+- 聽懂道理，是知識輸入。|Understanding an idea is knowledge input.
+- 實際做到，是行為改變。|Putting it into practice is behavioral change.
+- 反覆做到，是能力穩定。|Doing it repeatedly builds consistency.
+- 適當壓力下做到，是能力驗證。|Performing under manageable pressure provides evidence of ability.
+- 不同情境下做到，是能力遷移。|Performing across situations demonstrates skill transfer.
+- 沒有人監督仍能做到，是自主運作。|Performing without supervision demonstrates independence.
+- 新模式失效時，仍能重新設計模式，是高階智慧。|Redesigning a pattern when it fails demonstrates higher-order wisdom.
+## 學測英文｜完整壓力測試實例|GSAT English: A Complete Pattern-Updating Example
+### 【測試題目】|Test sentence
+- The rapid development of artificial intelligence has significantly changed the way students acquire information.
+- 人工智慧的快速發展已經顯著改變學生取得資訊的方式。
+### 【舊模式 → 新模式】|Old Pattern → New Pattern
+- 舊：句子太長，生字太多，我一定看不懂。|The sentence is too long and has too many unfamiliar words. I won't understand it.
+- 新：我先找主詞、動詞與受詞，再處理修飾語。|I'll identify the subject, verb, and object before examining the modifiers.
+### 【結構拆解】|Sentence Analysis
+- 主詞 S：The rapid development of artificial intelligence
+- 動詞 V：has changed
+- 受詞 O：the way students acquire information
+- 副詞 Adv.：significantly
+- 最小行動：圈出主詞、動詞與受詞。|Small action: Identify the subject, verb, and object.
+### 【陌生題壓力測試】|Transfer Test
+- The increasing use of digital technology has greatly influenced the way people communicate with one another.
+- 數位科技日益普及，已大幅影響人們彼此溝通的方式。
+- 主詞 S：The increasing use of digital technology｜動詞 V：has influenced｜受詞 O：the way people communicate with one another｜副詞 Adv.：greatly
+### 【驗證・重測・遷移】|Verification, Retesting, Transfer
+- 實證驗證：不看老師解析，能否獨立拆解另一個陌生長句？|Can I independently analyze another unfamiliar sentence without looking at the teacher's explanation?
+- 間隔重測：隔天與一週後，再使用不同長句進行測試。|Retest with different long sentences tomorrow and again in a week.
+- 能力遷移：將長句拆解能力應用到閱讀測驗、文意選填、翻譯與作文。|Apply sentence analysis to reading comprehension, cloze tasks, translation, and writing.
+## 最高階教育原則（一）|The Ultimate Educational Principle
+- 不是增加壓力，而是優化更新機制。|Don't increase pressure blindly. Improve the updating mechanism.
+- 壓力太低，可能無法暴露某些能力缺口。|Too little pressure may fail to reveal certain skill gaps.
+- 適當壓力配合有效回饋，可以促進能力生成。|Manageable pressure combined with effective feedback can support skill development.
+- 壓力過高，可能破壞認知表現與身心健康。|Excessive pressure can impair performance and harm well-being.
+- 真正的訓練，不需要羞辱、霸凌或刻意製造危險。|Effective training does not require humiliation, bullying, or deliberately created danger.
+- 真正的教育，是建立安全、漸進、可恢復、可驗證的能力生成環境。|Effective education creates a safe, gradual, recoverable, and measurable learning environment.
+- ! 能力生成＝適當挑戰×有效策略×實際行動×回饋修正×充分恢復。|Skill development = Manageable challenges × Effective strategies × Action × Feedback × Recovery.
+- ! 模式內化＝反覆實踐＋間隔重測＋跨情境遷移＋自主運作。|Pattern internalization = Repeated practice + Spaced retesting + Transfer + Independent performance.
+- ! 智慧複利＝將已驗證的能力持續應用到更多人生領域。|Compounding wisdom = Applying tested abilities to more areas of life.
+> 以上公式是教學概念模型，不是精確的數學定律。|These formulas are educational models, not exact mathematical laws.
+## 最高階教育原則（二）|Safety and Verification
+- 不要刻意製造羞辱、霸凌、危險或過度壓力來驗證學生能力。|Never use humiliation, bullying, danger, or excessive pressure to test students' abilities.
+- 應透過安全模擬、適當挑戰、真實生活、有效回饋與充分恢復，逐步驗證新能力。|Verify new abilities through safe simulations, manageable challenges, real-life practice, effective feedback, and sufficient recovery.
+- 以上能力分級與驗證指標為教學設計框架，不是標準化心理測驗。|These skill levels and performance indicators are educational frameworks, not standardized psychological tests.
+- 真正的自由，不是舊模式永遠不再出現，而是舊模式出現時，我仍然具有重新選擇的能力。|True freedom does not mean old patterns never return. It means I can choose a different response when they do.
+- ! 真正的教育，不是傳遞固定答案，而是培養能夠自主生成、驗證、修正與更新答案的人。|True education is not about delivering fixed answers. It is about developing people who can independently generate, test, correct, and update their answers.
+## 最高階教育目標|The Highest Educational Goal
+- 不是培養永遠不犯錯的學生，而是培養能夠發現錯誤、修正錯誤、驗證方法、整合資源、自主學習與持續進化的學生。|The goal is not to raise students who never make mistakes, but students who can identify errors, correct them, test solutions, use resources, learn independently, and keep growing.
+- 真正的自主能力，也包括知道何時休息、何時拒絕、何時離開危險，以及何時尋求幫助。|True agency also means knowing when to rest, say no, leave unsafe situations, and ask for help.
+- ! 不要只學會通過考試，更要建立處理人生的能力。|Don't just pass exams. Build the ability to handle life.
+## High Agency 高中生｜終極教育目標|The Ultimate Goal
+- 不是培養只會服從指令的人，而是培養能夠自主設定目標的人。|Don't raise students who merely follow instructions. Develop students who can set their own goals.
+- 不是培養只會記住答案的人，而是培養能夠自主生成答案的人。|Don't raise students who merely memorize answers. Develop students who can generate their own answers.
+- 不是培養永遠不犯錯的人，而是培養能夠自主修正錯誤的人。|Don't raise students who never make mistakes. Develop students who can correct their own mistakes.
+- 不是培養永遠依賴老師的人，而是培養離開老師之後仍能持續成長的人。|Don't raise students who always depend on teachers. Develop students who continue growing independently.
+- 真正的教育，是把自主更新的能力交還給學生。|True education empowers students to direct their own growth.
+- ! 自主學習、自主建模、自主行動、自主驗證、自主修正、持續重構。|Learn independently. Build models. Take action. Verify results. Correct errors. Keep evolving.
+</script>
+
+<script>
+const SYS=[
+["情緒調節系統","Emotional Regulation","情緒調節：不被情緒控制。","Manage your emotions."],
+["自我價值系統","Self-Worth","自我價值：不被別人評價定義。","Know your own worth."],
+["學習更新系統","Learning and Growth","學習更新：不被舊方法限制。","Keep improving your methods."],
+["自律與慾望系統","Self-Discipline","自律管理：不被眼前慾望控制。","Manage your desires."],
+["時間與執行系統","Time and Execution","行動執行：不被拖延阻礙。","Turn intentions into actions."],
+["人際關係系統","Relationships","人際關係：建立健康的人際連結。","Build healthy relationships."],
+["責任與界線系統","Responsibility and Boundaries","責任界線：承擔自己的責任。","Take responsibility and set boundaries."],
+["認知與思維系統","Critical Thinking","認知思考：根據證據更新想法。","Update your beliefs based on evidence."],
+["決策與風險系統","Decision-Making","決策風險：考量長期結果。","Consider long-term consequences."],
+["金錢與資源系統","Money Management","金錢管理：善用有限資源。","Manage limited resources wisely."],
+["專業與未來職涯系統","Career Development","職涯發展：持續累積未來能力。","Build skills for the future."],
+["家庭關係系統","Family Relationships","家庭關係：尊重家人，也保有自主。","Respect your family and maintain independence."],
+["情感與友誼系統","Emotional Relationships","情感管理：愛別人，也照顧自己。","Care for others and yourself."],
+["身體與健康系統","Physical Health","身體健康：不以透支身體換取成績。","Never sacrifice your health for grades."],
+["心理健康與壓力恢復系統","Mental Health and Recovery","心理恢復：懂得休息與求助。","Know when to rest and ask for help."],
+["環境與科技變遷系統","Adaptability and Technology","科技適應：善用工具提升能力。","Use technology to improve your abilities."],
+["資源與團隊合作系統","Resourcefulness and Teamwork","資源整合：把有限資源轉化成成果。","Turn limited resources into results."],
+["成功與領導系統","Success and Leadership","領導治理：讓團隊因你而變得更好。","Help your team become stronger."],
+["失去與人生轉折系統","Life Transitions","人生轉折：在新條件下重新開始。","Learn to start again."],
+["人生意義與高階重構系統","Life Purpose and Growth","高階重構：持續更新自己的人生操作系統。","Keep upgrading your life operating system."]];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(3,'0');
+const raw=id=>document.getElementById(id).textContent.trim().split('\n').map(l=>l.trim()).filter(Boolean);
+const bi=(zh,en)=>`<p>${esc(zh)}${en?`<br><span class="en">${esc(en)}</span>`:''}</p>`;
+
+// ---- data ----
+const NODES=raw('d-nodes').map((l,i)=>{const p=l.split('|');return{n:i+1,sit:p[0],ab:p[1],old:p[2],nw:p[3],en:p[4],tz:p[5],te:p[6]}});
+const GROUPS=[];let curS=null;
+raw('d-strat').forEach(l=>{const p=l.split('|'),k=p[0];
+  if(k==='G')GROUPS.push({zh:p[1],en:p[2],items:[]});
+  else if(k==='S'){curS={zh:p[1],en:p[2],ex:[]};GROUPS[GROUPS.length-1].items.push(curS)}
+  else if(k==='例')curS.ex.push(p.slice(1));
+  else curS[k]=[p[1],p[2]];});
+
+let done={};try{done=JSON.parse(localStorage.getItem('lifeos200')||'{}')}catch(e){}
+const saveDone=()=>{try{localStorage.setItem('lifeos200',JSON.stringify(done))}catch(e){}};
+
+// ---- renderers ----
+function docHTML(id){
+  let h='',inSec=false,inBlk=false;
+  const closeBlk=()=>{if(inBlk){h+='</div>';inBlk=false}};
+  const closeSec=()=>{closeBlk();if(inSec){h+='</section>';inSec=false}};
+  raw(id).forEach(l=>{
+    if(l.startsWith('### ')){closeBlk();const[a,b]=l.slice(4).split('|');h+=`<div class="blk s"><h3>${esc(a)}${b?`<small>${esc(b)}</small>`:''}</h3>`;inBlk=true;return}
+    if(l.startsWith('## ')){closeSec();const[a,b]=l.slice(3).split('|');h+=`<section class="sec"><h2>${esc(a)}${b?`<small>${esc(b)}</small>`:''}</h2>`;inSec=true;return}
+    if(l.startsWith('> ')){const[a,b]=l.slice(2).split('|');closeBlk();h+=`<div class="note s">${esc(a)}${b?`<br>${esc(b)}`:''}</div>`;return}
+    let t=l.replace(/^- /,''),em=false;if(t.startsWith('! ')){em=true;t=t.slice(2)}
+    const[a,b]=t.split('|');
+    const za=/^[\x20-\x7E’“”—–]+$/.test(a)?`<span class="en">${esc(a)}</span>`:esc(a);
+    const p=`<p${em?' class="em"':''}>${za}${b?`<br><span class="en">${esc(b)}</span>`:''}</p>`;
+    h+=inBlk?p:`<div class="line s">${p}</div>`;
+  });
+  closeSec();return h;
+}
+
+function summaryHTML(){
+  let h=`<section class="sec"><h2>一頁版總結表｜20大系統<small>One-Page Summary</small></h2><div class="tw"><table><thead><tr><th>#</th><th>系統 System</th><th>核心能力 Core Ability</th><th>節點</th><th>代表情境：舊模式 → 新模式</th></tr></thead><tbody>`;
+  SYS.forEach((s,i)=>{const a=NODES[i*10];
+    h+=`<tr class="s"><td>${String(i+1).padStart(2,'0')}</td><td><b>${esc(s[0])}</b><br><span class="en">${esc(s[1])}</span></td><td>${esc(s[2])}<br><span class="en">${esc(s[3])}</span></td><td style="white-space:nowrap">${pad(i*10+1)}–${pad(i*10+10)}</td><td>${esc(a.sit)}：<span class="o">${esc(a.old)}</span> → <span class="n">${esc(a.nw)}</span></td></tr>`});
+  h+=`</tbody></table></div></section>`;
+  h+=`<section class="sec"><h2>30種新模式更新策略<small>30 Pattern-Updating Strategies</small></h2><div class="tw"><table><thead><tr><th>組別 Group</th><th>策略 Strategies</th></tr></thead><tbody>`;
+  let k=0;GROUPS.forEach(g=>{h+=`<tr class="s"><td><b>${esc(g.zh)}</b><br><span class="en">${esc(g.en)}</span></td><td>${g.items.map(s=>{k++;return `<span class="num">${String(k).padStart(2,'0')}</span>${esc(s.zh)} <span class="en">${esc(s.en)}</span>`}).join('<br>')}</td></tr>`});
+  h+=`</tbody></table></div></section>`;
+  const four=[["本體層","Identity","我的價值不等於我的成績。"],["結構層","Structure","信念、習慣、方法與環境共同影響結果。"],["機制層","Mechanism","觀察→預測→行動→回饋→修正→驗證。"],["行動層","Action","每天更新一個舊模式，建立一個新能力。"]];
+  const lv=["0 無覺察","1 事後覺察","2 當下覺察","3 反應中斷","4 主動替換","5 穩定運作","6 自主重構"];
+  h+=`<section class="sec"><h2>核心框架速覽<small>Key Frameworks</small></h2><div class="tw"><table><tbody>
+  <tr class="s"><th>四層操作系統</th><td>${four.map(f=>`<b>${f[0]}</b> ${f[1]}：${f[2]}`).join('<br>')}</td></tr>
+  <tr class="s"><th>八階段</th><td>暴露→覺察→解構→中斷→替換→實踐→驗證→內化</td></tr>
+  <tr class="s"><th>七級成熟度</th><td>${lv.join('｜')}</td></tr>
+  <tr class="s"><th>核心訓練</th><td>壓力情境→舊語法→新語法→最小行動→實證驗證<br><span class="en">Challenge → Old Self-Talk → New Self-Talk → Action → Verification</span></td></tr>
+  <tr class="s"><th>能力生成公式</th><td>適當挑戰×有效策略×實際行動×回饋修正×充分恢復</td></tr>
+  <tr class="s"><th>八大實證指標</th><td>覺察速度｜反應選擇｜恢復速度｜行為改變｜結果改善｜穩定程度｜自主程度｜遷移能力</td></tr>
+  </tbody></table></div><p class="note">提示：按 Ctrl+P 可列印本頁總結表。</p></section>`;
+  return h;
+}
+
+function nodesHTML(){
+  let h=`<div class="chips" id="chips"><button data-f="all" class="on">全部</button>${SYS.map((s,i)=>`<button data-f="${i}">${String(i+1).padStart(2,'0')} ${esc(s[0].replace('系統',''))}</button>`).join('')}</div>`;
+  SYS.forEach((s,i)=>{
+    h+=`<section class="sec" data-sys="${i}"><h2>【${String(i+1).padStart(2,'0')}】${esc(s[0])}<small>${esc(s[1])}</small></h2><div class="grid">`;
+    NODES.slice(i*10,i*10+10).forEach(d=>{
+      h+=`<div class="card s${done[d.n]?' done':''}" id="n${d.n}">
+<div class="hd"><span class="num">${pad(d.n)}</span><b>${esc(d.sit)}</b><span class="tag">${esc(d.ab)}</span><label><input type="checkbox" data-n="${d.n}"${done[d.n]?' checked':''}> 已練習</label></div>
+<div class="en">${esc(d.en)}</div>
+<div class="pat"><span class="o">舊｜${esc(d.old)}</span><span class="n">新｜${esc(d.nw)}</span></div>
+<div class="task"><i>最小行動</i>${esc(d.tz)}<div class="en">${esc(d.te)}</div></div></div>`});
+    h+=`</div></section>`});
+  return h;
+}
+
+function stratHTML(){
+  let h='',k=0;const C='①②③';
+  GROUPS.forEach(g=>{
+    h+=`<section class="sec"><h2>${esc(g.zh)}<small>${esc(g.en)}</small></h2>`;
+    g.items.forEach(s=>{k++;
+      const row=(lab,v)=>v?`<dt>${lab}</dt><dd>${esc(v[0])}<br><span class="en">${esc(v[1])}</span></dd>`:'';
+      h+=`<div class="card s"><h3><span class="num">${String(k).padStart(2,'0')}</span>${esc(s.zh)}<small>${esc(s.en)}</small></h3>
+<dl>${row('核心',s['核'])}${row('策略',s['策'])}<dt>舊模式</dt><dd><span class="o">${esc(s['舊'][0])}</span><br><span class="en">${esc(s['舊'][1])}</span></dd><dt>新模式</dt><dd><span class="n">${esc(s['新'][0])}</span><br><span class="en">${esc(s['新'][1])}</span></dd>${row('每日任務',s['任'])}</dl>
+<div class="exs">${s.ex.map((e,j)=>`<div class="ex"><b>情境${C[j]}｜${esc(e[0])}</b><p class="o">舊：${esc(e[1])}<br><span class="en">${esc(e[2])}</span></p><p class="n">新：${esc(e[3])}<br><span class="en">${esc(e[4])}</span></p></div>`).join('')}</div>
+<dl>${row('每日實作',s['練'])}${row('驗證',s['驗'])}</dl></div>`});
+    h+=`</section>`});
+  return h;
+}
+
+const TABS=[
+ ['sum','總覽',summaryHTML],
+ ['nodes','200壓力測試',nodesHTML],
+ ['strat','30策略×90情境',stratHTML],
+ ['daily','每日工具',()=>docHTML('d-daily')],
+ ['quotes','金句',()=>docHTML('d-quotes')],
+ ['theory','理論框架',()=>docHTML('d-theory')]];
+
+$('#nav').innerHTML=TABS.map(t=>`<button data-t="${t[0]}">${t[1]}<span class="b" hidden></span></button>`).join('');
+$('#main').innerHTML=TABS.map(t=>`<div class="panel" id="p-${t[0]}"><div class="ptitle">${t[1]}</div>${t[2]()}</div>`).join('');
+
+let tab='sum';try{tab=localStorage.getItem('lifeosTab')||'sum'}catch(e){}
+if(!TABS.some(t=>t[0]===tab))tab='sum';
+function show(t){tab=t;document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='p-'+t));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  try{localStorage.setItem('lifeosTab',t)}catch(e){}}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if($('#q').value){$('#q').value='';apply()}show(b.dataset.t);scrollTo(0,0)};
+
+let sysF='all';
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;sysF=b.dataset.f;
+  document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));apply()};
+
+document.addEventListener('change',e=>{const n=e.target.dataset&&e.target.dataset.n;if(!n)return;
+  if(e.target.checked)done[n]=1;else delete done[n];saveDone();
+  document.getElementById('n'+n).classList.toggle('done',e.target.checked);stat()});
+function stat(){$('#stat').textContent=`已練習 ${Object.keys(done).length}/200`}
+
+function apply(){
+  const terms=$('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const ok=t=>{t=t.toLowerCase();return terms.every(w=>t.includes(w))};
+  const searching=terms.length>0;document.body.classList.toggle('searching',searching);
+  let total=0;
+  document.querySelectorAll('.panel').forEach(p=>{
+    let pc=0;
+    p.querySelectorAll('.sec').forEach(sec=>{
+      const sys=sec.dataset.sys;
+      if(sys!==undefined&&!searching&&sysF!=='all'&&sys!==sysF){sec.hidden=true;return}
+      const h=sec.querySelector('h2');const tm=searching&&h&&ok(h.textContent);let c=0;
+      sec.querySelectorAll('.s').forEach(u=>{const v=!searching||tm||ok(u.textContent);u.hidden=!v;if(v)c++});
+      sec.hidden=c===0;pc+=c});
+    p.classList.toggle('empty',searching&&pc===0);total+=pc;
+    const b=document.querySelector(`nav button[data-t="${p.id.slice(2)}"] .b`);b.hidden=!searching;b.textContent=pc});
+  $('#nores').hidden=!(searching&&total===0);
+}
+let tmr;$('#q').addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(apply,120)});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}
+  if(e.key==='Escape'&&document.activeElement===$('#q')){$('#q').value='';apply()}});
+
+$('#rand').onclick=()=>{$('#q').value='';sysF='all';document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));apply();show('nodes');
+  const pool=NODES.filter(d=>!done[d.n]);const d=(pool.length?pool:NODES)[Math.floor(Math.random()*(pool.length||200))];
+  const el=document.getElementById('n'+d.n);el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')};
+
+// ---- 英文朗讀（瀏覽器內建語音，不需網路 API）----
+let voice=null;
+function pickVoice(){if(!window.speechSynthesis)return;const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+  voice=v.find(x=>/en-US/i.test(x.lang)&&/natural|online|google|aria|jenny|zira/i.test(x.name))||v.find(x=>/en-US/i.test(x.lang))||v[0]||null}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+let speakingEl=null;
+document.addEventListener('click',e=>{const el=e.target.closest('.en');if(!el)return;
+  if(!window.speechSynthesis){alert('此瀏覽器不支援語音朗讀，請改用 Edge 或 Chrome。');return}
+  const again=speakingEl===el&&speechSynthesis.speaking;speechSynthesis.cancel();
+  if(speakingEl)speakingEl.classList.remove('speaking');speakingEl=null;if(again)return;
+  const txt=el.textContent.replace(/[｜|]/g,', ').replace(/→/g,', then ').trim();
+  const u=new SpeechSynthesisUtterance(txt);u.lang='en-US';u.rate=0.9;if(voice)u.voice=voice;
+  u.onend=u.onerror=()=>{el.classList.remove('speaking');if(speakingEl===el)speakingEl=null};
+  el.classList.add('speaking');speakingEl=el;speechSynthesis.speak(u)});
+
+show(tab);apply();stat();
+</script>
+</body>
+</html>
