@@ -112,7 +112,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 }
 @media print{header,nav,#top{display:none}.ans.hide{filter:none}}
 </style>
-</head>
+<script defer src="/lifeos-line-apps-20260817/english-grade-core.js?v=20261210"></script><script defer src="/lifeos-line-apps-20260817/english-grade-student.js?v=20261211-binding" data-app="grammar-master" data-name="學測英文 LifeOS 文法母體總庫"></script></head>
 <body>
 <header>
  <button class="btn" id="menuBtn">☰ 目錄</button>
@@ -39477,7 +39477,7 @@ const prog=(n)=>progAll()[n||who()]||{};
 function markProg(key,ok){const A=progAll(),P=A[who()]||(A[who()]={});const r=P[key]||[0,0,0,0];r[0]++;if(ok)r[1]++;r[2]=ok?1:0;r[3]=Date.now();P[key]=r;LS.set('lifeos_prog',A)}
 const getPending=(n)=>LS.get('lifeos_pending',{})[n||who()]||null;
 function setPending(p){const A=LS.get('lifeos_pending',{});if(p)A[who()]=p;else delete A[who()];LS.set('lifeos_pending',A)}
-function savePending(){if(QZ)setPending({type:QZ.type,doc:QZ.doc,cat:QZ.cat,keys:QZ.list.map(x=>x.q.key),correct:QZ.correct,res:QZ.res,date:new Date().toISOString()})}
+function savePending(){if(QZ)setPending({gradeId:QZ.gradeId,type:QZ.type,doc:QZ.doc,cat:QZ.cat,keys:QZ.list.map(x=>x.q.key),correct:QZ.correct,res:QZ.res,date:new Date().toISOString()})}
 let QZ=null;
 function quizSetup(){
  QZ=null;terms=[];$('q').value='';renderTabs();
@@ -39518,13 +39518,22 @@ function startQuiz(type,n,doc,cat,mode){
  runQuiz(shuffle(pool).slice(0,n),{type:type||'mix',doc:doc||'all',cat:cat||'all'});
 }
 function runQuiz(qs,meta){
- if(!askStu())return;
- QZ={...meta,list:qs.map(q=>({q,...(q.type==='fill'?{}:makeOpts(q))})),i:0,correct:0,done:false,res:[]};savePending();renderQ();
+ if(!requireGradeStudent())return;
+ QZ={gradeId:LifeOSGrades.newId(),...meta,list:qs.map(q=>({q,...(q.type==='fill'?{}:makeOpts(q))})),i:0,correct:0,done:false,res:[]};savePending();renderQ();
+}
+function requireGradeStudent(){
+ const grades=window.LifeOSGrades;
+ if(!grades){alert('成績功能尚未載入，請重新整理。');return false}
+ if(!grades.require())return false;
+ const p=grades.getProfile();
+ setStu({cls:p.className,no:p.seat,name:p.studentName});
+ return true;
 }
 function resumeQuiz(){
+ if(!requireGradeStudent())return;
  const p=getPending();if(!p)return;const M=keymap();const qs=p.keys.map(k=>M.get(k)).filter(Boolean);
  if(qs.length!==p.keys.length){p.res=[];p.correct=0}
- QZ={type:p.type,doc:p.doc,cat:p.cat||'all',list:qs.map(q=>({q,...(q.type==='fill'?{}:makeOpts(q))})),i:p.res.length,correct:p.correct,done:false,res:p.res};
+ QZ={gradeId:p.gradeId||null,type:p.type,doc:p.doc,cat:p.cat||'all',list:qs.map(q=>({q,...(q.type==='fill'?{}:makeOpts(q))})),i:p.res.length,correct:p.correct,done:false,res:p.res};
  if(!QZ.list.length){setPending(null);quizSetup();return}
  if(QZ.i>=QZ.list.length){finishQuiz();return}renderQ();
 }
@@ -39571,16 +39580,17 @@ function cumPts(n){return LS.get('lifeos_hist',[]).filter(r=>r.name===n).reduce(
 function finishQuiz(){
  if(!QZ)return;const n=QZ.res.length,list=QZ.list,res=QZ.res;
  const rest=list.slice(n).map(x=>x.q.key);
- setPending(rest.length?{type:QZ.type,doc:QZ.doc,cat:QZ.cat,keys:rest,correct:0,res:[],date:new Date().toISOString()}:null);
+ setPending(rest.length?{gradeId:QZ.gradeId?LifeOSGrades.newId():null,type:QZ.type,doc:QZ.doc,cat:QZ.cat,keys:rest,correct:0,res:[],date:new Date().toISOString()}:null);
  if(!n){QZ=null;quizSetup();return}
  const score=Math.round(QZ.correct/n*100);
  const rec={name:who(),date:new Date().toISOString(),type:QZ.type,doc:QZ.doc,cat:QZ.cat,n,correct:QZ.correct,score,left:rest.length};
  const H=LS.get('lifeos_hist',[]);H.push(rec);LS.set('lifeos_hist',H);
  const pts=cumPts(rec.name);
+ if(QZ.gradeId)LifeOSGrades.record({id:QZ.gradeId,unit:(CATS[QZ.cat]||TYPES[QZ.type]||"文法測驗"),correct:QZ.correct,total:n});
  const msg=score>=90?'太強了！已經是高手等級 🏆':score>=75?'很不錯！再複習錯題就更穩 💪':score>=60?'及格了，錯題記得重練 📘':'先別灰心，從錯題重練開始 🌱';
  QZ=null;
  const wrongIdx=res.map((r,i)=>r.ok?-1:i).filter(i=>i>=0);
- $('main').innerHTML=`<div class="panel" style="text-align:center"><div>${esc(rec.name)}｜${esc(rec.cat&&rec.cat!=='all'?CATS[rec.cat]:TYPES[rec.type])}</div><div class="big">${score} 分</div><div>答對 ${rec.correct} / ${n} 題　${msg}</div>
+ $('main').innerHTML=`<div class="panel" style="text-align:center"><div>${esc(rec.name)}｜${esc(rec.cat&&rec.cat!=='all'?CATS[rec.cat]:TYPES[rec.type])}</div><div class="big" data-lg-score>${score} 分</div><div>答對 ${rec.correct} / ${n} 題　${msg}</div>
  <div style="margin-top:6px">累積積分 <b>${pts}</b>（本次 +${rec.correct}）　等級：<b>${levelOf(pts)}</b></div>
  <div class="row" style="justify-content:center">${rest.length?'<button class="btn on" onclick="resumeQuiz()">繼續未做的 '+rest.length+' 題</button>':''}<button class="btn ${rest.length?'':'on'}" onclick="quizSetup()">再測一次</button><button class="btn" onclick="startQuiz('wrong',20,'all')">錯題重練</button><button class="btn" onclick="showScores()">📊 成績與分析</button></div></div>
  ${wrongIdx.length?`<div class="panel"><h3>本次錯題詳解（${wrongIdx.length}）</h3>${wrongIdx.map(i=>{const r=res[i];return `<div class="card" data-say="${esc(engText(r.q))}"><div>${esc(r.q)}${/[A-Za-z]/.test(r.q)?SP:''}</div><div class="more">你的答案：${esc(r.mine||'（空白）')}</div><div class="ans">正確答案：${esc(r.right)}</div><details><summary>看完整詳解</summary>${explainHTML(list[i],r.v)}</details></div>`}).join('')}</div>`:''}
