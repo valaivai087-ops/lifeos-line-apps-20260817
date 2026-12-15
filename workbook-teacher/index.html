@@ -25,6 +25,9 @@ const blank=(s='')=>s.replace(/<strong class="answer">[\s\S]*?<\/strong>/g,'').r
 const choices=s=>Object.fromEntries([...s.matchAll(/[（(]([A-D])[）)]\s*([\s\S]*?)(?=[（(][A-D][）)]|$)/g)].map(m=>[m[1],m[2].trim()]));
 const norm=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
 let units=[],last='',active=0;
+const scoreKey='lifeos-workbook-lesson-scores-v1';
+const readScores=()=>{try{const data=JSON.parse(localStorage.getItem(scoreKey)||'{}');return data&&!Array.isArray(data)&&typeof data==='object'?data:{};}catch{return {};}};
+const scoreText=(rows)=>{const t=rows.reduce((a,r)=>({earned:a.earned+(r.earned||0),max:a.max+(r.max||0),tries:a.tries+(r.tries||0)}),{earned:0,max:0,tries:0});return t.tries?t.earned+'／'+t.max+' 分，'+t.tries+' 次':'尚無紀錄';};
 function compile(all,bilingual){return all.map(u=>{
  const source={};let section=0,prev;
  for(const line of u.text){if(/^\s*III[.．]|綜合測驗.*%/.test(line))section=3;if(/^\s*IV[.．]|句型練習.*%/.test(line))section=4;if(section!==3)continue;const m=line.match(/^[（(]\s*([A-D])\s*[）)]\s*(\d+)[.．]\s*/);if(m){prev={key:m[1],options:choices(line.slice(m[0].length))};source[m[2]]=prev;}else if(prev&&/^\s*[（(][A-D][）)]/.test(line)){Object.assign(prev.options,choices(line));}}
@@ -40,9 +43,12 @@ function compile(all,bilingual){return all.map(u=>{
   return {title:g.title,passage:passage.filter(Boolean),q};
  });if(groups.length!==6)throw Error('category');return {id:u.id,title:u.title,groups};
 });}
-function refresh(){const u=units.find(x=>x.id===lesson.value)||units.find(x=>x.id===location.hash.slice(1))||units[0];if(!u)return;if(last!==u.id){last=u.id;active=0;}body.replaceChildren();note.textContent=u.id+' '+u.title+'｜'+u.groups.reduce((s,g)=>s+g.q.length,0)+' 題。練習不會上傳成績。';
+function refresh(){const u=units.find(x=>x.id===lesson.value)||units.find(x=>x.id===location.hash.slice(1))||units[0];if(!u)return;if(last!==u.id){last=u.id;active=0;}body.replaceChildren();note.textContent=u.id+' '+u.title+'｜'+u.groups.reduce((s,g)=>s+g.q.length,0)+' 題。分數可累積在本瀏覽器；不會上傳到老師成績台。';
  const dropdown=e('select',undefined,e('label','選擇題型 ',body));u.groups.forEach((g,i)=>{e('option',g.title+'｜'+g.q.length+' 題',dropdown).value=i;});dropdown.value=active;dropdown.onchange=()=>{active=Number(dropdown.value);refresh();};
- const g=u.groups[active];if(g.passage.length){const a=e('article',undefined,body);e('h3','短文（先閱讀，再答題）',a);g.passage.forEach(t=>e('p',t,a));}
+ const g=u.groups[active], slot=u.id+':'+active;
+ const tally=e('div',undefined,body);
+ function totals(){const data=readScores(),items=Object.entries(data);tally.replaceChildren();e('p','本題型累積：'+scoreText(data[slot]?[data[slot]]:[]),tally);e('p','本課累積：'+scoreText(items.filter(([k])=>k.startsWith(u.id+':')).map(([,v])=>v)),tally);e('p','本 APP 累積：'+scoreText(items.map(([,v])=>v)),tally);const d=e('details',undefined,tally);e('summary','本課六類得分與最近一次',d);u.groups.forEach((g,i)=>{const v=data[u.id+':'+i];e('p',g.title+'｜'+scoreText(v?[v]:[])+(v?'｜最近 '+v.lastEarned+'／'+v.lastMax+' 分（'+v.lastDate+'）':''),d);});}totals();
+ if(g.passage.length){const a=e('article',undefined,body);e('h3','短文（先閱讀，再答題）',a);g.passage.forEach(t=>e('p',t,a));}
  const form=e('form',undefined,body);
  const fields=g.q.map((q,i)=>{const f=e('fieldset',undefined,form);const lines=(q.n+'｜'+q.text).split('\n');e('legend',lines.at(-1),f);if(lines.length>1)e('p',lines[0],f);if(q.instruction)e('p',q.instruction,f);const input=[];
  if(q.type==='choice')for(const [key,txt] of Object.entries(q.options)){const l=e('label',undefined,f),r=e('input',undefined,l);r.type='radio';r.name='q'+i;r.value=key;l.append(key+'．'+txt);input.push(r);}
@@ -50,14 +56,17 @@ function refresh(){const u=units.find(x=>x.id===lesson.value)||units.find(x=>x.i
  else{const t=e('textarea',undefined,e('label','寫下改寫句，對完答案後自評。',f));t.rows=3;input.push(t);}
  const feedback=e('p',undefined,f);feedback.className='feedback';feedback.hidden=true;let check=null;if(q.type==='self'){const l=e('label',undefined,f);l.hidden=true;check=e('input',undefined,l);check.type='checkbox';l.append(' 自評：我的改寫符合題意與句型');}
  return {q,input,feedback,check};});
- const submit=e('button','對答案',form);submit.type='submit';const retry=e('button','重練這類題',form);retry.type='button';retry.onclick=refresh;const out=e('output',undefined,form);out.setAttribute('aria-live','polite');let graded=false;
+ const submit=e('button','對答案',form);submit.type='submit';const retry=e('button','重練這類題',form);retry.type='button';retry.onclick=refresh;const out=e('output',undefined,form);out.setAttribute('aria-live','polite');let graded=false,saved=false,currentScore=null;
+ const save=e('button','記入累積分數',form);save.type='button';save.hidden=true;
+ const status=e('p',undefined,form);status.setAttribute('aria-live','polite');
+ save.onclick=()=>{if(!graded||saved||!currentScore)return;const data=readScores(),r=data[slot]??{earned:0,max:0,tries:0};const {earned,max}=currentScore;data[slot]={earned:r.earned+earned,max:r.max+max,tries:r.tries+1,lastEarned:earned,lastMax:max,lastDate:new Date().toLocaleDateString('zh-TW',{timeZone:'Asia/Taipei'})};try{localStorage.setItem(scoreKey,JSON.stringify(data));}catch{status.textContent='這個瀏覽器無法儲存，這次分數未累積。';return;}saved=true;save.disabled=true;for(const x of fields){if(x.check)x.check.disabled=true;}status.textContent='這次分數已記入本瀏覽器，同一次不會重複累積。';totals();};
  function grade(){if(!graded)return;let pts=0,max=0,self=0,checked=0;for(const {q,input,feedback,check} of fields){let info,answer;
   if(q.type==='choice'){max++;const yes=input.some(r=>r.checked&&r.value===q.key);pts+=Number(yes);info=yes?'答對了':'本題未得分';answer=q.key+'．'+q.options[q.key];}
   else if(q.type==='fill'){max+=q.answer.length;const hit=q.answer.filter((x,i)=>norm(x)===norm(input[i].value)&&norm(x)).length;pts+=hit;info='答對 '+hit+'／'+q.answer.length+' 格';answer=q.answer.join('；');}
   else{self++;check.parentElement.hidden=false;checked+=Number(check.checked);info='句型練習，這題由你自己核對';answer=q.answer[0];}
   feedback.textContent=info+'\n參考答案：'+answer+(q.zh?'\n中文：'+q.zh:'')+(q.why?'\n解析：'+q.why:'');feedback.hidden=false;
- }out.textContent=(max?'客觀題：'+pts+'／'+max+' 分':'')+(self?'句型自評：'+checked+'／'+self+' 分（勾選符合的題目）':'');}
- form.onsubmit=event=>{event.preventDefault();graded=true;grade();};for(const x of fields)if(x.check)x.check.onchange=grade;
+ }currentScore={earned:pts+checked,max:max+self};out.textContent=(max?'客觀題：'+pts+'／'+max+' 分':'')+(self?'句型自評：'+checked+'／'+self+' 分（勾選符合的題目）':'');}
+ form.onsubmit=event=>{event.preventDefault();if(graded)return;graded=true;grade();submit.disabled=true;for(const x of fields)for(const i of x.input)i.disabled=true;save.hidden=false;};for(const x of fields)if(x.check)x.check.onchange=grade;
 }
 function init(){try{units=compile(window.UNITS,window.BILINGUAL);note.textContent='已載入 24 單元。打開後會顯示目前課次的測驗。';}catch(err){note.textContent='題庫無法載入，請重新整理後再試。';return;}det.addEventListener('toggle',()=>{if(det.open)refresh();});for(const target of [lesson,document.getElementById('book')])target?.addEventListener('change',()=>{if(det.open)refresh();});window.addEventListener('hashchange',()=>{if(det.open)refresh();});if(det.open)refresh();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();</script>
