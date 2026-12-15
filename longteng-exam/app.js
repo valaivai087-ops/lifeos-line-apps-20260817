@@ -7,7 +7,7 @@ for(let i=1;i<=15;i++){const b=document.createElement('button');b.innerHTML=`<sp
 document.getElementById('totals').textContent=`15 單元 · ${library.files.length} 原檔 · ${library.documents.reduce((n,d)=>n+d.pages.length,0)} 頁`;
 function currentDoc(kind){return library.documents.find(d=>d.unit===unit&&d.kind===kind)}
 function setUnit(n){stopSpeech();unit=n;pages.teacher=0;pages.answer=0;render();updateHash()}
-function updateHash(){history.replaceState(null,'',`#unit=${unit}&view=${mode}`)}
+function updateHash(){history.replaceState(null,'',`#unit=${unit}&view=${mode}`);window.dispatchEvent(new Event('lifeos-exam-unit'))}
 function render(){
  document.getElementById('title').textContent=`Unit ${pad(unit)}`;
  [...units.children].forEach((b,i)=>{b.classList.toggle('active',i+1===unit);if(i+1===unit)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
@@ -66,3 +66,4 @@ function makeDoc(){
  const mixedIndex=gs.findIndex(g=>g.title.includes('混合題'));if(mixedIndex>=0){const jump=document.createElement('button');jump.className='mixed-shortcut';jump.textContent='混合題（文章＋題目）';jump.onclick=()=>{toolbar.querySelector('select').value=String(mixedIndex);paint();toolbar.scrollIntoView({block:'start'})};toolbar.append(jump)}
  const original=document.createElement('div');original.hidden=true;root.append(original);toolbar.querySelector('button').onclick=()=>{if(!original.children.length)original.append(makeOriginalDoc());original.hidden=!original.hidden;content.hidden=!original.hidden;toolbar.querySelector('button').textContent=original.hidden?'查看完整原卷與其他題型':'回到逐句中英解析'};if(new URLSearchParams(location.search).get("section")==="mixed" && mixedIndex>=0)toolbar.querySelector("select").value=String(mixedIndex);paint();return root;
 }
+
