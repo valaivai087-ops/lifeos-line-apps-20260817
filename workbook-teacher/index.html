@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>習作教師版｜英文朗讀 APP</title><link rel="stylesheet" href="style.css?v=20260928-complete"><script defer src="data.js"></script><script defer src="app.js"></script><script defer src="bilingual.js?v=20260928-complete"></script><script defer src="bilingual-ui.js?v=20260928-complete"></script>
 <script defer src="/lifeos-line-apps-20260817/english-grade-core.js?v=20261210"></script>
-<script defer src="grade-student-workbook.js?v=1" data-app="workbook" data-name="習作教師版英文朗讀"></script>
+<script defer src="grade-student-workbook.js?v=20261216-answered-only" data-app="workbook" data-name="習作教師版英文朗讀"></script>
 </head><body class="bilingual-mode">
 <header><div><p>龍騰英文 · 第一、二冊</p><h1>習作教師版 <span>原卷題型・中文翻譯・答案解析</span></h1></div><span class="badge">24 單元</span></header>
 <nav class="menu" aria-label="課次選單"><label>冊別<select id="book"><option>英文1</option><option>英文2</option></select></label><label class="lesson">課次<select id="lesson"></select></label><a id="pdf" target="_blank">原版 PDF ↗</a><a id="word" download>下載 Word</a><button id="text-toggle" aria-pressed="false">開啟本課文字與朗讀</button><button id="bilingual-toggle" aria-pressed="true">查看原版教師卷</button><a id="answer-word" download>下載本課中譯原檔</a></nav>
@@ -32,42 +32,71 @@ function compile(all,bilingual){return all.map(u=>{
   return {title:g.title,passage:passage.filter(Boolean),q};
  });if(groups.length!==6)throw Error('category');return {id:u.id,title:u.title,groups};
 });}
-function refresh(){const u=units.find(x=>x.id===lesson.value)||units.find(x=>x.id===location.hash.slice(1))||units[0];if(!u)return;if(last!==u.id){last=u.id;active=0;}body.replaceChildren();const bridge=window.LifeOSGrades;note.textContent=u.id+' '+u.title+'｜'+u.groups.reduce((s,g)=>s+g.q.length,0)+' 題。先綁定才能作答；客觀成績確認上傳後才列入正式紀錄。';
+let workbookExamClose=null;
+function lifeosExamScreen(node,onExit){
+ const parent=node.parentNode, marker=document.createComment('exam-position'), d=document.createElement('dialog'), previous=document.activeElement;
+ if(typeof d.showModal!=='function')throw Error('瀏覽器不支援專注測驗');
+ const css=document.createElement('style');css.textContent='dialog.lifeos-exam-lock::backdrop{background:#f4f7fa} dialog.lifeos-exam-lock [hidden]{display:none!important}';d.append(css);
+ d.className='lifeos-exam-lock';d.setAttribute('aria-label','專注測驗');d.style.cssText='box-sizing:border-box;width:min(100%,1100px);height:100dvh;max-height:100%;max-width:100%;padding:16px;margin:auto;border:0;background:white;color:#173d37;overflow:auto';
+ const header=document.createElement('div'), title=document.createElement('strong'), exit=document.createElement('button');title.textContent='專注測驗｜教材已遮蔽';exit.type='button';exit.textContent='退出測驗';exit.style.marginInlineStart='1em';header.append(title,exit);d.append(header);
+ parent.insertBefore(marker,node);d.append(node);document.body.append(d);
+ try{window.speechSynthesis?.cancel();document.querySelectorAll('audio,video').forEach(m=>m.pause());d.showModal();}catch(e){marker.replaceWith(node);d.remove();throw e;}
+ const exitRequest=()=>{if(confirm('退出將放棄尚未完成的測驗，確定退出？'))onExit();};exit.onclick=exitRequest;
+ const cancel=e=>{e.preventDefault();exitRequest();};d.addEventListener('cancel',cancel);
+ const leave=e=>{e.preventDefault();e.returnValue='';};window.addEventListener('beforeunload',leave);
+ let closed=false;return (finished=false)=>{if(closed)return;if(finished){exit.textContent='回教材';exit.onclick=onExit;d.removeEventListener('cancel',cancel);d.addEventListener('cancel',e=>{e.preventDefault();onExit();},{once:true});window.removeEventListener('beforeunload',leave);return;}closed=true;window.removeEventListener('beforeunload',leave);d.close();marker.replaceWith(node);d.remove();previous?.focus?.();};
+}
+function refresh(){if(workbookExamClose)return;const u=units.find(x=>x.id===lesson.value)||units.find(x=>x.id===location.hash.slice(1))||units[0];if(!u)return;if(last!==u.id){last=u.id;active=0;}body.replaceChildren();const bridge=window.LifeOSGrades;note.textContent=u.id+' '+u.title+'｜'+u.groups.reduce((s,g)=>s+g.q.length,0)+' 題。先綁定才能作答；客觀成績確認上傳後才列入正式紀錄。';
  if(!bridge?.hasIdentity()){const b=e('button','綁定身分',body);b.type='button';b.disabled=!bridge;b.onclick=()=>bridge.require();return;}
  const dropdown=e('select',undefined,e('label','選擇題型 ',body));u.groups.forEach((g,i)=>{e('option',g.title+'｜'+g.q.length+' 題',dropdown).value=i;});dropdown.value=active;dropdown.onchange=()=>{active=Number(dropdown.value);refresh();};
  const g=u.groups[active], slot=u.id+':'+active;
  const tally=e('div',undefined,body);
  function totals(){const rows=bridge.workbookScores();const only=(predicate)=>rows.filter(predicate).map(r=>({earned:r.points,max:r.maxPoints,tries:1}));tally.replaceChildren();e('p','本題型正式累積：'+scoreText(only(r=>r.unit.startsWith('WB:'+slot+'｜'))),tally);e('p','本課正式累積：'+scoreText(only(r=>r.unit.startsWith('WB:'+u.id+':'))),tally);e('p','本 APP 正式累積：'+scoreText(only(()=>true)),tally);}totals();
- if(g.passage.length){const a=e('article',undefined,body);e('h3','短文（先閱讀，再答題）',a);g.passage.forEach(t=>e('p',t,a));}
- const form=e('form',undefined,body);
+ const start=e('button','開始專注測驗',body);start.type='button';
+ const exam=e('section',undefined,body);exam.hidden=true;
+ let quizDone=false;const done=()=>{const close=workbookExamClose;workbookExamClose=null;if(close)close();refresh();};
+ start.onclick=()=>{if(workbookExamClose||!bridge.hasIdentity())return;try{exam.hidden=false;workbookExamClose=lifeosExamScreen(exam,done);}catch{exam.hidden=true;alert('請用新版 Chrome 或 Safari 開啟專注測驗。');}};
+ if(g.passage.length){const a=e('article',undefined,exam);e('h3','短文（先閱讀，再答題）',a);g.passage.forEach(t=>e('p',t,a));}
+ const form=e('form',undefined,exam);form.noValidate=true;
  const fields=g.q.map((q,i)=>{const f=e('fieldset',undefined,form);const lines=(q.n+'｜'+q.text).split('\n');e('legend',lines.at(-1),f);if(lines.length>1)e('p',lines[0],f);if(q.instruction)e('p',q.instruction,f);const input=[];
  if(q.type==='choice')for(const [key,txt] of Object.entries(q.options)){const l=e('label',undefined,f),r=e('input',undefined,l);r.type='radio';r.name='q'+i;r.value=key;l.append(key+'．'+txt);input.push(r);}
  else if(q.type==='fill')q.answer.forEach((_,j)=>{const t=e('input',undefined,e('label','第 '+(j+1)+' 格 ',f));t.type='text';t.autocomplete='off';t.spellcheck=false;input.push(t);});
- else{const t=e('textarea',undefined,e('label','寫下改寫句，對完答案後自評。',f));t.rows=3;input.push(t);}
- const feedback=e('p',undefined,f);feedback.className='feedback';feedback.hidden=true;let check=null;if(q.type==='self'){const l=e('label',undefined,f);l.hidden=true;check=e('input',undefined,l);check.type='checkbox';l.append(' 自評：我的改寫符合題意與句型');}
- return {q,input,feedback,check};});
- const submit=e('button','對答案',form);submit.type='submit';const retry=e('button','重練這類題',form);retry.type='button';retry.onclick=refresh;const out=e('output',undefined,form);out.setAttribute('aria-live','polite');let graded=false,saved=false,currentScore=null;
- const save=e('button','記入累積分數',form);save.type='button';save.hidden=true;
+ else{const t=e('textarea',undefined,e('label','寫下改寫句，完成後可看參考答案（不計分）。',f));t.rows=3;input.push(t);}
+ const feedback=e('p',undefined,f);feedback.className='feedback';feedback.hidden=true;f.hidden=i!==0;return {q,input,feedback,f,locked:false};});
+
+ const submit=e('button','送出本題',form);submit.type='submit';
+ const next=e('button','下一題',form);next.type='button';next.hidden=true;
+ const out=e('output',undefined,form);out.setAttribute('aria-live','polite');
+ const save=e('button','重送同一筆分數',form);save.type='button';save.hidden=true;
  const status=e('p',undefined,form);status.setAttribute('aria-live','polite');
- const startedProfile=bridge.getProfile();
- const officialUnit='WB:'+slot+'｜'+g.title;
- const attemptId=bridge.newId();
- save.onclick=async()=>{if(!graded||saved||!currentScore||save.disabled)return;
- if(!bridge.hasIdentity()||startedProfile!==bridge.getProfile()){status.textContent='身分已變更，請重新開始本課測驗。';return;}
- save.disabled=true; retry.disabled=true; dropdown.disabled=true; for(const x of fields)if(x.check)x.check.disabled=true;
- status.textContent='正在提交…';
- try{const r=await bridge.recordVerified({id:attemptId,unit:officialUnit,correct:currentScore.earned,total:currentScore.max,selfAssessed:currentScore.self});
- if(!r)throw Error('尚未收到雲端確認');saved=true;const prefix=currentScore.self?'自評已另存，不計入正式分數。':'已收到雲端成績確認。';status.textContent=prefix;totals();}
- catch{status.textContent='尚未收到雲端確認。請確認連線後重試，不會重複建立同一筆。';save.disabled=false;}
- finally{retry.disabled=false;dropdown.disabled=false;}
+ const startedProfile=bridge.getProfile(), officialUnit='WB:'+slot+'｜'+g.title, attemptId=bridge.newId();
+ let index=0,earned=0,saved=false;
+ const weight=q=>q.type==='choice'?1:q.type==='fill'?q.answer.length:0;
+ const max=fields.reduce((sum,f)=>sum+weight(f.q),0);
+ const validIdentity=()=>bridge.hasIdentity()&&startedProfile===bridge.getProfile();
+ save.onclick=async()=>{if(!quizDone||saved||!max||save.disabled)return;
+ if(!validIdentity()){status.textContent='身分已變更，請重新開始測驗。';return;}
+ if(bridge.workbookScores().some(r=>r.unit===officialUnit)){saved=true;save.hidden=true;status.textContent='本次是練習；首次正式分數不會更改。';workbookExamClose?.(true);return;}
+ save.disabled=true;status.textContent='正在送出鎖定後的分數…';
+ try{const r=await bridge.recordVerified({id:attemptId,unit:officialUnit,correct:earned,total:max,selfAssessed:false});
+ if(!r)throw Error('not confirmed');saved=true;save.hidden=true;status.textContent='老師成績台已收到這筆成績。';totals();workbookExamClose?.(true);}
+ catch{status.textContent='尚未收到確認，可重送同一筆分數，不會重算。';save.disabled=false;save.hidden=false;}
  };
- function grade(){if(!graded)return;let pts=0,max=0,self=0,checked=0;for(const {q,input,feedback,check} of fields){let info,answer;
-  if(q.type==='choice'){max++;const yes=input.some(r=>r.checked&&r.value===q.key);pts+=Number(yes);info=yes?'答對了':'本題未得分';answer=q.key+'．'+q.options[q.key];}
-  else if(q.type==='fill'){max+=q.answer.length;const hit=q.answer.filter((x,i)=>norm(input[i].value)&&String(x).split('/').some(v=>norm(v)===norm(input[i].value))).length;pts+=hit;info='答對 '+hit+'／'+q.answer.length+' 格';answer=q.answer.join('；');}
-  else{self++;check.parentElement.hidden=false;checked+=Number(check.checked);info='句型練習，這題由你自己核對';answer=q.answer[0];}
-  feedback.textContent=info+'\n參考答案：'+answer+(q.zh?'\n中文：'+q.zh:'')+(q.why?'\n解析：'+q.why:'');feedback.hidden=false;
- }currentScore=self?{earned:checked,max:self,self:true}:{earned:pts,max,self:false};out.textContent=(max?'客觀題：'+pts+'／'+max+' 分':'')+(self?'句型自評：'+checked+'／'+self+' 分（勾選符合的題目）':'');}
- form.onsubmit=event=>{event.preventDefault();if(graded||!bridge.hasIdentity()||startedProfile!==bridge.getProfile())return;graded=true;grade();submit.disabled=true;for(const x of fields)for(const i of x.input)i.disabled=true;save.hidden=false;};for(const x of fields)if(x.check)x.check.onchange=grade;
+ form.onsubmit=event=>{event.preventDefault();const cur=fields[index];if(quizDone||!cur||cur.locked||!validIdentity())return;
+ const {q,input,feedback}=cur;
+ if(q.type==='choice'?!input.some(r=>r.checked):input.some(r=>!r.value.trim())){status.textContent='請先完成本題。';return;}
+ cur.locked=true;for(const item of input)item.disabled=true;submit.hidden=true;status.textContent='';
+ let info, answer;
+ if(q.type==='choice'){const ok=input.some(r=>r.checked&&r.value===q.key);earned+=Number(ok);info=ok?'答對，＋1 分':'本題未得分';answer=q.key+'．'+q.options[q.key];}
+ else if(q.type==='fill'){const hit=q.answer.filter((x,i)=>String(x).split('/').some(v=>norm(v)===norm(input[i].value))).length;earned+=hit;info='答對 '+hit+'／'+q.answer.length+' 格';answer=q.answer.join('；');}
+ else{info='開放式練習，不計分';answer=q.answer.join('；');}
+ feedback.textContent=info+'\n參考答案：'+answer+(q.zh?'\n中文：'+q.zh:'')+(q.why?'\n解析：'+q.why:'');feedback.hidden=false;
+ out.textContent=max?'累積：'+earned+'／'+max+' 分':'不計分練習';
+ if(index+1<fields.length){next.hidden=false;next.focus();}
+ else{quizDone=true;if(max)save.onclick();else{status.textContent='練習完成，不送出分數。';workbookExamClose?.(true);}}
+ };
+ next.onclick=()=>{const cur=fields[index];if(quizDone||!cur?.locked||!validIdentity()||index+1>=fields.length)return;cur.f.hidden=true;index++;fields[index].f.hidden=false;next.hidden=true;submit.hidden=false;fields[index].input[0]?.focus();};
+
 }
 function init(){try{units=compile(window.UNITS,window.BILINGUAL);note.textContent='已載入 24 單元。';}catch(err){note.textContent='題庫無法載入，請重新整理後再試。';return;}det.addEventListener('toggle',()=>{if(det.open)refresh();});for(const target of [lesson,document.getElementById('book')])target?.addEventListener('change',()=>{if(det.open)refresh();});window.addEventListener('hashchange',()=>{if(det.open)refresh();});window.addEventListener('lifeos-workbook-identity',()=>{if(det.open)refresh();});if(det.open)refresh();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();</script>
