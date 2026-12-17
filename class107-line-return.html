@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; connect-src https://securetoken.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'"><title>107 股長評分｜同頁確認</title></head><body><h1>正在確認英文 APP 身分</h1><p id="status" role="status">請等候回到股長評分，不需要重新輸入密碼。</p><a id="return" href="https://lifeos-classroom-tools-107.valaivai087.chatgpt.site/class-review" hidden>回到股長評分</a><script src="./english-grade-core.js?v=20261210"></script><script>
+(async()=>{
+ const target='https://lifeos-classroom-tools-107.valaivai087.chatgpt.site/class-review';
+ const status=document.getElementById('status'),back=document.getElementById('return');
+ const input=new URLSearchParams(location.hash.slice(1)),n=input.get('n'),p=input.get('p');
+ if(input.get('line')!=='1'||!/^[a-f0-9]{32}$/.test(n||'')||!/^[A-Za-z0-9_-]{87}$/.test(p||'')){
+ status.textContent='請從股長評分的「LINE 同頁上傳」進入。';back.hidden=false;return;}
+ history.replaceState(null,'',location.pathname+location.search);
+ function go(q){back.href=target+'#'+new URLSearchParams({lineReturn:'1',n,...q});back.hidden=false;location.replace(back.href);}
+
+const handoffAad=n=>new TextEncoder().encode('LifeOS-107-class-review-line-v1:'+n);
+const toB64=arr=>btoa(String.fromCharCode(...new Uint8Array(arr))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const fromB64=(s,max=7000)=>{if(typeof s!=='string'||s.length>max||!/^[A-Za-z0-9_-]+$/.test(s))throw Error('invalid encoding');return Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));};
+const generateHandoffKey=()=>crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveKey']);
+const agree=async (own,other,usage)=>{
+ const peer=await crypto.subtle.importKey('raw',fromB64(other,90),{name:'ECDH',namedCurve:'P-256'},false,[]);
+ return crypto.subtle.deriveKey({name:'ECDH',public:peer},own,{name:'AES-GCM',length:256},false,[usage]);
+};
+const encryptFor=async (token,own,other,n)=>{
+ const key=await agree(own,other,'encrypt'),iv=crypto.getRandomValues(new Uint8Array(12));
+ const data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:handoffAad(n)},key,new TextEncoder().encode(token));
+ return {iv:toB64(iv),data:toB64(data)};
+};
+const decryptFor=async (jwk,other,n,iv,data)=>{
+ const own=await crypto.subtle.importKey('jwk',jwk,{name:'ECDH',namedCurve:'P-256'},false,['deriveKey']);
+ const key=await agree(own,other,'decrypt');
+ const decoded=await crypto.subtle.decrypt({name:'AES-GCM',iv:fromB64(iv,16),additionalData:handoffAad(n)},key,fromB64(data));
+ return new TextDecoder().decode(decoded);
+};
+const pubBytes=async k=>toB64(await crypto.subtle.exportKey('raw',k));
+
+ let auth;
+ try{auth=JSON.parse(localStorage.getItem('lifeos-grade-student-v1')||'null');}catch{go({err:'storage'});return;}
+ if(!auth?.uid||!auth?.idToken){go({err:'missing'});return;}
+ try{
+  if(!Number.isFinite(auth.expires)||auth.expires<Date.now()+60000){
+   if(!auth.refreshToken||!window.LGCore?.APIKEY){go({err:'expired'});return;}
+   const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),10000);
+   let data;
+   try{const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+window.LGCore.APIKEY,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'refresh_token',refresh_token:auth.refreshToken}),signal:controller.signal});data=await r.json();if(!r.ok||data.user_id!==auth.uid||!data.id_token||!data.refresh_token)throw Error();}finally{clearTimeout(timeout);}
+   auth.idToken=data.id_token;auth.refreshToken=data.refresh_token;auth.expires=Date.now()+Number(data.expires_in)*1000;try{localStorage.setItem('lifeos-grade-student-v1',JSON.stringify(auth));}catch{}
+  }
+  if(!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(auth.idToken)||auth.idToken.length>=5000)throw Error();
+  const keys=await generateHandoffKey(),sealed=await encryptFor(auth.idToken,keys.privateKey,p,n);
+  go({p:await pubBytes(keys.publicKey),iv:sealed.iv,data:sealed.data});
+ }catch{status.textContent='這次沒有確認成功，正在回到評分頁。';go({err:'verify'});}
+})();
+</script></body></html>
