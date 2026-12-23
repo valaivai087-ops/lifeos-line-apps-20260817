@@ -1,4 +1,5 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>習作教師版｜英文朗讀 APP</title><link rel="stylesheet" href="style.css?v=20260928-complete"><script defer src="data.js"></script><script defer src="app.js"></script><script defer src="bilingual.js?v=20260928-complete"></script><script defer src="bilingual-ui.js?v=20260928-complete"></script>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>習作教師版｜英文朗讀 APP</title><link rel="stylesheet" href="style.css?v=20260928-complete">
+<link rel="stylesheet" href="../english-full-page-scroll.css?v=20261223-scroll-v1"><script defer src="data.js"></script><script defer src="app.js"></script><script defer src="bilingual.js?v=20260928-complete"></script><script defer src="bilingual-ui.js?v=20260928-complete"></script>
 <script defer src="/lifeos-line-apps-20260817/english-grade-core.js?v=20261210"></script>
 <script defer src="../english-exam-timer.js?v=20261222-timer30-v1"></script><script defer src="grade-student-workbook.js?v=20261217-restore-v1" data-app="workbook" data-name="習作教師版英文朗讀"></script>
 </head><body class="bilingual-mode">
@@ -100,7 +101,7 @@ function refresh(){if(workbookExamClose)return;const u=units.find(x=>x.id===less
  if(index+1<fields.length){next.hidden=false;next.focus();}
  else{if(!timer.finish(earned,fields.length))return;quizDone=true;timer.stop();const clock=document.querySelector('dialog.lifeos-exam-lock .lifeos-exam-countdown');if(clock)clock.textContent='已鎖定交卷';if(max)save.onclick();else{status.textContent='練習完成，不送出分數。';workbookExamClose?.(true);}}
  };
- next.onclick=()=>{const cur=fields[index];if(quizDone||!cur?.locked||!validIdentity()||index+1>=fields.length)return;if(timer.remaining()<=0){expire('時間到');return;}cur.f.hidden=true;index++;fields[index].f.hidden=false;next.hidden=true;submit.hidden=false;fields[index].input[0]?.focus();};
+ next.onclick=()=>{const cur=fields[index];if(quizDone||!cur?.locked||!validIdentity()||index+1>=fields.length)return;if(timer.remaining()<=0){expire('時間到');return;}cur.f.hidden=true;index++;fields[index].f.hidden=false;next.hidden=true;submit.hidden=false;fields[index].f.tabIndex=-1;fields[index].f.focus({preventScroll:true});const scroller=document.querySelector('dialog.lifeos-exam-lock[open]');if(scroller)scroller.scrollTop=0;};
 
 }
 function init(){try{units=compile(window.UNITS,window.BILINGUAL);note.textContent='已載入 24 單元。';}catch(err){note.textContent='題庫無法載入，請重新整理後再試。';return;}det.addEventListener('toggle',()=>{if(det.open)refresh();});for(const target of [lesson,document.getElementById('book')])target?.addEventListener('change',()=>{if(det.open)refresh();});window.addEventListener('hashchange',()=>{if(det.open)refresh();});window.addEventListener('lifeos-workbook-identity',()=>{if(det.open)refresh();});if(det.open)refresh();}
