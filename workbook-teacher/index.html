@@ -96,7 +96,7 @@ function refresh(){if(workbookExamClose)return;const u=units.find(x=>x.id===less
  if(q.type==='choice'){const ok=input.some(r=>r.checked&&r.value===q.key);earned+=Number(ok);info=ok?'答對，＋1 分':'本題未得分';answer=q.key+'．'+q.options[q.key];}
  else if(q.type==='fill'){const hit=q.answer.filter((x,i)=>String(x).split('/').some(v=>norm(v)===norm(input[i].value))).length;earned+=hit;info='答對 '+hit+'／'+q.answer.length+' 格';answer=q.answer.join('；');}
  else{info='開放式練習，不計分';answer=q.answer.join('；');}
- feedback.textContent=info+'\n參考答案：'+answer+(q.zh?'\n中文：'+q.zh:'')+(q.why?'\n解析：'+q.why:'');feedback.hidden=false;
+ const itemMax=weight(q),verdict=points===itemMax?'答對':points===0?'答錯':'部分正確';feedback.textContent=(itemMax?verdict+'｜本題得分 '+points+'／'+itemMax+' 分\n':'')+info+'\n參考答案：'+answer+(q.zh?'\n中文：'+q.zh:'')+(q.why?'\n解析：'+q.why:'');feedback.hidden=false;
  out.textContent=max?'累積：'+earned+'／'+max+' 分':'不計分練習';
  if(index+1<fields.length){next.hidden=false;next.focus();}
  else{if(!timer.finish(earned,fields.length))return;quizDone=true;timer.stop();const clock=document.querySelector('dialog.lifeos-exam-lock .lifeos-exam-countdown');if(clock)clock.textContent='已鎖定交卷';if(max)save.onclick();else{status.textContent='練習完成，不送出分數。';workbookExamClose?.(true);}}
